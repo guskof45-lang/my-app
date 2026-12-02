@@ -393,9 +393,33 @@ nav button.mid.on svg{filter:none}
 .nfti{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;background:var(--card2)}
 .nftbig{width:100%;aspect-ratio:1;border-radius:20px;object-fit:cover;background:var(--card2);display:block}
 .nftph{display:flex;align-items:center;justify-content:center}.nftph svg{width:40%;height:40%;opacity:.5}
-.nftcols{display:flex;gap:6px;overflow-x:auto;margin:0 -2px 12px;padding:0 2px;scrollbar-width:none}.nftcols::-webkit-scrollbar{display:none}
-.nftcols button{flex-shrink:0;padding:8px 12px;border-radius:12px;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--line);white-space:nowrap}
-.nftcols button.on{background:var(--inv-bg);color:var(--inv-text);border-color:transparent}
+.nfts{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.nfts svg{width:18px;height:18px;flex-shrink:0}.nfts input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--text);font-size:15px}
+.nfts input::placeholder{color:var(--muted)}.nfts button{width:24px;height:24px;display:grid;place-items:center;color:var(--muted)}.nfts button svg{width:16px;height:16px}
+.nftfb{display:flex;align-items:center;gap:6px;overflow-x:auto;margin:10px -18px 12px;padding:0 18px;scrollbar-width:none}.nftfb::-webkit-scrollbar{display:none}
+.nftfb>button{flex-shrink:0;display:flex;align-items:center;gap:4px;height:36px;padding:0 10px 0 14px;border-radius:18px;font-size:13.5px;font-weight:700;color:var(--text);background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.nftfb>button svg{width:15px;height:15px;color:var(--muted)}.nftfb>button.on{background:var(--inv-bg);color:var(--inv-text);border-color:transparent}.nftfb>button.on svg{color:var(--inv-muted)}
+.nftfb>button.sq{width:36px;padding:0;justify-content:center}.nftfb>button.sq svg{width:17px;height:17px;color:var(--text)}.nftfb>button.on.sq svg{color:var(--inv-text)}
+.nftfb hr{flex-shrink:0;width:1px;height:20px;border:0;background:var(--line);margin:0 2px}
+.nftempty{padding:30px 10px;text-align:center;color:var(--muted);font-size:13.5px}
+#nftpk{position:fixed;left:0;right:0;bottom:0;z-index:43;max-width:520px;margin:0 auto;height:86vh;display:flex;flex-direction:column;background:var(--bg);border-radius:26px 26px 0 0;border-top:1px solid rgba(255,255,255,.25);
+  box-shadow:0 -10px 40px rgba(0,0,0,.5);padding:10px 18px 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+#nftpk.on{transform:none}
+.pkh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pkh h2{font-size:22px;font-weight:800}
+.pkx{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--text)}.pkx svg{width:18px;height:18px}
+.pkcap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:12px 2px 6px}
+.pkl{flex:1;overflow-y:auto;margin:0 -18px;padding:0 18px 12px}
+.pkr{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;text-align:left;color:var(--text)}
+.pkr .im{position:relative;width:56px;height:56px;flex-shrink:0;border-radius:14px;background:var(--card2);overflow:visible}
+.pkr .im img,.pkr .im .nftph{width:100%;height:100%;border-radius:14px;object-fit:cover}
+.pkr .im small{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:1px 6px;border-radius:7px;background:var(--bg);font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pkr .nm{flex:1;min-width:0}.pkr .nm b{display:block;font-size:15.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkr .nm i{display:inline-block;margin-top:3px;font-style:normal;font-size:10.5px;font-weight:700;color:#c4b5fd;background:rgba(139,92,246,.16);padding:1px 6px;border-radius:6px}
+.pkr .pr{text-align:right;font-size:14px;font-weight:800;white-space:nowrap}
+.pkr .cb{width:22px;height:22px;flex-shrink:0;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:var(--inv-text)}
+.pkr .cb svg{width:14px;height:14px;opacity:0}.pkr.on .cb{background:var(--inv-bg);border-color:var(--inv-bg)}.pkr.on .cb svg{opacity:1}
+.pkf{display:flex;gap:10px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin:0 -18px;padding-left:18px;padding-right:18px;background:var(--bg)}
+.pkf .btn{margin:0;flex:1}
 .nftc em{font-style:normal;font-size:11px;color:var(--muted);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nftat{margin-top:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .nftat div{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px}.nftat div+div{border-top:1px solid var(--line)}
@@ -578,6 +602,7 @@ body.noanim #liquid{display:none}
 <div id="liquid"></div>
 <div id="back" onclick="closeSheet()"></div>
 <div id="sheet"></div>
+<div id="nftpk"></div>
 <div id="game"></div>
 <div id="ripples"></div>
 <div id="toast"></div>
@@ -682,8 +707,8 @@ Object.assign(T.uz,{gw_live:"Davom etmoqda",gw:"Konkurs",gw_d:"Do'stlarni taklif
 
 /* ===== ТЕКСТЫ: игры ===== */
 Object.assign(T.ru,{tokens:"Игровые токены",tokens_d:"Токены нельзя купить или вывести. Копите их: 1000 токенов = скидка на Stars и Premium.",daily_get:"Забрать 15",daily_next:"Следующие через",daily_ok:"+15 токенов",bet:"Ставка",mines_n:"Мины",opened:"Открыто",coef:"Коэфф.",payout:"Выплата",cashout:"Забрать",start_game:"Играть",win:"Выигрыш",lose:"Мина! Ставка проиграна",crashed:"Взрыв на",cashed:"Забрано на",rules:"Правила",history_g:"История игр",no_games:"Пока нет игр",mines_rules:"Поле 5×5. Выберите ставку и число мин. Каждая открытая ячейка без мины увеличивает коэффициент. Мина — ставка сгорает. «Забрать» — получить ставку × коэффициент. Положение мин выбирает сервер до начала раунда и не показывает его, пока раунд не закончится. Коэффициенты честные: в среднем игра возвращает 96% ставок.",rocket_rules:"Одна ракета для всех. 7 секунд на ставки, потом взлёт — множитель растёт с 1.00x. В случайный момент ракета взрывается. Успейте нажать «Забрать» — получите ставку × множитель. Точку взрыва сервер выбирает заранее и не показывает до конца раунда.",odds:"Вероятность долететь до коэффициента",fun_only:"Играйте, выполняйте задания и копите токены на скидку.",next_coef:"След.",low_tokens:"Недостаточно токенов",round_active:"Сначала закончите текущий раунд",bad_bet:"Ставка от 2 токенов",open_first:"Сначала откройте хотя бы одну ячейку",launch:"Запустить",flying:"Летим…",game_mines:"Drip Mines",game_rocket:"Drip Rocket",g_sd:"Drip Dash",g_cl:"Drip Climb",g_cl_d:"Qozonda tog'ga chiq. Nazorat nuqtalarisiz",g_cl:"Drip Climb",g_cl_d:"Лезь на гору в казане. Без чекпоинтов",g_sd_d:"Лети и не падай — бесплатно",hint_sd:"Нажимай, чтобы ракета взлетала"});
-Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок придёт прямо на ваш аккаунт — он появится в профиле, в разделе «Подарки».",nft_to:"Подарок придёт на {u}",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок придёт в Telegram после подтверждения оператором.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор"});
-Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a to'g'ridan-to'g'ri akkauntingizga keladi — profilingizda, «Sovg'alar» bo'limida paydo bo'ladi.",nft_to:"Sovg'a {u} ga keladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a operator tasdiqlagach Telegram'ga keladi.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh"});
+Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок придёт прямо на ваш аккаунт — он появится в профиле, в разделе «Подарки».",nft_to:"Подарок придёт на {u}",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок придёт в Telegram после подтверждения оператором.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_col:"Коллекция",nft_search:"Быстрый поиск",nft_none:"Ничего не найдено",nft_minp:"Мин. цена",nft_reset:"Сбросить",nft_apply:"Применить",nft_sort0:"Сначала дешёвые",nft_sort1:"Сначала дорогие",nft_sort2:"Сначала редкие",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор"});
+Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a to'g'ridan-to'g'ri akkauntingizga keladi — profilingizda, «Sovg'alar» bo'limida paydo bo'ladi.",nft_to:"Sovg'a {u} ga keladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a operator tasdiqlagach Telegram'ga keladi.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_col:"Kolleksiya",nft_search:"Tezkor qidiruv",nft_none:"Hech narsa topilmadi",nft_minp:"Min. narx",nft_reset:"Tozalash",nft_apply:"Qo'llash",nft_sort0:"Avval arzonlari",nft_sort1:"Avval qimmatlari",nft_sort2:"Avval noyoblari",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh"});
 Object.assign(T.ru,{psn_d:"Турция · пополнение в лирах",psn_info:"Код пополнения кошелька PlayStation Store в <b>турецких лирах (₺ TRY)</b>. Номинал — сколько лир придёт на кошелёк PSN, оплата — в сумах. Код придёт в бота.",psn_warn:"Код работает <b>только на аккаунте региона Турция</b>. На аккаунт другой страны он не активируется, возврата за активированный код нет.",psn_nom:"Номинал",psn_region:"Мой аккаунт PlayStation — регион Турция",psn_need_region:"Подтвердите, что аккаунт — регион Турция",psn_code:"Код придёт в бота после подтверждения оператором.",psn_up:"Доплатите всего <b>{extra}</b> и получите <b>{to} ₺</b> — на {add} ₺ больше. Отдельно {add} ₺ стоят {alone}.",psn_upbtn:"Взять {to} ₺ за +{extra}",
   psn_how:"Нет турецкого аккаунта? Как создать",pg_title:"Турецкий аккаунт PSN",pg_sub:"5 минут, бесплатно",
   pg_intro:"Регион у аккаунта PlayStation сменить нельзя, но можно создать <b>второй аккаунт с регионом Турция</b>. Основной аккаунт остаётся как был: игры, сохранения, трофеи и друзья никуда не денутся.",
@@ -2110,6 +2135,7 @@ function gameOpen(){ return document.getElementById("game").classList.contains("
 function canBack(){ return gameOpen() || sheetOpen() || view==="rating" || view==="giveaway" || view==="gwadmin" || view==="panel" || (view==="topup" && TS.step!=="method"); }
 function doBack(){
   if (gameOpen()) closeGame();
+  else if (nftPkOpen()) nftPkClose();
   else if (sheetOpen()) closeSheet();
   else if (view==="rating" || view==="giveaway") go("home");
   else if (view==="gwadmin") go(S.panel?"panel":"profile");
@@ -2125,7 +2151,7 @@ function openSheet(html){
   sh.innerHTML=`<div class="grab"></div>`+html; sh.scrollTop=0;
   sh.classList.add("on"); document.getElementById("back").classList.add("on"); updateBack();
 }
-function closeSheet(){ document.getElementById("sheet").classList.remove("on"); document.getElementById("back").classList.remove("on"); updateBack(); }
+function closeSheet(){ document.getElementById("nftpk").classList.remove("on"); document.getElementById("sheet").classList.remove("on"); document.getElementById("back").classList.remove("on"); updateBack(); }
 
 /* ----- Звёзды ----- */
 let SO={who:"me",friend:"",qty:100,custom:false};
@@ -2239,19 +2265,77 @@ function openNft(){
   <div class="psninfo" style="margin-bottom:12px">${t("nft_info")}</div>
   ${nftGrid()}`);
 }
+/* фильтры: NF.q — поиск, NF.col/model/backdrop/symbol — выбранные значения, NF.sort — порядок */
+let NF={q:"",col:[],model:[],backdrop:[],symbol:[],sort:0}, PK=null;
+const NI={search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),down:sv('<path d="M6 9l6 6 6-6"/>',2.2),x:sv('<path d="M6 6l12 12M18 6L6 18"/>',2.2),
+  sort:sv('<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>'),reset:sv('<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'),ok:sv('<path d="M5 12l5 5 9-10"/>',3)};
+const NFK=[["col","nft_col"],["model","nft_model"],["backdrop","nft_bg"],["symbol","nft_sym"]];
+const nftVal=(x,k)=>k==="col"?nftCol(x):(x.attrs&&x.attrs[k]?x.attrs[k][0]:"");
+function nftPass(x,skip){
+  for(const [k] of NFK) if(k!==skip && NF[k].length && !NF[k].includes(nftVal(x,k))) return false;
+  const q=NF.q.trim().toLowerCase();
+  if(q && ![x.title,x.slug,...NFK.map(([k])=>nftVal(x,k))].join(" ").toLowerCase().includes(q)) return false;
+  return true;
+}
+const NSORT=[(a,b)=>a.price-b.price,(a,b)=>b.price-a.price,(a,b)=>nftRare(a)-nftRare(b)];
+function nftRare(x){ let r=1; for(const k of ["model","backdrop","symbol"]){ const p=parseFloat(x.attrs&&x.attrs[k]&&x.attrs[k][1]); if(p>0) r*=p/100; } return r; }
 function nftGrid(){
-  const cols=[...new Set(CONFIG.nft.map(nftCol))].sort();
-  if (!cols.includes(GS.col)) GS.col="";
-  const list=CONFIG.nft.filter(x=>!GS.col||nftCol(x)===GS.col).sort((a,b)=>a.price-b.price);
-  return `<div id="nftList">${cols.length>1?`<div class="nftcols">${["",...cols].map((c,i)=>`<button class="${GS.col===c?"on":""}" onclick="nftFilter(${i-1})">${c?esc(c):t("nft_all")}</button>`).join("")}</div>`:""}
-  <div class="nftg">${list.map(x=>`<button class="nftc tap" onclick="openNftItem(${x.id})">${giftImg(x,"nfti")}<b>${esc(x.title)}</b>${x.attrs?.model?`<em>${esc(x.attrs.model[0])}${x.attrs.model[1]?" · "+esc(x.attrs.model[1]):""}</em>`:""}<span>${money(disc(x.price))}</span></button>`).join("")}</div></div>`;
+  return `<div class="nfts">${NI.search}<input id="nftQ" placeholder="${t("nft_search")}" value="${esc(NF.q)}" oninput="NF.q=this.value;nftRedraw()" autocomplete="off">
+    <button id="nftQx" onclick="NF.q='';document.getElementById('nftQ').value='';nftRedraw()" style="${NF.q?"":"display:none"}">${NI.x}</button></div>
+  <div class="nftfb" id="nftFb">${nftBar()}</div>
+  <div id="nftList">${nftCards()}</div>`;
 }
-function nftFilter(i){
-  haptic();
-  const cols=[...new Set(CONFIG.nft.map(nftCol))].sort();
-  GS.col=i<0?"":(cols[i]||"");
-  const el=document.getElementById("nftList"); if(el) el.outerHTML=nftGrid();
+function nftBar(){
+  const sel=NFK.some(([k])=>NF[k].length);
+  return `<button class="sq${sel?" on":""}" onclick="nftReset()" aria-label="reset">${NI.reset}</button>
+  <button class="sq${NF.sort?" on":""}" onclick="nftSort()" aria-label="sort">${NI.sort}</button><hr>
+  ${NFK.map(([k,l])=>`<button class="${NF[k].length?"on":""}" onclick="nftPk('${k}')">${t(l)}${NF[k].length?" · "+NF[k].length:""}${NI.down}</button>`).join("")}`;
 }
+function nftCards(){
+  const list=CONFIG.nft.filter(x=>nftPass(x)).sort(NSORT[NF.sort]);
+  if(!list.length) return `<div class="nftempty">${t("nft_none")}</div>`;
+  return `<div class="nftg">${list.map(x=>`<button class="nftc tap" onclick="openNftItem(${x.id})">${giftImg(x,"nfti")}<b>${esc(x.title)}</b>${x.attrs?.model?`<em>${esc(x.attrs.model[0])}${x.attrs.model[1]?" · "+esc(x.attrs.model[1]):""}</em>`:""}<span>${money(disc(x.price))}</span></button>`).join("")}</div>`;
+}
+function nftRedraw(){
+  const l=document.getElementById("nftList"); if(l) l.innerHTML=nftCards();
+  const f=document.getElementById("nftFb"); if(f) f.innerHTML=nftBar();
+  const x=document.getElementById("nftQx"); if(x) x.style.display=NF.q?"":"none";
+}
+function nftReset(){ haptic(); for(const [k] of NFK) NF[k]=[]; nftRedraw(); }
+function nftSort(){ haptic(); NF.sort=(NF.sort+1)%NSORT.length; toast(t("nft_sort"+NF.sort)); nftRedraw(); }
+/* окно выбора: варианты из лотов, которые проходят остальные фильтры */
+function nftOpts(k){
+  const m=new Map();
+  for(const x of CONFIG.nft){ if(!nftPass(x,k)) continue; const v=nftVal(x,k); if(!v) continue;
+    const o=m.get(v)||{v,n:0,min:Infinity,img:x,pct:k!=="col"&&x.attrs[k][1]||""};
+    o.n++; if(x.price<o.min){ o.min=x.price; o.img=x; } m.set(v,o); }
+  for(const v of NF[k]) if(!m.has(v)) m.set(v,{v,n:0,min:0,img:{},pct:""});   // выбранное не пропадает
+  return [...m.values()];
+}
+const nftPkOpen=()=>document.getElementById("nftpk").classList.contains("on");
+function nftPk(k){
+  haptic(); PK={k,sel:[...NF[k]],q:"",by:"name"};
+  const el=document.getElementById("nftpk"), l=t(NFK.find(z=>z[0]===k)[1]);
+  el.innerHTML=`<div class="grab"></div><div class="pkh"><h2>${l}</h2><button class="pkx" onclick="nftPkClose()">${NI.x}</button></div>
+  <div class="nfts">${NI.search}<input placeholder="${t("nft_search")}" oninput="PK.q=this.value;nftPkList()" autocomplete="off"></div>
+  <div class="pkcap"><button onclick="PK.by='name';nftPkList()">${l}</button><button onclick="PK.by='price';nftPkList()">${t("nft_minp")}</button></div>
+  <div class="pkl" id="pkl"></div>
+  <div class="pkf"><button class="btn ghost" onclick="PK.sel=[];nftPkList()">${t("nft_reset")}</button><button class="btn" onclick="nftPkApply()">${t("nft_apply")}</button></div>`;
+  nftPkList(); el.classList.add("on"); updateBack();
+}
+function nftPkList(){
+  const q=PK.q.trim().toLowerCase();
+  const o=nftOpts(PK.k).filter(z=>!q||z.v.toLowerCase().includes(q))
+    .sort(PK.by==="price"?(a,b)=>(a.min||1e18)-(b.min||1e18):(a,b)=>a.v.localeCompare(b.v));
+  PK.list=o.map(z=>z.v);
+  document.getElementById("pkl").innerHTML=o.length?o.map((z,i)=>`<button class="pkr${PK.sel.includes(z.v)?" on":""}" onclick="nftPkTog(${i})">
+    <div class="im">${giftImg(z.img,"")}${z.n?`<small>${z.n}</small>`:""}</div>
+    <div class="nm"><b>${esc(z.v)}</b>${z.pct?`<i>${esc(z.pct)}</i>`:""}</div>
+    <div class="pr">${z.min?money(disc(z.min)):""}</div><div class="cb">${NI.ok}</div></button>`).join(""):`<div class="nftempty">${t("nft_none")}</div>`;
+}
+function nftPkTog(i){ haptic(); const v=PK.list[i]; PK.sel=PK.sel.includes(v)?PK.sel.filter(z=>z!==v):[...PK.sel,v]; nftPkList(); }
+function nftPkApply(){ NF[PK.k]=PK.sel; nftPkClose(); nftRedraw(); }
+function nftPkClose(){ document.getElementById("nftpk").classList.remove("on"); updateBack(); }
 function openNftItem(id){
   haptic();
   const x=nftItem(id); if(!x){ openNft(); return; }
