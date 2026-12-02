@@ -420,6 +420,10 @@ nav button.mid.on svg{filter:none}
 .pkr .cb svg{width:14px;height:14px;opacity:0}.pkr.on .cb{background:var(--inv-bg);border-color:var(--inv-bg)}.pkr.on .cb svg{opacity:1}
 .pkf{display:flex;gap:10px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin:0 -18px;padding-left:18px;padding-right:18px;background:var(--bg)}
 .pkf .btn{margin:0;flex:1}
+.pfr{display:flex;align-items:center;gap:8px;color:var(--muted)}.pfr .inp{margin:0;flex:1;min-width:0;font-weight:700}
+.pfq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pfq button{height:34px;padding:0 12px;border-radius:17px;font-size:13px;font-weight:700;color:var(--text);background:var(--card);border:1px solid var(--line)}
+.pfq button.on{background:var(--inv-bg);color:var(--inv-text);border-color:transparent}
+.pkr .cb.rd{border-radius:50%}.pfn{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
 .nftc em{font-style:normal;font-size:11px;color:var(--muted);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nftat{margin-top:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .nftat div{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px}.nftat div+div{border-top:1px solid var(--line)}
@@ -707,8 +711,8 @@ Object.assign(T.uz,{gw_live:"Davom etmoqda",gw:"Konkurs",gw_d:"Do'stlarni taklif
 
 /* ===== ТЕКСТЫ: игры ===== */
 Object.assign(T.ru,{tokens:"Игровые токены",tokens_d:"Токены нельзя купить или вывести. Копите их: 1000 токенов = скидка на Stars и Premium.",daily_get:"Забрать 15",daily_next:"Следующие через",daily_ok:"+15 токенов",bet:"Ставка",mines_n:"Мины",opened:"Открыто",coef:"Коэфф.",payout:"Выплата",cashout:"Забрать",start_game:"Играть",win:"Выигрыш",lose:"Мина! Ставка проиграна",crashed:"Взрыв на",cashed:"Забрано на",rules:"Правила",history_g:"История игр",no_games:"Пока нет игр",mines_rules:"Поле 5×5. Выберите ставку и число мин. Каждая открытая ячейка без мины увеличивает коэффициент. Мина — ставка сгорает. «Забрать» — получить ставку × коэффициент. Положение мин выбирает сервер до начала раунда и не показывает его, пока раунд не закончится. Коэффициенты честные: в среднем игра возвращает 96% ставок.",rocket_rules:"Одна ракета для всех. 7 секунд на ставки, потом взлёт — множитель растёт с 1.00x. В случайный момент ракета взрывается. Успейте нажать «Забрать» — получите ставку × множитель. Точку взрыва сервер выбирает заранее и не показывает до конца раунда.",odds:"Вероятность долететь до коэффициента",fun_only:"Играйте, выполняйте задания и копите токены на скидку.",next_coef:"След.",low_tokens:"Недостаточно токенов",round_active:"Сначала закончите текущий раунд",bad_bet:"Ставка от 2 токенов",open_first:"Сначала откройте хотя бы одну ячейку",launch:"Запустить",flying:"Летим…",game_mines:"Drip Mines",game_rocket:"Drip Rocket",g_sd:"Drip Dash",g_cl:"Drip Climb",g_cl_d:"Qozonda tog'ga chiq. Nazorat nuqtalarisiz",g_cl:"Drip Climb",g_cl_d:"Лезь на гору в казане. Без чекпоинтов",g_sd_d:"Лети и не падай — бесплатно",hint_sd:"Нажимай, чтобы ракета взлетала"});
-Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок придёт прямо на ваш аккаунт — он появится в профиле, в разделе «Подарки».",nft_to:"Подарок придёт на {u}",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок придёт в Telegram после подтверждения оператором.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_col:"Коллекция",nft_search:"Быстрый поиск",nft_none:"Ничего не найдено",nft_minp:"Мин. цена",nft_reset:"Сбросить",nft_apply:"Применить",nft_sort0:"Сначала дешёвые",nft_sort1:"Сначала дорогие",nft_sort2:"Сначала редкие",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор"});
-Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a to'g'ridan-to'g'ri akkauntingizga keladi — profilingizda, «Sovg'alar» bo'limida paydo bo'ladi.",nft_to:"Sovg'a {u} ga keladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a operator tasdiqlagach Telegram'ga keladi.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_col:"Kolleksiya",nft_search:"Tezkor qidiruv",nft_none:"Hech narsa topilmadi",nft_minp:"Min. narx",nft_reset:"Tozalash",nft_apply:"Qo'llash",nft_sort0:"Avval arzonlari",nft_sort1:"Avval qimmatlari",nft_sort2:"Avval noyoblari",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh"});
+Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок придёт прямо на ваш аккаунт — он появится в профиле, в разделе «Подарки».",nft_to:"Подарок придёт на {u}",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок придёт в Telegram после подтверждения оператором.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_col:"Коллекция",nft_search:"Быстрый поиск",nft_none:"Ничего не найдено",nft_minp:"Мин. цена",nft_reset:"Сбросить",nft_apply:"Применить",nft_sort0:"Сначала дешёвые",nft_sort1:"Сначала дорогие",nft_sort2:"Сначала редкие",nft_filter:"Фильтр",nft_price:"Цена",nft_from:"от",nft_to2:"до",nft_upto:"до {n}",nft_fromn:"от {n}",nft_mln:"млн",nft_order:"Порядок",nft_found:"Подходит подарков: {n}",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор"});
+Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a to'g'ridan-to'g'ri akkauntingizga keladi — profilingizda, «Sovg'alar» bo'limida paydo bo'ladi.",nft_to:"Sovg'a {u} ga keladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a operator tasdiqlagach Telegram'ga keladi.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_col:"Kolleksiya",nft_search:"Tezkor qidiruv",nft_none:"Hech narsa topilmadi",nft_minp:"Min. narx",nft_reset:"Tozalash",nft_apply:"Qo'llash",nft_sort0:"Avval arzonlari",nft_sort1:"Avval qimmatlari",nft_sort2:"Avval noyoblari",nft_filter:"Filtr",nft_price:"Narx",nft_from:"dan",nft_to2:"gacha",nft_upto:"{n} gacha",nft_fromn:"{n} dan",nft_mln:"mln",nft_order:"Tartib",nft_found:"Mos sovg'alar: {n}",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh"});
 Object.assign(T.ru,{psn_d:"Турция · пополнение в лирах",psn_info:"Код пополнения кошелька PlayStation Store в <b>турецких лирах (₺ TRY)</b>. Номинал — сколько лир придёт на кошелёк PSN, оплата — в сумах. Код придёт в бота.",psn_warn:"Код работает <b>только на аккаунте региона Турция</b>. На аккаунт другой страны он не активируется, возврата за активированный код нет.",psn_nom:"Номинал",psn_region:"Мой аккаунт PlayStation — регион Турция",psn_need_region:"Подтвердите, что аккаунт — регион Турция",psn_code:"Код придёт в бота после подтверждения оператором.",psn_up:"Доплатите всего <b>{extra}</b> и получите <b>{to} ₺</b> — на {add} ₺ больше. Отдельно {add} ₺ стоят {alone}.",psn_upbtn:"Взять {to} ₺ за +{extra}",
   psn_how:"Нет турецкого аккаунта? Как создать",pg_title:"Турецкий аккаунт PSN",pg_sub:"5 минут, бесплатно",
   pg_intro:"Регион у аккаунта PlayStation сменить нельзя, но можно создать <b>второй аккаунт с регионом Турция</b>. Основной аккаунт остаётся как был: игры, сохранения, трофеи и друзья никуда не денутся.",
@@ -2266,13 +2270,14 @@ function openNft(){
   ${nftGrid()}`);
 }
 /* фильтры: NF.q — поиск, NF.col/model/backdrop/symbol — выбранные значения, NF.sort — порядок */
-let NF={q:"",col:[],model:[],backdrop:[],symbol:[],sort:0}, PK=null;
+let NF={q:"",col:[],model:[],backdrop:[],symbol:[],sort:0,pmin:0,pmax:0}, PK=null;
 const NI={search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),down:sv('<path d="M6 9l6 6 6-6"/>',2.2),x:sv('<path d="M6 6l12 12M18 6L6 18"/>',2.2),
   sort:sv('<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>'),reset:sv('<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'),ok:sv('<path d="M5 12l5 5 9-10"/>',3)};
 const NFK=[["col","nft_col"],["model","nft_model"],["backdrop","nft_bg"],["symbol","nft_sym"]];
 const nftVal=(x,k)=>k==="col"?nftCol(x):(x.attrs&&x.attrs[k]?x.attrs[k][0]:"");
 function nftPass(x,skip){
   for(const [k] of NFK) if(k!==skip && NF[k].length && !NF[k].includes(nftVal(x,k))) return false;
+  const p=disc(x.price); if((NF.pmin&&p<NF.pmin)||(NF.pmax&&p>NF.pmax)) return false;
   const q=NF.q.trim().toLowerCase();
   if(q && ![x.title,x.slug,...NFK.map(([k])=>nftVal(x,k))].join(" ").toLowerCase().includes(q)) return false;
   return true;
@@ -2286,8 +2291,7 @@ function nftGrid(){
   <div id="nftList">${nftCards()}</div>`;
 }
 function nftBar(){
-  const sel=NFK.some(([k])=>NF[k].length);
-  return `<button class="sq${sel?" on":""}" onclick="nftReset()" aria-label="reset">${NI.reset}</button>
+  return `<button class="sq${NF.pmin||NF.pmax?" on":""}" onclick="nftPf()" aria-label="filter">${NI.reset}</button>
   <button class="sq${NF.sort?" on":""}" onclick="nftSort()" aria-label="sort">${NI.sort}</button><hr>
   ${NFK.map(([k,l])=>`<button class="${NF[k].length?"on":""}" onclick="nftPk('${k}')">${t(l)}${NF[k].length?" · "+NF[k].length:""}${NI.down}</button>`).join("")}`;
 }
@@ -2301,7 +2305,36 @@ function nftRedraw(){
   const f=document.getElementById("nftFb"); if(f) f.innerHTML=nftBar();
   const x=document.getElementById("nftQx"); if(x) x.style.display=NF.q?"":"none";
 }
-function nftReset(){ haptic(); for(const [k] of NFK) NF[k]=[]; nftRedraw(); }
+/* окно «Фильтр»: цена от/до (в сумах, с учётом скидки) и порядок */
+const NPR=[[0,100000],[100000,500000],[500000,1000000],[1000000,0]];
+function nftPf(){
+  haptic(); PK={k:"",pmin:NF.pmin,pmax:NF.pmax,sort:NF.sort};
+  const el=document.getElementById("nftpk");
+  el.innerHTML=`<div class="grab"></div><div class="pkh"><h2>${t("nft_filter")}</h2><button class="pkx" onclick="nftPkClose()">${NI.x}</button></div>
+  <div class="pkl"><div class="pkcap" style="margin-top:4px"><span>${t("nft_price")}, ${t("sum")}</span></div>
+  <div class="pfr"><input class="inp" id="pfMin" type="number" inputmode="numeric" placeholder="${t("nft_from")}" value="${PK.pmin||""}" oninput="PK.pmin=Math.max(0,parseInt(this.value)||0);nftPfDraw(1)">
+  <span>—</span><input class="inp" id="pfMax" type="number" inputmode="numeric" placeholder="${t("nft_to2")}" value="${PK.pmax||""}" oninput="PK.pmax=Math.max(0,parseInt(this.value)||0);nftPfDraw(1)"></div>
+  <div class="pfq" id="pfQ"></div>
+  <div class="pkcap"><span>${t("nft_order")}</span></div><div id="pfS"></div>
+  <div class="pfn" id="pfN"></div></div>
+  <div class="pkf"><button class="btn ghost" onclick="nftPfReset()">${t("nft_reset")}</button><button class="btn" onclick="nftPfApply()">${t("nft_apply")}</button></div>`;
+  nftPfDraw(); el.classList.add("on"); updateBack();
+}
+const nftShort=n=>n>=1e6?(n/1e6+"").replace(".",",")+" "+t("nft_mln"):fmt(n);
+function nftPfDraw(typing){
+  if(!typing){ const a=document.getElementById("pfMin"), b=document.getElementById("pfMax"); if(a) a.value=PK.pmin||""; if(b) b.value=PK.pmax||""; }
+  document.getElementById("pfQ").innerHTML=NPR.map(([a,b],i)=>`<button class="${PK.pmin===a&&PK.pmax===b?"on":""}" onclick="nftPfQ(${i})">${!a?t("nft_upto").replace("{n}",nftShort(b)):!b?t("nft_fromn").replace("{n}",nftShort(a)):nftShort(a)+" – "+nftShort(b)}</button>`).join("");
+  document.getElementById("pfS").innerHTML=[0,1,2].map(i=>`<button class="pkr${PK.sort===i?" on":""}" onclick="PK.sort=${i};haptic();nftPfDraw()"><div class="nm"><b style="font-size:15px">${t("nft_sort"+i)}</b></div><div class="cb rd">${NI.ok}</div></button>`).join("");
+  const sv0={pmin:NF.pmin,pmax:NF.pmax}; NF.pmin=PK.pmin; NF.pmax=PK.pmax;
+  const n=CONFIG.nft.filter(x=>nftPass(x)).length; Object.assign(NF,sv0);
+  document.getElementById("pfN").textContent=t("nft_found").replace("{n}",n);
+}
+function nftPfQ(i){ haptic(); const [a,b]=NPR[i]; [PK.pmin,PK.pmax]=PK.pmin===a&&PK.pmax===b?[0,0]:[a,b]; nftPfDraw(); }
+function nftPfReset(){ PK.pmin=0; PK.pmax=0; PK.sort=0; for(const [k] of NFK) NF[k]=[]; nftPfDraw(); }
+function nftPfApply(){
+  if(PK.pmax&&PK.pmin>PK.pmax) [PK.pmin,PK.pmax]=[PK.pmax,PK.pmin];
+  NF.pmin=PK.pmin; NF.pmax=PK.pmax; NF.sort=PK.sort; nftPkClose(); nftRedraw();
+}
 function nftSort(){ haptic(); NF.sort=(NF.sort+1)%NSORT.length; toast(t("nft_sort"+NF.sort)); nftRedraw(); }
 /* окно выбора: варианты из лотов, которые проходят остальные фильтры */
 function nftOpts(k){
