@@ -635,7 +635,7 @@ const CONFIG = {
   nft: [{id:1,title:"Plush Pepe #1520",image:"https://nft.fragment.com/gift/plushpepe-1520.webp",info:"",slug:"PlushPepe-1520",price:3450000,attrs:{model:["X-Ray","2%"],backdrop:["Coral Red","1.5%"],symbol:["Hamburger","0.2%"]}},
         {id:2,title:"Durov's Cap #1",image:"https://nft.fragment.com/gift/durovscap-1.webp",info:"",slug:"DurovsCap-1",price:1890000,attrs:{model:["Shadow","1%"],backdrop:["Shamrock Green","2%"],symbol:["Ram of Amun","0.4%"]}},
         {id:3,title:"Heart Locket #811",image:"https://nft.fragment.com/gift/heartlocket-811.webp",info:"",slug:"HeartLocket-811",price:640000,attrs:{},user:true}],
-  nftMine: [{id:9,title:"Snoop Dogg #2104",image:"https://nft.fragment.com/gift/snoopdogg-2104.webp",slug:"SnoopDogg-2104",price:0,get:0,status:"held",attrs:{model:["Hustle","1.5%"]}}],
+  nftMine: [{id:9,title:"Snoop Dogg #2104",image:"https://nft.fragment.com/gift/snoopdogg-2104.webp",slug:"SnoopDogg-2104",price:0,get:0,status:"held",wdFee:5800,attrs:{model:["Hustle","1.5%"]}}],
   nftVault: {on:true,account:"dripdon",fee:5800,p2p:5},
   psn: [{try:500,price:170000,tag:""},{try:1000,price:300000,tag:""},{try:2000,price:630000,tag:"hot",up:{to:2500,add:500,extra:70000,alone:170000}},{try:2500,price:700000,tag:""},{try:5000,price:1350000,tag:"best"}],
   minTopup: 5000,
@@ -716,7 +716,7 @@ Object.assign(T.uz,{gw_live:"Davom etmoqda",gw:"Konkurs",gw_d:"Do'stlarni taklif
 
 /* ===== ТЕКСТЫ: игры ===== */
 Object.assign(T.ru,{tokens:"Игровые токены",tokens_d:"Токены нельзя купить или вывести. Копите их: 1000 токенов = скидка на Stars и Premium.",daily_get:"Забрать 15",daily_next:"Следующие через",daily_ok:"+15 токенов",bet:"Ставка",mines_n:"Мины",opened:"Открыто",coef:"Коэфф.",payout:"Выплата",cashout:"Забрать",start_game:"Играть",win:"Выигрыш",lose:"Мина! Ставка проиграна",crashed:"Взрыв на",cashed:"Забрано на",rules:"Правила",history_g:"История игр",no_games:"Пока нет игр",mines_rules:"Поле 5×5. Выберите ставку и число мин. Каждая открытая ячейка без мины увеличивает коэффициент. Мина — ставка сгорает. «Забрать» — получить ставку × коэффициент. Положение мин выбирает сервер до начала раунда и не показывает его, пока раунд не закончится. Коэффициенты честные: в среднем игра возвращает 96% ставок.",rocket_rules:"Одна ракета для всех. 7 секунд на ставки, потом взлёт — множитель растёт с 1.00x. В случайный момент ракета взрывается. Успейте нажать «Забрать» — получите ставку × множитель. Точку взрыва сервер выбирает заранее и не показывает до конца раунда.",odds:"Вероятность долететь до коэффициента",fun_only:"Играйте, выполняйте задания и копите токены на скидку.",next_coef:"След.",low_tokens:"Недостаточно токенов",round_active:"Сначала закончите текущий раунд",bad_bet:"Ставка от 2 токенов",open_first:"Сначала откройте хотя бы одну ячейку",launch:"Запустить",flying:"Летим…",game_mines:"Drip Mines",game_rocket:"Drip Rocket",g_sd:"Drip Dash",g_cl:"Drip Climb",g_cl_d:"Qozonda tog'ga chiq. Nazorat nuqtalarisiz",g_cl:"Drip Climb",g_cl_d:"Лезь на гору в казане. Без чекпоинтов",g_sd_d:"Лети и не падай — бесплатно",hint_sd:"Нажимай, чтобы ракета взлетала"});
-Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок придёт прямо на ваш аккаунт — он появится в профиле, в разделе «Подарки».",nft_to:"Подарок придёт на {u}",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок придёт в Telegram после подтверждения оператором.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_col:"Коллекция",nft_search:"Быстрый поиск",nft_none:"Ничего не найдено",nft_minp:"Мин. цена",nft_reset:"Сбросить",nft_apply:"Применить",nft_sort0:"Сначала дешёвые",nft_sort1:"Сначала дорогие",nft_sort2:"Сначала редкие",nft_filter:"Фильтр",nft_price:"Цена",nft_from:"от",nft_to2:"до",nft_upto:"до {n}",nft_fromn:"от {n}",nft_mln:"млн",nft_order:"Порядок",nft_found:"Подходит подарков: {n}",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор",
+Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок появится у вас в профиле, в разделе «Мои NFT» — оттуда его можно вывести себе или продать.",nft_to:"Подарок появится в разделе «Мои NFT»",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок появится в разделе «Мои NFT» через пару минут — мы пришлём сообщение.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_col:"Коллекция",nft_search:"Быстрый поиск",nft_none:"Ничего не найдено",nft_minp:"Мин. цена",nft_reset:"Сбросить",nft_apply:"Применить",nft_sort0:"Сначала дешёвые",nft_sort1:"Сначала дорогие",nft_sort2:"Сначала редкие",nft_filter:"Фильтр",nft_price:"Цена",nft_from:"от",nft_to2:"до",nft_upto:"до {n}",nft_fromn:"от {n}",nft_mln:"млн",nft_order:"Порядок",nft_found:"Подходит подарков: {n}",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор",
   nft_fee_in:"В цену входит комиссия Telegram за передачу подарка.",nft_user:"от пользователя",nft_own:"Это ваш подарок — его нельзя купить",
   my_nft:"Мои NFT",my_nft_d:"Продать или вывести свои подарки",my_nft_how:"Как добавить подарок",my_nft_s1:"Напишите {a} любое сообщение (если ещё не писали)",
   my_nft_s2:"Отправьте ему свой NFT-подарок",my_nft_s3:"Через минуту подарок появится здесь — выставьте его на продажу за свою цену или выведите обратно",
@@ -724,11 +724,11 @@ Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные
   nst_held:"В профиле",nst_available:"На продаже",nst_reserved:"Продаётся",nst_withdrawing:"Выводится",
   nft_sell:"Выставить на продажу",nft_newprice:"Изменить цену",nft_unsell:"Снять с продажи",nft_wd:"Вывести себе",nft_yourprice:"Ваша цена, сум",
   nft_youget:"Вы получите: {n} (комиссия магазина {p}%)",nft_buyerpays:"Покупатель заплатит: {n}",nft_listed:"Подарок выставлен на продажу",
-  nft_unlisted:"Снят с продажи",nft_wd_t:"Вывести подарок себе?",nft_wd_d:"Подарок вернётся на ваш аккаунт {u}. Комиссия Telegram за передачу — {n}, спишем с баланса.",
+  nft_unlisted:"Снят с продажи",nft_wd_t:"Вывести подарок себе?",nft_wd_d:"Подарок придёт на ваш аккаунт {u}. Комиссия Telegram за передачу — {n}, спишем с баланса.",nft_wd_free:"Подарок придёт на ваш аккаунт {u}. Комиссия за передачу уже входила в цену — вывод бесплатный.",
   nft_wd_ok:"Подарок отправлен вам в Telegram",nft_wd_fail:"Не удалось вывести — комиссия вернулась на баланс",nft_wd_unk:"Вывод проверяет оператор — напишите в поддержку",
   nft_busy:"Подарок сейчас покупают — попробуйте позже",nft_tab_all:"Все",nft_tab_stock:"В наличии",
   nft_stock_d:"Подарки уже у нас — придут на ваш аккаунт сразу после оплаты.",nft_stock_none:"Сейчас в наличии ничего нет",nft_sold_t:"Продажа NFT",nft_minprice:"Цена — от 1 000 сум"});
-Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a to'g'ridan-to'g'ri akkauntingizga keladi — profilingizda, «Sovg'alar» bo'limida paydo bo'ladi.",nft_to:"Sovg'a {u} ga keladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a operator tasdiqlagach Telegram'ga keladi.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_col:"Kolleksiya",nft_search:"Tezkor qidiruv",nft_none:"Hech narsa topilmadi",nft_minp:"Min. narx",nft_reset:"Tozalash",nft_apply:"Qo'llash",nft_sort0:"Avval arzonlari",nft_sort1:"Avval qimmatlari",nft_sort2:"Avval noyoblari",nft_filter:"Filtr",nft_price:"Narx",nft_from:"dan",nft_to2:"gacha",nft_upto:"{n} gacha",nft_fromn:"{n} dan",nft_mln:"mln",nft_order:"Tartib",nft_found:"Mos sovg'alar: {n}",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh",
+Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a profilingizda, «Mening NFT'larim» bo'limida paydo bo'ladi — u yerdan uni o'zingizga chiqarishingiz yoki sotishingiz mumkin.",nft_to:"Sovg'a «Mening NFT'larim» bo'limida paydo bo'ladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a bir-ikki daqiqada «Mening NFT'larim» bo'limida paydo bo'ladi — xabar yuboramiz.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_col:"Kolleksiya",nft_search:"Tezkor qidiruv",nft_none:"Hech narsa topilmadi",nft_minp:"Min. narx",nft_reset:"Tozalash",nft_apply:"Qo'llash",nft_sort0:"Avval arzonlari",nft_sort1:"Avval qimmatlari",nft_sort2:"Avval noyoblari",nft_filter:"Filtr",nft_price:"Narx",nft_from:"dan",nft_to2:"gacha",nft_upto:"{n} gacha",nft_fromn:"{n} dan",nft_mln:"mln",nft_order:"Tartib",nft_found:"Mos sovg'alar: {n}",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh",
   nft_fee_in:"Narxga sovg'ani o'tkazish uchun Telegram komissiyasi kiradi.",nft_user:"foydalanuvchidan",nft_own:"Bu sizning sovg'angiz — uni sotib olib bo'lmaydi",
   my_nft:"Mening NFT'larim",my_nft_d:"Sovg'alaringizni soting yoki chiqarib oling",my_nft_how:"Sovg'ani qanday qo'shish mumkin",my_nft_s1:"{a} ga istalgan xabar yozing (agar hali yozmagan bo'lsangiz)",
   my_nft_s2:"Unga NFT sovg'angizni yuboring",my_nft_s3:"Bir daqiqadan so'ng sovg'a shu yerda paydo bo'ladi — uni o'z narxingizda soting yoki qaytarib oling",
@@ -736,7 +736,7 @@ Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari"
   nst_held:"Profilda",nst_available:"Sotuvda",nst_reserved:"Sotilmoqda",nst_withdrawing:"Chiqarilmoqda",
   nft_sell:"Sotuvga qo'yish",nft_newprice:"Narxni o'zgartirish",nft_unsell:"Sotuvdan olish",nft_wd:"O'zimga chiqarish",nft_yourprice:"Sizning narxingiz, so'm",
   nft_youget:"Siz olasiz: {n} (do'kon komissiyasi {p}%)",nft_buyerpays:"Xaridor to'laydi: {n}",nft_listed:"Sovg'a sotuvga qo'yildi",
-  nft_unlisted:"Sotuvdan olindi",nft_wd_t:"Sovg'ani o'zingizga chiqarasizmi?",nft_wd_d:"Sovg'a {u} akkauntingizga qaytadi. Telegram o'tkazma komissiyasi — {n}, balansdan yechiladi.",
+  nft_unlisted:"Sotuvdan olindi",nft_wd_t:"Sovg'ani o'zingizga chiqarasizmi?",nft_wd_d:"Sovg'a {u} akkauntingizga keladi. Telegram o'tkazma komissiyasi — {n}, balansdan yechiladi.",nft_wd_free:"Sovg'a {u} akkauntingizga keladi. O'tkazma komissiyasi narxga kirgan edi — chiqarish bepul.",
   nft_wd_ok:"Sovg'a sizga Telegram'da yuborildi",nft_wd_fail:"Chiqarib bo'lmadi — komissiya balansga qaytdi",nft_wd_unk:"Chiqarishni operator tekshiradi — qo'llab-quvvatlashga yozing",
   nft_busy:"Sovg'ani hozir sotib olishmoqda — keyinroq urinib ko'ring",nft_tab_all:"Barchasi",nft_tab_stock:"Mavjud",
   nft_stock_d:"Sovg'alar allaqachon bizda — to'lovdan so'ng darhol akkauntingizga keladi.",nft_stock_none:"Hozircha mavjud sovg'alar yo'q",nft_sold_t:"NFT sotuvi",nft_minprice:"Narx — 1 000 so'mdan"});
@@ -858,7 +858,7 @@ async function sync(){
     const NST=["held","available","reserved","withdrawing"];
     CONFIG.nftMine=(Array.isArray(d.shop.nft_mine)?d.shop.nft_mine:[]).map(x=>({id:num(x.id),title:str(x.title,128),slug:str(x.slug,96),
       image:/^https:\/\/nft\.fragment\.com\//.test(String(x.image||""))?String(x.image):"",price:num(x.price),get:num(x.get),
-      status:NST.includes(x.status)?x.status:"held",attrs:Object.fromEntries(["model","backdrop","symbol"].filter(k=>Array.isArray(x.attrs?.[k])).map(k=>[k,[str(x.attrs[k][0],64),str(x.attrs[k][1],8)]]))})).filter(x=>x.id>0);
+      status:NST.includes(x.status)?x.status:"held",wdFee:num(x.wd_fee),attrs:Object.fromEntries(["model","backdrop","symbol"].filter(k=>Array.isArray(x.attrs?.[k])).map(k=>[k,[str(x.attrs[k][0],64),str(x.attrs[k][1],8)]]))})).filter(x=>x.id>0);
     const v=d.shop.nft_vault||{};
     CONFIG.nftVault={on:!!v.on,account:/^[A-Za-z0-9_]{4,32}$/.test(String(v.account||""))?String(v.account):"",fee:num(v.fee),p2p:Math.min(50,Math.max(0,Number(v.p2p_fee)||0))};
     CONFIG.psn=(Array.isArray(d.shop.psn)?d.shop.psn:[]).map(x=>({try:num(x.try),price:num(x.price),tag:["best","hot"].includes(x.tag)?x.tag:"",
@@ -2421,12 +2421,12 @@ function openNftItem(id){
   haptic();
   const x=nftItem(id); if(!x){ closeSheet(); openNft(); return; }
   GS.id=id;
-  const nick=user.username?"@"+esc(user.username):"", own=(CONFIG.nftMine||[]).some(m=>m.id===id);
+  const nick="ok", own=(CONFIG.nftMine||[]).some(m=>m.id===id);
   openSheet(`${giftImg(x,"nftbig")}
   <h2 style="margin:14px 0 4px">${esc(x.title)}</h2>
   ${nftAttrs(x)||(x.info?`<div class="psninfo">${esc(x.info)}</div>`:"")}
   ${x.user?`<div class="psninfo" style="margin-top:10px">${t("nft_stock_d")}</div>`:""}
-  <div class="upsell nt" style="margin-top:12px"><i>${I.gift}</i><span>${own?t("nft_own"):nick?t("nft_to").replace("{u}",nick):t("nft_need_user")}</span></div>
+  <div class="upsell nt" style="margin-top:12px"><i>${I.gift}</i><span>${own?t("nft_own"):t("nft_to")}</span></div>
   <div class="total">${t("total")}${discTag()}<b>${money(disc(x.price))}</b></div>
   <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px">${t("nft_fee_in")}</div>
   <button class="btn" id="cardBtn" ${nick&&!own?"":"disabled"} onclick="buyNft('card')">${I.card} ${t("pay_card")}</button>
@@ -2435,7 +2435,6 @@ function openNftItem(id){
 }
 function buyNft(mode){
   const x=nftItem(GS.id); if(!x) return;
-  if (!user.username){ toast(t("nft_need_user")); return; }
   doBuy({kind:"nft",qty:x.id,title:`NFT · ${x.title}`,recipient:"",price:disc(x.price)},mode);
 }
 
@@ -2498,7 +2497,7 @@ function nftWithdrawAsk(id){
   const x=myNft(id), v=CONFIG.nftVault||{};
   if(!user.username){ toast(t("nft_need_user")); return; }
   openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div><h2>${t("nft_wd_t")}</h2><p>${esc(x.title)}</p></div></div>
-  <div class="psninfo" style="margin-bottom:14px">${t("nft_wd_d").replace("{u}","@"+esc(user.username)).replace("{n}",money(v.fee||0))}</div>
+  <div class="psninfo" style="margin-bottom:14px">${(x.wdFee?t("nft_wd_d"):t("nft_wd_free")).replace("{u}","@"+esc(user.username)).replace("{n}",money(x.wdFee))}</div>
   <button class="btn" id="wdBtn" onclick="nftWithdraw(${id})">${t("nft_wd")}</button>
   <button class="btn ghost" style="margin-top:8px" onclick="openMyNftItem(${id})">${S.lang==="uz"?"Bekor qilish":"Отмена"}</button>`);
 }
@@ -2506,7 +2505,7 @@ async function nftWithdraw(id){
   const btn=document.getElementById("wdBtn"); if(btn){ btn.disabled=true; btn.innerHTML=`<span class="spin"></span>`; }
   try{
     if(LIVE){ await api("/api/nft/withdraw","POST",{id}); await sync(); }
-    else { CONFIG.nftMine=CONFIG.nftMine.filter(x=>x.id!==id); S.balance-=CONFIG.nftVault.fee; }
+    else { const x=myNft(id); CONFIG.nftMine=CONFIG.nftMine.filter(z=>z.id!==id); S.balance-=x?x.wdFee:0; }
     toast(t("nft_wd_ok")); notify(); openMyNft();
   }catch(e){ if(LIVE) await sync(); apiErr(e); openMyNft(); }
 }
