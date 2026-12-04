@@ -387,6 +387,52 @@ nav button.mid.on svg{filter:none}
 .pk button{position:relative}.pk .tg{position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--inv-bg);color:var(--inv-text);font-style:normal}.pk .tg svg{width:12px;height:12px}
 .nt{display:flex;gap:10px;align-items:flex-start}.nt i{flex:none;display:flex;margin-top:1px}.nt i svg{width:17px;height:17px}
 .upb{display:flex;align-items:center;justify-content:center;gap:8px}.upb svg{width:16px;height:16px}
+.nftg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nftc{display:flex;flex-direction:column;gap:6px;padding:8px 8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left}
+.nftc b{font-size:13px;line-height:1.25;padding:0 4px}.nftc span{font-size:12px;color:var(--muted);padding:0 4px}
+.nfti{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;background:var(--card2)}
+.nftbig{width:100%;aspect-ratio:1;border-radius:20px;object-fit:cover;background:var(--card2);display:block}
+.nftph{display:flex;align-items:center;justify-content:center}.nftph svg{width:40%;height:40%;opacity:.5}
+.nfts{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.nfts svg{width:18px;height:18px;flex-shrink:0}.nfts input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--text);font-size:15px}
+.nfts input::placeholder{color:var(--muted)}.nfts button{width:24px;height:24px;display:grid;place-items:center;color:var(--muted)}.nfts button svg{width:16px;height:16px}
+.nftfb{display:flex;align-items:center;gap:6px;overflow-x:auto;margin:10px -18px 12px;padding:0 18px;scrollbar-width:none}.nftfb::-webkit-scrollbar{display:none}
+.nftfb>button{flex-shrink:0;display:flex;align-items:center;gap:4px;height:36px;padding:0 10px 0 14px;border-radius:18px;font-size:13.5px;font-weight:700;color:var(--text);background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.nftfb>button svg{width:15px;height:15px;color:var(--muted)}.nftfb>button.on{background:var(--inv-bg);color:var(--inv-text);border-color:transparent}.nftfb>button.on svg{color:var(--inv-muted)}
+.nftfb>button.sq{width:36px;padding:0;justify-content:center}.nftfb>button.sq svg{width:17px;height:17px;color:var(--text)}.nftfb>button.on.sq svg{color:var(--inv-text)}
+.nftfb hr{flex-shrink:0;width:1px;height:20px;border:0;background:var(--line);margin:0 2px}
+.nftempty{padding:30px 10px;text-align:center;color:var(--muted);font-size:13.5px}
+#nftpk{position:fixed;left:0;right:0;bottom:0;z-index:43;max-width:520px;margin:0 auto;height:86vh;display:flex;flex-direction:column;background:var(--bg);border-radius:26px 26px 0 0;border-top:1px solid rgba(255,255,255,.25);
+  box-shadow:0 -10px 40px rgba(0,0,0,.5);padding:10px 18px 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+#nftpk.on{transform:none}
+.pkh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pkh h2{font-size:22px;font-weight:800}
+.pkx{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--text)}.pkx svg{width:18px;height:18px}
+.pkcap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:12px 2px 6px}
+.pkl{flex:1;overflow-y:auto;margin:0 -18px;padding:0 18px 12px}
+.pkr{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;text-align:left;color:var(--text)}
+.pkr .im{position:relative;width:56px;height:56px;flex-shrink:0;border-radius:14px;background:var(--card2);overflow:visible}
+.pkr .im img,.pkr .im .nftph{width:100%;height:100%;border-radius:14px;object-fit:cover}
+.pkr .im small{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:1px 6px;border-radius:7px;background:var(--bg);font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pkr .nm{flex:1;min-width:0}.pkr .nm b{display:block;font-size:15.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkr .nm i{display:inline-block;margin-top:3px;font-style:normal;font-size:10.5px;font-weight:700;color:#c4b5fd;background:rgba(139,92,246,.16);padding:1px 6px;border-radius:6px}
+.pkr .pr{text-align:right;font-size:14px;font-weight:800;white-space:nowrap}
+.pkr .cb{width:22px;height:22px;flex-shrink:0;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:var(--inv-text)}
+.pkr .cb svg{width:14px;height:14px;opacity:0}.pkr.on .cb{background:var(--inv-bg);border-color:var(--inv-bg)}.pkr.on .cb svg{opacity:1}
+.pkf{display:flex;gap:10px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin:0 -18px;padding-left:18px;padding-right:18px;background:var(--bg)}
+.pkf .btn{margin:0;flex:1}
+.pfr{display:flex;align-items:center;gap:8px;color:var(--muted)}.pfr .inp{margin:0;flex:1;min-width:0;font-weight:700}
+.pfq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pfq button{height:34px;padding:0 12px;border-radius:17px;font-size:13px;font-weight:700;color:var(--text);background:var(--card);border:1px solid var(--line)}
+.pfq button.on{background:var(--inv-bg);color:var(--inv-text);border-color:transparent}
+.pkr .cb.rd{border-radius:50%}.pfn{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
+.nftc em.nftu{color:#c4b5fd}.mynft .row img,.mynft .row .nftph{width:44px;height:44px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.nsteps{margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.nsteps b{display:block;margin-bottom:6px}.nsteps ol{margin:0;padding-left:18px}.nsteps li+li{margin-top:4px}
+.nftc em{font-style:normal;font-size:11px;color:var(--muted);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nftat{margin-top:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.nftat div{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px}.nftat div+div{border-top:1px solid var(--line)}
+.nftat span{color:var(--muted);width:64px;flex-shrink:0}.nftat b{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nftat i{font-style:normal;font-size:11.5px;font-weight:700;color:#c4b5fd;background:rgba(139,92,246,.16);padding:3px 7px;border-radius:8px}
+.btn[disabled]{opacity:.45;pointer-events:none}
 .psninfo{font-size:13px;line-height:1.45;color:var(--muted);margin:4px 2px 0}
 .psnwarn{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:12.5px;line-height:1.45;background:rgba(255,159,10,.10);border:1px solid rgba(255,159,10,.35)}
 .upsell{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.45;background:var(--card);border:1px solid var(--line)}
@@ -563,6 +609,7 @@ body.noanim #liquid{display:none}
 <div id="liquid"></div>
 <div id="back" onclick="closeSheet()"></div>
 <div id="sheet"></div>
+<div id="nftpk"></div>
 <div id="game"></div>
 <div id="ripples"></div>
 <div id="toast"></div>
@@ -584,6 +631,12 @@ const CONFIG = {
   starPacks: [50, 100, 250, 500, 1000, 2500],
   premium: { 3: 165000, 6: 220000, 12: 395000 },   // ПРИМЕРНЫЕ цены
   // PlayStation Store (Турция): [{try, price, tag, up}] — в живом режиме приходит с сервера (/api/me → shop.psn)
+  // NFT-подарки (MRKT, полуавтомат): [{id,title,image,info,slug,price}] — в живом режиме с сервера (/api/me → shop.nft)
+  nft: [{id:1,title:"Plush Pepe #1520",image:"https://nft.fragment.com/gift/plushpepe-1520.webp",info:"",slug:"PlushPepe-1520",price:3450000,attrs:{model:["X-Ray","2%"],backdrop:["Coral Red","1.5%"],symbol:["Hamburger","0.2%"]}},
+        {id:2,title:"Durov's Cap #1",image:"https://nft.fragment.com/gift/durovscap-1.webp",info:"",slug:"DurovsCap-1",price:1890000,attrs:{model:["Shadow","1%"],backdrop:["Shamrock Green","2%"],symbol:["Ram of Amun","0.4%"]}},
+        {id:3,title:"Heart Locket #811",image:"https://nft.fragment.com/gift/heartlocket-811.webp",info:"",slug:"HeartLocket-811",price:640000,attrs:{},user:true}],
+  nftMine: [{id:9,title:"Snoop Dogg #2104",image:"https://nft.fragment.com/gift/snoopdogg-2104.webp",slug:"SnoopDogg-2104",price:0,get:0,status:"held",wdFee:5800,attrs:{model:["Hustle","1.5%"]}}],
+  nftVault: {on:true,account:"dripdon",fee:5800,p2p:5},
   psn: [{try:500,price:170000,tag:""},{try:1000,price:300000,tag:""},{try:2000,price:630000,tag:"hot",up:{to:2500,add:500,extra:70000,alone:170000}},{try:2500,price:700000,tag:""},{try:5000,price:1350000,tag:"best"}],
   minTopup: 5000,
   card: { number: "8600 0000 0000 0000", holder: "ISM FAMILIYA" },  // ваша карта Humo
@@ -663,6 +716,30 @@ Object.assign(T.uz,{gw_live:"Davom etmoqda",gw:"Konkurs",gw_d:"Do'stlarni taklif
 
 /* ===== ТЕКСТЫ: игры ===== */
 Object.assign(T.ru,{tokens:"Игровые токены",tokens_d:"Токены нельзя купить или вывести. Копите их: 1000 токенов = скидка на Stars и Premium.",daily_get:"Забрать 15",daily_next:"Следующие через",daily_ok:"+15 токенов",bet:"Ставка",mines_n:"Мины",opened:"Открыто",coef:"Коэфф.",payout:"Выплата",cashout:"Забрать",start_game:"Играть",win:"Выигрыш",lose:"Мина! Ставка проиграна",crashed:"Взрыв на",cashed:"Забрано на",rules:"Правила",history_g:"История игр",no_games:"Пока нет игр",mines_rules:"Поле 5×5. Выберите ставку и число мин. Каждая открытая ячейка без мины увеличивает коэффициент. Мина — ставка сгорает. «Забрать» — получить ставку × коэффициент. Положение мин выбирает сервер до начала раунда и не показывает его, пока раунд не закончится. Коэффициенты честные: в среднем игра возвращает 96% ставок.",rocket_rules:"Одна ракета для всех. 7 секунд на ставки, потом взлёт — множитель растёт с 1.00x. В случайный момент ракета взрывается. Успейте нажать «Забрать» — получите ставку × множитель. Точку взрыва сервер выбирает заранее и не показывает до конца раунда.",odds:"Вероятность долететь до коэффициента",fun_only:"Играйте, выполняйте задания и копите токены на скидку.",next_coef:"След.",low_tokens:"Недостаточно токенов",round_active:"Сначала закончите текущий раунд",bad_bet:"Ставка от 2 токенов",open_first:"Сначала откройте хотя бы одну ячейку",launch:"Запустить",flying:"Летим…",game_mines:"Drip Mines",game_rocket:"Drip Rocket",g_sd:"Drip Dash",g_cl:"Drip Climb",g_cl_d:"Qozonda tog'ga chiq. Nazorat nuqtalarisiz",g_cl:"Drip Climb",g_cl_d:"Лезь на гору в казане. Без чекпоинтов",g_sd_d:"Лети и не падай — бесплатно",hint_sd:"Нажимай, чтобы ракета взлетала"});
+Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок появится у вас в профиле, в разделе «Мои NFT» — оттуда его можно вывести себе или продать.",nft_to:"Подарок появится в разделе «Мои NFT»",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок появится в разделе «Мои NFT» через пару минут — мы пришлём сообщение.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_col:"Коллекция",nft_search:"Быстрый поиск",nft_none:"Ничего не найдено",nft_minp:"Мин. цена",nft_reset:"Сбросить",nft_apply:"Применить",nft_sort0:"Сначала дешёвые",nft_sort1:"Сначала дорогие",nft_sort2:"Сначала редкие",nft_filter:"Фильтр",nft_price:"Цена",nft_from:"от",nft_to2:"до",nft_upto:"до {n}",nft_fromn:"от {n}",nft_mln:"млн",nft_order:"Порядок",nft_found:"Подходит подарков: {n}",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор",
+  nft_fee_in:"В цену входит комиссия Telegram за передачу подарка.",nft_user:"от пользователя",nft_own:"Это ваш подарок — его нельзя купить",
+  my_nft:"Мои NFT",my_nft_d:"Продать или вывести свои подарки",my_nft_how:"Как добавить подарок",my_nft_s1:"Напишите {a} любое сообщение (если ещё не писали)",
+  my_nft_s2:"Отправьте ему свой NFT-подарок",my_nft_s3:"Через минуту подарок появится здесь — выставьте его на продажу за свою цену или выведите обратно",
+  my_nft_none:"Подарков пока нет",my_nft_off:"Приём подарков сейчас не работает. Попробуйте позже",my_nft_open:"Открыть {a}",
+  nst_held:"В профиле",nst_available:"На продаже",nst_reserved:"Продаётся",nst_withdrawing:"Выводится",
+  nft_sell:"Выставить на продажу",nft_newprice:"Изменить цену",nft_unsell:"Снять с продажи",nft_wd:"Вывести себе",nft_yourprice:"Ваша цена, сум",
+  nft_youget:"Вы получите: {n} (комиссия магазина {p}%)",nft_buyerpays:"Покупатель заплатит: {n}",nft_listed:"Подарок выставлен на продажу",
+  nft_unlisted:"Снят с продажи",nft_wd_t:"Вывести подарок себе?",nft_wd_d:"Подарок придёт на ваш аккаунт {u}. Комиссия Telegram за передачу — {n}, спишем с баланса.",nft_wd_free:"Подарок придёт на ваш аккаунт {u}. Комиссия за передачу уже входила в цену — вывод бесплатный.",
+  nft_wd_ok:"Подарок отправлен вам в Telegram",nft_wd_fail:"Не удалось вывести — комиссия вернулась на баланс",nft_wd_unk:"Вывод проверяет оператор — напишите в поддержку",
+  nft_busy:"Подарок сейчас покупают — попробуйте позже",nft_tab_all:"Все",nft_tab_stock:"В наличии",
+  nft_stock_d:"Подарки уже у нас — придут на ваш аккаунт сразу после оплаты.",nft_stock_none:"Сейчас в наличии ничего нет",nft_sold_t:"Продажа NFT",nft_minprice:"Цена — от 1 000 сум"});
+Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a profilingizda, «Mening NFT'larim» bo'limida paydo bo'ladi — u yerdan uni o'zingizga chiqarishingiz yoki sotishingiz mumkin.",nft_to:"Sovg'a «Mening NFT'larim» bo'limida paydo bo'ladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a bir-ikki daqiqada «Mening NFT'larim» bo'limida paydo bo'ladi — xabar yuboramiz.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_col:"Kolleksiya",nft_search:"Tezkor qidiruv",nft_none:"Hech narsa topilmadi",nft_minp:"Min. narx",nft_reset:"Tozalash",nft_apply:"Qo'llash",nft_sort0:"Avval arzonlari",nft_sort1:"Avval qimmatlari",nft_sort2:"Avval noyoblari",nft_filter:"Filtr",nft_price:"Narx",nft_from:"dan",nft_to2:"gacha",nft_upto:"{n} gacha",nft_fromn:"{n} dan",nft_mln:"mln",nft_order:"Tartib",nft_found:"Mos sovg'alar: {n}",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh",
+  nft_fee_in:"Narxga sovg'ani o'tkazish uchun Telegram komissiyasi kiradi.",nft_user:"foydalanuvchidan",nft_own:"Bu sizning sovg'angiz — uni sotib olib bo'lmaydi",
+  my_nft:"Mening NFT'larim",my_nft_d:"Sovg'alaringizni soting yoki chiqarib oling",my_nft_how:"Sovg'ani qanday qo'shish mumkin",my_nft_s1:"{a} ga istalgan xabar yozing (agar hali yozmagan bo'lsangiz)",
+  my_nft_s2:"Unga NFT sovg'angizni yuboring",my_nft_s3:"Bir daqiqadan so'ng sovg'a shu yerda paydo bo'ladi — uni o'z narxingizda soting yoki qaytarib oling",
+  my_nft_none:"Hozircha sovg'alar yo'q",my_nft_off:"Sovg'alarni qabul qilish hozir ishlamayapti. Keyinroq urinib ko'ring",my_nft_open:"{a} ni ochish",
+  nst_held:"Profilda",nst_available:"Sotuvda",nst_reserved:"Sotilmoqda",nst_withdrawing:"Chiqarilmoqda",
+  nft_sell:"Sotuvga qo'yish",nft_newprice:"Narxni o'zgartirish",nft_unsell:"Sotuvdan olish",nft_wd:"O'zimga chiqarish",nft_yourprice:"Sizning narxingiz, so'm",
+  nft_youget:"Siz olasiz: {n} (do'kon komissiyasi {p}%)",nft_buyerpays:"Xaridor to'laydi: {n}",nft_listed:"Sovg'a sotuvga qo'yildi",
+  nft_unlisted:"Sotuvdan olindi",nft_wd_t:"Sovg'ani o'zingizga chiqarasizmi?",nft_wd_d:"Sovg'a {u} akkauntingizga keladi. Telegram o'tkazma komissiyasi — {n}, balansdan yechiladi.",nft_wd_free:"Sovg'a {u} akkauntingizga keladi. O'tkazma komissiyasi narxga kirgan edi — chiqarish bepul.",
+  nft_wd_ok:"Sovg'a sizga Telegram'da yuborildi",nft_wd_fail:"Chiqarib bo'lmadi — komissiya balansga qaytdi",nft_wd_unk:"Chiqarishni operator tekshiradi — qo'llab-quvvatlashga yozing",
+  nft_busy:"Sovg'ani hozir sotib olishmoqda — keyinroq urinib ko'ring",nft_tab_all:"Barchasi",nft_tab_stock:"Mavjud",
+  nft_stock_d:"Sovg'alar allaqachon bizda — to'lovdan so'ng darhol akkauntingizga keladi.",nft_stock_none:"Hozircha mavjud sovg'alar yo'q",nft_sold_t:"NFT sotuvi",nft_minprice:"Narx — 1 000 so'mdan"});
 Object.assign(T.ru,{psn_d:"Турция · пополнение в лирах",psn_info:"Код пополнения кошелька PlayStation Store в <b>турецких лирах (₺ TRY)</b>. Номинал — сколько лир придёт на кошелёк PSN, оплата — в сумах. Код придёт в бота.",psn_warn:"Код работает <b>только на аккаунте региона Турция</b>. На аккаунт другой страны он не активируется, возврата за активированный код нет.",psn_nom:"Номинал",psn_region:"Мой аккаунт PlayStation — регион Турция",psn_need_region:"Подтвердите, что аккаунт — регион Турция",psn_code:"Код придёт в бота после подтверждения оператором.",psn_up:"Доплатите всего <b>{extra}</b> и получите <b>{to} ₺</b> — на {add} ₺ больше. Отдельно {add} ₺ стоят {alone}.",psn_upbtn:"Взять {to} ₺ за +{extra}",
   psn_how:"Нет турецкого аккаунта? Как создать",pg_title:"Турецкий аккаунт PSN",pg_sub:"5 минут, бесплатно",
   pg_intro:"Регион у аккаунта PlayStation сменить нельзя, но можно создать <b>второй аккаунт с регионом Турция</b>. Основной аккаунт остаётся как был: игры, сохранения, трофеи и друзья никуда не денутся.",
@@ -735,21 +812,29 @@ async function api(path, method="GET", body){
   return data;
 }
 function apiErr(e){
-  const map={low_balance:"low_balance",bad_username:"bad_username",price_not_set:"err_price",card_not_set:"err_card",
+  const map={nft_sold:"nft_sold",nft_price_changed:"nft_changed",try_again:"nft_retry",low_balance:"low_balance",bad_username:"bad_username",price_not_set:"err_price",card_not_set:"err_card",
     too_many_requests:"err_often",too_many_open_topups:"err_open",bad_amount:"err_amount",unauthorized:"err_auth",
     shop_closed:"err_closed",already_claimed:"claimed",rank_not_reached:"err_rank",
-    low_tokens:"low_tokens",round_active:"round_active",bad_bet:"bad_bet",open_first:"open_first"};
+    low_tokens:"low_tokens",round_active:"round_active",bad_bet:"bad_bet",open_first:"open_first",
+    nft_own:"nft_own",nft_busy:"nft_busy",withdraw_failed:"nft_wd_fail",withdraw_unknown:"nft_wd_unk",bad_price:"nft_minprice"};
   const X={not_betting:["Ставки закрыты — ждите следующий раунд","Tikishlar yopiq — keyingi raundni kuting"],
     already_bet:["Вы уже поставили в этом раунде","Bu raundda allaqachon tikdingiz"],cant_cashout:["Сейчас забрать нельзя","Hozir olib bo'lmaydi"],
     crashed:["Не успели — ракета взорвалась","Ulgurmadingiz — raketa portladi"],coupon_active:["Скидка уже активна","Chegirma allaqachon faol"],
     not_done:["Задание ещё не выполнено","Vazifa hali bajarilmagan"],already:["Награда уже получена","Mukofot allaqachon olingan"]}[e.message];
   if(X){ toast(X[S.lang==="uz"?1:0]); haptic("medium"); return; }
+  if(/^too_early:\d+$/.test(e.message)){                    // Telegram держит подарок несколько дней после получения
+    const d=new Date(+e.message.split(":")[1]*1000), p=n=>String(n).padStart(2,"0"), w=`${p(d.getDate())}.${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    toast(S.lang==="uz"?`Telegram sovg'ani ${w} dan chiqarishga ruxsat beradi. Hozir uni sotishingiz mumkin`
+                       :`Telegram разрешит вывод с ${w}. Сейчас подарок можно продать`); haptic("medium"); return; }
+  if(["nft_sold","nft_price_changed"].includes(e.message)) sync();      // свежие лоты и цены
   toast(t(map[e.message]||"err_generic")); haptic("medium");
 }
 function histTitle(h){
   if (h.kind==="stars") return `${fmt(h.qty)} ${t("stars_w")}`;
   if (h.kind==="premium") return `Premium ${h.qty} ${t("months")}`;
   if (h.kind==="psn") return `PlayStation Store · ${fmt(h.qty)} ₺`;
+  if (h.kind==="nft") return `NFT · ${h.title||("#"+h.qty)}`;
+  if (h.kind==="nft_sale") return `${t("nft_sold_t")} · ${String(h.title||"").replace(/^Продажа NFT\s*/,"").replace(/\s*\(заказ #\d+\)$/,"")}`;
   if (h.kind==="reward") return `${t("reward")}: ${rewardText(CONFIG.ranks[h.rank]||{})}`;
   if (h.kind==="game") return `${h.game==="mines"?"Mines":"Rocket"} · ${h.bet} → ${h.payout}${h.payout?` (${h.multiplier}x)`:""}`;
   if (h.kind==="prize") return `${t("prize")}: ${h.place} ${t("gw_place")}${h.prize?" — "+h.prize:""}`;
@@ -769,6 +854,17 @@ async function sync(){
     CONFIG.autoPay=d.shop.auto_pay; CONFIG.pricesReady=d.shop.star_price>0;
     // каталог PSN: только числа и известные метки — данные идут в onclick/HTML
     const num=v=>Math.max(0,Math.floor(Number(v)||0));
+    const str=(v,n)=>String(v??"").slice(0,n);
+    CONFIG.nft=(Array.isArray(d.shop.nft)?d.shop.nft:[]).map(x=>({id:num(x.id),price:num(x.price),title:str(x.title,128),info:str(x.info,256),
+      slug:str(x.slug,96),image:/^https:\/\/nft\.fragment\.com\//.test(String(x.image||""))?String(x.image):"",col:str(x.col||String(x.title||"").replace(/\s*#\d+$/,""),64),
+      attrs:Object.fromEntries(["model","backdrop","symbol"].filter(k=>Array.isArray(x.attrs?.[k])).map(k=>[k,[str(x.attrs[k][0],64),str(x.attrs[k][1],8)]])),
+      user:x.src==="user"})).filter(x=>x.id>0&&x.price>0);
+    const NST=["held","available","reserved","withdrawing"];
+    CONFIG.nftMine=(Array.isArray(d.shop.nft_mine)?d.shop.nft_mine:[]).map(x=>({id:num(x.id),title:str(x.title,128),slug:str(x.slug,96),
+      image:/^https:\/\/nft\.fragment\.com\//.test(String(x.image||""))?String(x.image):"",price:num(x.price),get:num(x.get),
+      status:NST.includes(x.status)?x.status:"held",wdFee:num(x.wd_fee),attrs:Object.fromEntries(["model","backdrop","symbol"].filter(k=>Array.isArray(x.attrs?.[k])).map(k=>[k,[str(x.attrs[k][0],64),str(x.attrs[k][1],8)]]))})).filter(x=>x.id>0);
+    const v=d.shop.nft_vault||{};
+    CONFIG.nftVault={on:!!v.on,account:/^[A-Za-z0-9_]{4,32}$/.test(String(v.account||""))?String(v.account):"",fee:num(v.fee),p2p:Math.min(50,Math.max(0,Number(v.p2p_fee)||0))};
     CONFIG.psn=(Array.isArray(d.shop.psn)?d.shop.psn:[]).map(x=>({try:num(x.try),price:num(x.price),tag:["best","hot"].includes(x.tag)?x.tag:"",
       up:x.up?{to:num(x.up.to),add:num(x.up.add),extra:num(x.up.extra),alone:num(x.up.alone)}:null})).filter(x=>x.try>0&&x.price>0);
     render();
@@ -974,6 +1070,7 @@ function homeView(){
     <button class="pc glass tap" onclick="openPremium()"><span class="badge">AUTO</span><div class="ic">${prodIcon("premium")}</div><div class="t">Telegram Premium</div><div class="d">${t("prem_d")}</div></button>
   </div>
   <button class="pc pcw glass tap" onclick="openPsn()"${CONFIG.psn.length?"":` style="opacity:.75"`}><span class="badge">${CONFIG.psn.length?"TR":t("soon")}</span><div class="ic">${I.game}</div><div><div class="t">PlayStation Store</div><div class="d">${t("psn_d")}</div></div></button>
+  <button class="pc pcw glass tap" onclick="openNft()"${CONFIG.nft.length?"":` style="opacity:.75"`}><span class="badge">${CONFIG.nft.length?"NFT":t("soon")}</span><div class="ic">${I.gift}</div><div><div class="t">${t("nft_t")}</div><div class="d">${t("nft_d")}</div></div></button>
   <button class="wide glass tap" onclick="go('giveaway')"><div class="wi">${I.gift}</div><div class="wt"><b>${t("gw")}</b>${gwLive()||`<span>${t("gw_d")}</span>`}</div><span class="chev">${I.chev}</span></button>
   <button class="wide glass tap" onclick="go('rating')"><div class="wi">${I.trophy}</div><div class="wt"><b>${t("top")}</b><span>${t("top_d")}</span></div><span class="chev">${I.chev}</span></button>`;
 }
@@ -1012,8 +1109,8 @@ function historyView(){
   const body = !list.length ? `<div class="empty">${I.box}<b>${t("empty_history")}</b>${t("empty_hint")}</div>`
    : `<div class="glass card">${list.map(h=>{
       const d=new Date(h.date), ds=d.toLocaleDateString("ru-RU")+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
-      const ic = h.kind==="topup"?I.wallet : h.kind==="atm"?I.atm : (h.kind==="reward"||h.kind==="prize")?I.gift : h.kind==="game"?(h.game==="mines"?I.gem:I.rocket) : mini(h.kind==="stars"?"stars":"premium");
-      const sign = (h.kind==="topup"||h.kind==="atm")?"+":(h.kind==="reward"||h.kind==="prize"||h.kind==="game")?"":"−";
+      const ic = h.kind==="topup"?I.wallet : h.kind==="atm"?I.atm : (h.kind==="reward"||h.kind==="prize"||h.kind==="nft"||h.kind==="nft_sale")?I.gift : h.kind==="game"?(h.game==="mines"?I.gem:I.rocket) : mini(h.kind==="stars"?"stars":"premium");
+      const sign = (h.kind==="topup"||h.kind==="atm"||h.kind==="nft_sale")?"+":(h.kind==="reward"||h.kind==="prize"||h.kind==="game")?"":"−";
       return `<div class="row"><div class="ri">${ic}</div><div class="rt"><b>${esc(h.title)}</b><span>${h.recipient&&h.kind!=="topup"&&h.kind!=="atm"?"@"+esc(h.recipient)+" · ":""}${ds}</span></div>
       <div style="text-align:right">${h.price?`<b style="font-size:13px">${sign}${fmt(h.price)}</b><br>`:""}${stBadge(h.status)}</div></div>`;}).join("")}</div>`;
   return `${demoBar()}<div class="title"><h2>${t("orders")}</h2></div>${body}`;
@@ -1035,6 +1132,7 @@ function profileView(){
   <div class="cap">${t("services")}</div>
   <div class="glass card">
     <button class="row tap" onclick="invite()"><div class="ri">${I.people}</div><div class="rt"><b>${t("invite")}</b><span>${t("invite_d")}</span></div><span class="chev">${I.chev}</span></button>
+    <button class="row tap" onclick="openMyNft()"><div class="ri">${I.gift}</div><div class="rt"><b>${t("my_nft")}${(CONFIG.nftMine||[]).length?` · ${CONFIG.nftMine.length}`:""}</b><span>${t("my_nft_d")}</span></div><span class="chev">${I.chev}</span></button>
     <button class="row tap" onclick="openPromo()"><div class="ri">${I.tag}</div><div class="rt"><b>${t("promo")}</b><span>${t("promo_d")}</span></div><span class="chev">${I.chev}</span></button>
     <button class="row tap" onclick="openSupport()"><div class="ri">${I.headset}</div><div class="rt"><b>${t("support")}</b><span>${t("support_d")}</span></div><span class="chev">${I.chev}</span></button>
     ${CONFIG.reviews?`<button class="row tap" onclick="haptic();openLink(CONFIG.reviews)"><div class="ri">${I.check}</div><div class="rt"><b>${S.lang==="uz"?"Sharhlar":"Отзывы"}</b><span>${S.lang==="uz"?"Barcha xaridlar shu yerda":"Все покупки наших клиентов"}</span></div><span class="chev">${I.chev}</span></button>`:""}
@@ -1123,7 +1221,7 @@ async function payDirect(o,full){
     const btn=document.getElementById(full?"cardBtn":"balBtn"), old=btn?btn.innerHTML:"";
     if(btn){ btn.disabled=true; btn.innerHTML=`<span class="spin"></span>`; }
     try{
-      const d=await api("/api/order/pay","POST",{product:o.kind,quantity:qty,recipient:o.recipient||"",full:!!full});
+      const d=await api("/api/order/pay","POST",{product:o.kind,quantity:qty,recipient:o.recipient||"",price:o.kind==="nft"?o.price:0,full:!!full});
       closeSheet(); if(!full) toast(t("pay_need")); haptic("medium");
       TS={step:"pay",method:"uzcard",amount:"",id:d.id,exact:d.exact,card:{number:d.card_number,holder:d.card_holder},order};
       payLeft=d.expires_in; liquid(()=>{ view="topup"; render(); startTimer(); });
@@ -2057,9 +2155,9 @@ async function pAdminSet(tg,on){
 
 /* ===== РЕНДЕР ===== */
 function render(){
-  const V={home:homeView,rating:ratingView,games:gamesView,topup:topupView,history:historyView,profile:profileView,giveaway:giveawayView,gwadmin:gwAdminView,panel:panelView}[view]||homeView;
+  const V={home:homeView,rating:ratingView,games:gamesView,topup:topupView,history:historyView,profile:profileView,giveaway:giveawayView,gwadmin:gwAdminView,panel:panelView,nft:nftView}[view]||homeView;
   document.getElementById("app").innerHTML=`<div class="view">${V()}</div>`;
-  const navView = (view==="rating"||view==="giveaway") ? "home" : (view==="gwadmin"||view==="panel") ? "profile" : view;
+  const navView = (view==="rating"||view==="giveaway"||view==="nft") ? "home" : (view==="gwadmin"||view==="panel") ? "profile" : view;
   document.getElementById("nav").innerHTML=[["home",I.home],["games",I.game],["topup",I.wallet],["history",I.clock,"orders"],["profile",I.userI]]
     .map(([v,ic,lbl])=>`<button class="${v==="topup"?"mid ":""}${navView===v?"on":""}" onclick="go('${v}')">${ic}${t(lbl||v)}</button>`).join("");
   updateBack();
@@ -2079,11 +2177,12 @@ function toggle(k){ S[k]=!S[k]; save(); applyTheme(); haptic(); render(); }
 /* ===== КНОПКА «НАЗАД» TELEGRAM ===== */
 function sheetOpen(){ return document.getElementById("sheet").classList.contains("on"); }
 function gameOpen(){ return document.getElementById("game").classList.contains("on"); }
-function canBack(){ return gameOpen() || sheetOpen() || view==="rating" || view==="giveaway" || view==="gwadmin" || view==="panel" || (view==="topup" && TS.step!=="method"); }
+function canBack(){ return gameOpen() || sheetOpen() || view==="rating" || view==="giveaway" || view==="nft" || view==="gwadmin" || view==="panel" || (view==="topup" && TS.step!=="method"); }
 function doBack(){
   if (gameOpen()) closeGame();
+  else if (nftPkOpen()) nftPkClose();
   else if (sheetOpen()) closeSheet();
-  else if (view==="rating" || view==="giveaway") go("home");
+  else if (view==="rating" || view==="giveaway" || view==="nft") go("home");
   else if (view==="gwadmin") go(S.panel?"panel":"profile");
   else if (view==="panel") go("profile");
   else if (view==="topup" && TS.step!=="method") topBack();
@@ -2097,7 +2196,7 @@ function openSheet(html){
   sh.innerHTML=`<div class="grab"></div>`+html; sh.scrollTop=0;
   sh.classList.add("on"); document.getElementById("back").classList.add("on"); updateBack();
 }
-function closeSheet(){ document.getElementById("sheet").classList.remove("on"); document.getElementById("back").classList.remove("on"); updateBack(); }
+function closeSheet(){ document.getElementById("nftpk").classList.remove("on"); document.getElementById("sheet").classList.remove("on"); document.getElementById("back").classList.remove("on"); updateBack(); }
 
 /* ----- Звёзды ----- */
 let SO={who:"me",friend:"",qty:100,custom:false};
@@ -2195,6 +2294,226 @@ function openPsnRedeem(){
   <div class="psnwarn nt"><i>${I.alert}</i><span>${t("pr_err")}</span></div>
   <button class="btn" style="margin-top:16px" onclick="closeSheet()">${t("pr_done")}</button>`);
 }
+/* ----- NFT-подарки (MRKT, полуавтомат): витрина и окно подарка ----- */
+let GS={id:0,col:""};
+const nftCol=x=>x.col||x.title.replace(/\s*#\d+$/,"");
+function nftAttrs(x){
+  const rows=[["model","nft_model"],["backdrop","nft_bg"],["symbol","nft_sym"]].filter(([k])=>x.attrs&&x.attrs[k]);
+  return rows.length?`<div class="nftat">${rows.map(([k,l])=>`<div><span>${t(l)}</span><b>${esc(x.attrs[k][0])}</b>${x.attrs[k][1]?`<i>${esc(x.attrs[k][1])}</i>`:""}</div>`).join("")}</div>`:"";
+}
+const nftItem=id=>CONFIG.nft.find(x=>x.id===id);
+const giftImg=(x,cls)=>x.image?`<img class="${cls}" src="${esc(x.image)}" alt="" loading="lazy">`:`<div class="${cls} nftph">${I.gift}</div>`;
+function openNft(){
+  if (!CONFIG.nft.length && !(CONFIG.nftMine||[]).length){ haptic(); toast(t("soon_t")); return; }
+  if (sheetOpen()) closeSheet();
+  go("nft");
+}
+/* страница «NFT-подарки»: вкладки «Все» / «В наличии» (подарки пользователей — уже на аккаунте магазина) */
+function nftView(){
+  const nStock=CONFIG.nft.filter(x=>x.user).length;
+  return `${demoBar()}
+  <div class="title"><button class="back glass tap" onclick="go('home')">${I.left}</button><div style="flex:1"><h2>${t("nft_t")}</h2><span style="font-size:12px;color:var(--muted)">${t("nft_d")}</span></div>
+    <button class="back glass tap" onclick="openMyNft()" aria-label="${t("my_nft")}">${I.gift}</button></div>
+  <div class="seg glass" style="margin-bottom:12px"><button class="${NF.tab!=="stock"?"on":""}" onclick="nftTab('all')">${t("nft_tab_all")} · ${CONFIG.nft.length}</button>
+    <button class="${NF.tab==="stock"?"on":""}" onclick="nftTab('stock')">${t("nft_tab_stock")} · ${nStock}</button></div>
+  <div class="psninfo" style="margin-bottom:12px">${NF.tab==="stock"?t("nft_stock_d"):t("nft_info")} ${t("nft_fee_in")}</div>
+  ${nftGrid()}`;
+}
+function nftTab(k){ if(NF.tab===k) return; haptic(); NF.tab=k; render(); }
+/* фильтры: NF.q — поиск, NF.col/model/backdrop/symbol — выбранные значения, NF.sort — порядок */
+let NF={q:"",col:[],model:[],backdrop:[],symbol:[],sort:0,pmin:0,pmax:0,tab:"all"}, PK=null;
+const NI={search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),down:sv('<path d="M6 9l6 6 6-6"/>',2.2),x:sv('<path d="M6 6l12 12M18 6L6 18"/>',2.2),
+  sort:sv('<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>'),reset:sv('<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'),ok:sv('<path d="M5 12l5 5 9-10"/>',3)};
+const NFK=[["col","nft_col"],["model","nft_model"],["backdrop","nft_bg"],["symbol","nft_sym"]];
+const nftVal=(x,k)=>k==="col"?nftCol(x):(x.attrs&&x.attrs[k]?x.attrs[k][0]:"");
+function nftPass(x,skip){
+  if(NF.tab==="stock" && !x.user) return false;
+  for(const [k] of NFK) if(k!==skip && NF[k].length && !NF[k].includes(nftVal(x,k))) return false;
+  const p=disc(x.price); if((NF.pmin&&p<NF.pmin)||(NF.pmax&&p>NF.pmax)) return false;
+  const q=NF.q.trim().toLowerCase();
+  if(q && ![x.title,x.slug,...NFK.map(([k])=>nftVal(x,k))].join(" ").toLowerCase().includes(q)) return false;
+  return true;
+}
+const NSORT=[(a,b)=>a.price-b.price,(a,b)=>b.price-a.price,(a,b)=>nftRare(a)-nftRare(b)];
+function nftRare(x){ let r=1; for(const k of ["model","backdrop","symbol"]){ const p=parseFloat(x.attrs&&x.attrs[k]&&x.attrs[k][1]); if(p>0) r*=p/100; } return r; }
+function nftGrid(){
+  return `<div class="nfts">${NI.search}<input id="nftQ" placeholder="${t("nft_search")}" value="${esc(NF.q)}" oninput="NF.q=this.value;nftRedraw()" autocomplete="off">
+    <button id="nftQx" onclick="NF.q='';document.getElementById('nftQ').value='';nftRedraw()" style="${NF.q?"":"display:none"}">${NI.x}</button></div>
+  <div class="nftfb" id="nftFb">${nftBar()}</div>
+  <div id="nftList">${nftCards()}</div>`;
+}
+function nftBar(){
+  return `<button class="sq${NF.pmin||NF.pmax?" on":""}" onclick="nftPf()" aria-label="filter">${NI.reset}</button>
+  <button class="sq${NF.sort?" on":""}" onclick="nftSort()" aria-label="sort">${NI.sort}</button><hr>
+  ${NFK.map(([k,l])=>`<button class="${NF[k].length?"on":""}" onclick="nftPk('${k}')">${t(l)}${NF[k].length?" · "+NF[k].length:""}${NI.down}</button>`).join("")}`;
+}
+function nftCards(){
+  const list=CONFIG.nft.filter(x=>nftPass(x)).sort(NSORT[NF.sort]);
+  if(!list.length) return `<div class="nftempty">${NF.tab==="stock"&&!CONFIG.nft.some(x=>x.user)?t("nft_stock_none"):t("nft_none")}</div>`;
+  return `<div class="nftg">${list.map(x=>`<button class="nftc tap" onclick="openNftItem(${x.id})">${giftImg(x,"nfti")}<b>${esc(x.title)}</b>${x.attrs?.model?`<em>${esc(x.attrs.model[0])}${x.attrs.model[1]?" · "+esc(x.attrs.model[1]):""}</em>`:""}<span>${money(disc(x.price))}</span>${x.user?`<em class="nftu">${t("nft_tab_stock")}</em>`:""}</button>`).join("")}</div>`;
+}
+function nftRedraw(){
+  const l=document.getElementById("nftList"); if(l) l.innerHTML=nftCards();
+  const f=document.getElementById("nftFb"); if(f) f.innerHTML=nftBar();
+  const x=document.getElementById("nftQx"); if(x) x.style.display=NF.q?"":"none";
+}
+/* окно «Фильтр»: цена от/до (в сумах, с учётом скидки) и порядок */
+const NPR=[[0,100000],[100000,500000],[500000,1000000],[1000000,0]];
+function nftPf(){
+  haptic(); PK={k:"",pmin:NF.pmin,pmax:NF.pmax,sort:NF.sort};
+  const el=document.getElementById("nftpk");
+  el.innerHTML=`<div class="grab"></div><div class="pkh"><h2>${t("nft_filter")}</h2><button class="pkx" onclick="nftPkClose()">${NI.x}</button></div>
+  <div class="pkl"><div class="pkcap" style="margin-top:4px"><span>${t("nft_price")}, ${t("sum")}</span></div>
+  <div class="pfr"><input class="inp" id="pfMin" type="number" inputmode="numeric" placeholder="${t("nft_from")}" value="${PK.pmin||""}" oninput="PK.pmin=Math.max(0,parseInt(this.value)||0);nftPfDraw(1)">
+  <span>—</span><input class="inp" id="pfMax" type="number" inputmode="numeric" placeholder="${t("nft_to2")}" value="${PK.pmax||""}" oninput="PK.pmax=Math.max(0,parseInt(this.value)||0);nftPfDraw(1)"></div>
+  <div class="pfq" id="pfQ"></div>
+  <div class="pkcap"><span>${t("nft_order")}</span></div><div id="pfS"></div>
+  <div class="pfn" id="pfN"></div></div>
+  <div class="pkf"><button class="btn ghost" onclick="nftPfReset()">${t("nft_reset")}</button><button class="btn" onclick="nftPfApply()">${t("nft_apply")}</button></div>`;
+  nftPfDraw(); el.classList.add("on"); updateBack();
+}
+const nftShort=n=>n>=1e6?(n/1e6+"").replace(".",",")+" "+t("nft_mln"):fmt(n);
+function nftPfDraw(typing){
+  if(!typing){ const a=document.getElementById("pfMin"), b=document.getElementById("pfMax"); if(a) a.value=PK.pmin||""; if(b) b.value=PK.pmax||""; }
+  document.getElementById("pfQ").innerHTML=NPR.map(([a,b],i)=>`<button class="${PK.pmin===a&&PK.pmax===b?"on":""}" onclick="nftPfQ(${i})">${!a?t("nft_upto").replace("{n}",nftShort(b)):!b?t("nft_fromn").replace("{n}",nftShort(a)):nftShort(a)+" – "+nftShort(b)}</button>`).join("");
+  document.getElementById("pfS").innerHTML=[0,1,2].map(i=>`<button class="pkr${PK.sort===i?" on":""}" onclick="PK.sort=${i};haptic();nftPfDraw()"><div class="nm"><b style="font-size:15px">${t("nft_sort"+i)}</b></div><div class="cb rd">${NI.ok}</div></button>`).join("");
+  const sv0={pmin:NF.pmin,pmax:NF.pmax}; NF.pmin=PK.pmin; NF.pmax=PK.pmax;
+  const n=CONFIG.nft.filter(x=>nftPass(x)).length; Object.assign(NF,sv0);
+  document.getElementById("pfN").textContent=t("nft_found").replace("{n}",n);
+}
+function nftPfQ(i){ haptic(); const [a,b]=NPR[i]; [PK.pmin,PK.pmax]=PK.pmin===a&&PK.pmax===b?[0,0]:[a,b]; nftPfDraw(); }
+function nftPfReset(){ PK.pmin=0; PK.pmax=0; PK.sort=0; for(const [k] of NFK) NF[k]=[]; nftPfDraw(); }
+function nftPfApply(){
+  if(PK.pmax&&PK.pmin>PK.pmax) [PK.pmin,PK.pmax]=[PK.pmax,PK.pmin];
+  NF.pmin=PK.pmin; NF.pmax=PK.pmax; NF.sort=PK.sort; nftPkClose(); nftRedraw();
+}
+function nftSort(){ haptic(); NF.sort=(NF.sort+1)%NSORT.length; toast(t("nft_sort"+NF.sort)); nftRedraw(); }
+/* окно выбора: варианты из лотов, которые проходят остальные фильтры */
+function nftOpts(k){
+  const m=new Map();
+  for(const x of CONFIG.nft){ if(!nftPass(x,k)) continue; const v=nftVal(x,k); if(!v) continue;
+    const o=m.get(v)||{v,n:0,min:Infinity,img:x,pct:k!=="col"&&x.attrs[k][1]||""};
+    o.n++; if(x.price<o.min){ o.min=x.price; o.img=x; } m.set(v,o); }
+  for(const v of NF[k]) if(!m.has(v)) m.set(v,{v,n:0,min:0,img:{},pct:""});   // выбранное не пропадает
+  return [...m.values()];
+}
+const nftPkOpen=()=>document.getElementById("nftpk").classList.contains("on");
+function nftPk(k){
+  haptic(); PK={k,sel:[...NF[k]],q:"",by:"name"};
+  const el=document.getElementById("nftpk"), l=t(NFK.find(z=>z[0]===k)[1]);
+  el.innerHTML=`<div class="grab"></div><div class="pkh"><h2>${l}</h2><button class="pkx" onclick="nftPkClose()">${NI.x}</button></div>
+  <div class="nfts">${NI.search}<input placeholder="${t("nft_search")}" oninput="PK.q=this.value;nftPkList()" autocomplete="off"></div>
+  <div class="pkcap"><button onclick="PK.by='name';nftPkList()">${l}</button><button onclick="PK.by='price';nftPkList()">${t("nft_minp")}</button></div>
+  <div class="pkl" id="pkl"></div>
+  <div class="pkf"><button class="btn ghost" onclick="PK.sel=[];nftPkList()">${t("nft_reset")}</button><button class="btn" onclick="nftPkApply()">${t("nft_apply")}</button></div>`;
+  nftPkList(); el.classList.add("on"); updateBack();
+}
+function nftPkList(){
+  const q=PK.q.trim().toLowerCase();
+  const o=nftOpts(PK.k).filter(z=>!q||z.v.toLowerCase().includes(q))
+    .sort(PK.by==="price"?(a,b)=>(a.min||1e18)-(b.min||1e18):(a,b)=>a.v.localeCompare(b.v));
+  PK.list=o.map(z=>z.v);
+  document.getElementById("pkl").innerHTML=o.length?o.map((z,i)=>`<button class="pkr${PK.sel.includes(z.v)?" on":""}" onclick="nftPkTog(${i})">
+    <div class="im">${giftImg(z.img,"")}${z.n?`<small>${z.n}</small>`:""}</div>
+    <div class="nm"><b>${esc(z.v)}</b>${z.pct?`<i>${esc(z.pct)}</i>`:""}</div>
+    <div class="pr">${z.min?money(disc(z.min)):""}</div><div class="cb">${NI.ok}</div></button>`).join(""):`<div class="nftempty">${t("nft_none")}</div>`;
+}
+function nftPkTog(i){ haptic(); const v=PK.list[i]; PK.sel=PK.sel.includes(v)?PK.sel.filter(z=>z!==v):[...PK.sel,v]; nftPkList(); }
+function nftPkApply(){ NF[PK.k]=PK.sel; nftPkClose(); nftRedraw(); }
+function nftPkClose(){ document.getElementById("nftpk").classList.remove("on"); updateBack(); }
+function openNftItem(id){
+  haptic();
+  const x=nftItem(id); if(!x){ closeSheet(); openNft(); return; }
+  GS.id=id;
+  const nick="ok", own=(CONFIG.nftMine||[]).some(m=>m.id===id);
+  openSheet(`${giftImg(x,"nftbig")}
+  <h2 style="margin:14px 0 4px">${esc(x.title)}</h2>
+  ${nftAttrs(x)||(x.info?`<div class="psninfo">${esc(x.info)}</div>`:"")}
+  ${x.user?`<div class="psninfo" style="margin-top:10px">${t("nft_stock_d")}</div>`:""}
+  <div class="upsell nt" style="margin-top:12px"><i>${I.gift}</i><span>${own?t("nft_own"):t("nft_to")}</span></div>
+  <div class="total">${t("total")}${discTag()}<b>${money(disc(x.price))}</b></div>
+  <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px">${t("nft_fee_in")}</div>
+  <button class="btn" id="cardBtn" ${nick&&!own?"":"disabled"} onclick="buyNft('card')">${I.card} ${t("pay_card")}</button>
+  <button class="btn ghost" id="balBtn" style="margin-top:8px" ${nick&&!own?"":"disabled"} onclick="buyNft('bal')">${t("pay_bal")} · ${money(S.balance)}</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeSheet();openNft()">${t("nft_back")}</button>`);
+}
+function buyNft(mode){
+  const x=nftItem(GS.id); if(!x) return;
+  doBuy({kind:"nft",qty:x.id,title:`NFT · ${x.title}`,recipient:"",price:disc(x.price)},mode);
+}
+
+/* ----- Мои NFT: подарки пользователя на аккаунте магазина (прислал сам) — продать, снять, вывести ----- */
+function openMyNft(){
+  haptic();
+  const v=CONFIG.nftVault||{}, list=CONFIG.nftMine||[], acc=v.account?"@"+esc(v.account):"";
+  openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div><h2>${t("my_nft")}</h2><p>${t("my_nft_d")}</p></div></div>
+  ${v.on&&acc?`<div class="nsteps"><b>${t("my_nft_how")}</b><ol><li>${t("my_nft_s1").replace("{a}",acc)}</li><li>${t("my_nft_s2")}</li><li>${t("my_nft_s3")}</li></ol></div>
+    <button class="btn ghost" style="margin-bottom:14px" onclick="openLink('https://t.me/${esc(v.account)}')">${t("my_nft_open").replace("{a}",acc)}</button>`
+    :`<div class="warn" style="margin-bottom:14px">${I.alert}<span>${t("my_nft_off")}</span></div>`}
+  ${list.length?`<div class="glass card mynft">${list.map(x=>`<button class="row tap" onclick="openMyNftItem(${x.id})">${giftImg(x,"")}
+    <div class="rt"><b>${esc(x.title)}</b><span>${t("nst_"+x.status)}${x.status==="available"?" · "+money(x.price):""}</span></div><span class="chev">${I.chev}</span></button>`).join("")}</div>`
+    :`<div class="nftempty">${t("my_nft_none")}</div>`}`);
+}
+const myNft=id=>(CONFIG.nftMine||[]).find(x=>x.id===id);
+function openMyNftItem(id){
+  haptic();
+  const x=myNft(id); if(!x){ openMyNft(); return; }
+  const v=CONFIG.nftVault||{}, free=x.status==="held"||x.status==="available";
+  openSheet(`${giftImg(x,"nftbig")}
+  <h2 style="margin:14px 0 4px">${esc(x.title)}</h2>
+  <div class="psninfo">${t("nst_"+x.status)}${x.status==="available"?" · "+money(x.price):""}</div>
+  ${nftAttrs(x)}
+  ${free?`<div class="lbl2" style="margin-top:14px">${t("nft_yourprice")}</div>
+    <input class="inp" id="nftPrice" type="number" inputmode="numeric" min="1000" value="${x.price||""}" oninput="nftSellCalc()">
+    <div id="nftCalc" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;line-height:1.5"></div>
+    <button class="btn" id="sellBtn" onclick="nftSell(${x.id})">${x.status==="available"?t("nft_newprice"):t("nft_sell")}</button>
+    ${x.status==="available"?`<button class="btn ghost" style="margin-top:8px" onclick="nftUnsell(${x.id})">${t("nft_unsell")}</button>`:""}
+    <button class="btn ghost" style="margin-top:8px" onclick="nftWithdrawAsk(${x.id})">${t("nft_wd")}</button>`:""}
+  <button class="btn ghost" style="margin-top:8px" onclick="openMyNft()">${t("my_nft")}</button>`);
+  if(free) nftSellCalc();
+}
+function nftSellCalc(){
+  const el=document.getElementById("nftCalc"); if(!el) return;
+  const v=CONFIG.nftVault||{}, p=Math.max(0,parseInt(document.getElementById("nftPrice").value)||0);
+  if(p<1000){ el.textContent=t("nft_minprice"); return; }
+  const get=Math.floor(p*(100-(v.p2p||0))/100/100)*100;
+  el.innerHTML=`${t("nft_youget").replace("{n}","<b>"+money(get)+"</b>").replace("{p}",v.p2p||0)}<br>${t("nft_buyerpays").replace("{n}",money(p+(v.fee||0)))}`;
+}
+async function nftSell(id){
+  const p=parseInt(document.getElementById("nftPrice").value)||0;
+  if(p<1000){ toast(t("nft_minprice")); haptic("medium"); return; }
+  const btn=document.getElementById("sellBtn"); if(btn){ btn.disabled=true; btn.innerHTML=`<span class="spin"></span>`; }
+  try{
+    if(LIVE) await api("/api/nft/sell","POST",{id,price:p});
+    else { const x=myNft(id); x.status="available"; x.price=p; }
+    if(LIVE) await sync();
+    toast(t("nft_listed")); notify(); openMyNftItem(id);
+  }catch(e){ if(btn){ btn.disabled=false; btn.textContent=t("nft_sell"); } apiErr(e); }
+}
+async function nftUnsell(id){
+  try{
+    if(LIVE){ await api("/api/nft/unsell","POST",{id}); await sync(); } else myNft(id).status="held";
+    toast(t("nft_unlisted")); openMyNftItem(id);
+  }catch(e){ apiErr(e); }
+}
+function nftWithdrawAsk(id){
+  haptic();
+  const x=myNft(id), v=CONFIG.nftVault||{};
+  if(!user.username){ toast(t("nft_need_user")); return; }
+  openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div><h2>${t("nft_wd_t")}</h2><p>${esc(x.title)}</p></div></div>
+  <div class="psninfo" style="margin-bottom:14px">${(x.wdFee?t("nft_wd_d"):t("nft_wd_free")).replace("{u}","@"+esc(user.username)).replace("{n}",money(x.wdFee))}</div>
+  <button class="btn" id="wdBtn" onclick="nftWithdraw(${id})">${t("nft_wd")}</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="openMyNftItem(${id})">${S.lang==="uz"?"Bekor qilish":"Отмена"}</button>`);
+}
+async function nftWithdraw(id){
+  const btn=document.getElementById("wdBtn"); if(btn){ btn.disabled=true; btn.innerHTML=`<span class="spin"></span>`; }
+  try{
+    if(LIVE){ await api("/api/nft/withdraw","POST",{id}); await sync(); }
+    else { const x=myNft(id); CONFIG.nftMine=CONFIG.nftMine.filter(z=>z.id!==id); S.balance-=x?x.wdFee:0; }
+    toast(t("nft_wd_ok")); notify(); openMyNft();
+  }catch(e){ if(LIVE) await sync(); apiErr(e); openMyNft(); }
+}
+
 function buyPsn(mode){
   const it=psnItem(PS.n); if(!it) return;
   if (!PS.ok){ toast(t("psn_need_region")); haptic("medium"); return; }
@@ -2203,7 +2522,7 @@ function buyPsn(mode){
 
 /* ----- Покупка ----- */
 async function doBuy(o,mode){
-  if (LIVE && o.kind!=="psn" && !CONFIG.pricesReady){ toast(t("err_price")); return; }
+  if (LIVE && !["psn","nft"].includes(o.kind) && !CONFIG.pricesReady){ toast(t("err_price")); return; }
   if (mode==="card"){ await payDirect(o,true); return; }          // вся цена картой, баланс не нужен
   if (S.balance < o.price){ await payDirect(o,false); return; }   // не хватает — доплата картой
   if (LIVE){
@@ -2211,9 +2530,9 @@ async function doBuy(o,mode){
     if(btn){ btn.disabled=true; btn.innerHTML=`<span class="spin"></span>`; }
     try{
       const qty = o.qty ?? (o.kind==="stars" ? SO.qty : PO.m);
-      await api("/api/order","POST",{product:o.kind,quantity:qty,recipient:o.recipient||""});
+      await api("/api/order","POST",{product:o.kind,quantity:qty,recipient:o.recipient||"",price:o.kind==="nft"?o.price:0});
       notify(); await sync();
-      openSheet(`<div class="okbig"><div class="c">${I.check}</div><h2>${t("order_ok")}</h2><p>${o.title}${o.recipient?` → @${o.recipient}`:""}<br>${o.kind==="psn"?t("psn_code"):t("order_hint")}</p></div>
+      openSheet(`<div class="okbig"><div class="c">${I.check}</div><h2>${t("order_ok")}</h2><p>${esc(o.title)}${o.recipient?` → @${o.recipient}`:""}<br>${o.kind==="psn"?t("psn_code"):o.kind==="nft"?t("nft_after"):t("order_hint")}</p></div>
         <button class="btn" style="margin-top:18px" onclick="closeSheet();go('history')">${t("orders")}</button>`);
     }catch(e){
       if(btn){ btn.disabled=false; btn.innerHTML=old; }
@@ -2226,7 +2545,7 @@ async function doBuy(o,mode){
   S.balance-=o.price; S.spent+=o.price;
   const item={...o,id:Date.now(),date:Date.now(),status:"processing"};
   S.history.push(item); save(); render(); notify();
-  openSheet(`<div class="okbig"><div class="c">${I.check}</div><h2>${t("order_ok")}</h2><p>${o.title}${o.recipient?` → @${o.recipient}`:""}<br>${o.kind==="psn"?t("psn_code"):t("order_hint")}</p></div>
+  openSheet(`<div class="okbig"><div class="c">${I.check}</div><h2>${t("order_ok")}</h2><p>${esc(o.title)}${o.recipient?` → @${o.recipient}`:""}<br>${o.kind==="psn"?t("psn_code"):o.kind==="nft"?t("nft_after"):t("order_hint")}</p></div>
     <button class="btn" style="margin-top:18px" onclick="closeSheet();go('history')">${t("orders")}</button>`);
   const after=rankIdx(S.spent);
   if (after>before) setTimeout(()=>toast(t("new_rank")+rName(after)),1200);
@@ -3180,7 +3499,7 @@ const startHash=(location.hash||"").replace("#","");
 if (["giveaway","gwadmin","games","panel","topup"].includes(startHash)) view=startHash;
 initGifts(); applyTheme(); render();
 /* «Купить ещё» из бота: ...#stars / ...#premium — сразу открываем окно покупки */
-(async()=>{ await sync(); if (startHash==="stars") openStars(); else if (startHash==="premium") openPremium(); else if (startHash==="psn") openPsn(); else if (startHash==="psnguide") openPsnGuide(); else if (startHash==="psnredeem") openPsnRedeem(); })();
+(async()=>{ await sync(); if (startHash==="stars") openStars(); else if (startHash==="premium") openPremium(); else if (startHash==="psn") openPsn(); else if (startHash==="psnguide") openPsnGuide(); else if (startHash==="psnredeem") openPsnRedeem(); else if (startHash==="nft") openNft(); else if (startHash==="mynft") openMyNft(); })();
 onEnter(view); if(view!=="home") loadGw(true);
 setTimeout(()=>document.getElementById("splash").classList.add("hide"), S.noanim?400:1900);
 </script>
