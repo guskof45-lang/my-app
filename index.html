@@ -822,6 +822,10 @@ function apiErr(e){
     crashed:["Не успели — ракета взорвалась","Ulgurmadingiz — raketa portladi"],coupon_active:["Скидка уже активна","Chegirma allaqachon faol"],
     not_done:["Задание ещё не выполнено","Vazifa hali bajarilmagan"],already:["Награда уже получена","Mukofot allaqachon olingan"]}[e.message];
   if(X){ toast(X[S.lang==="uz"?1:0]); haptic("medium"); return; }
+  if(/^too_early:\d+$/.test(e.message)){                    // Telegram держит подарок несколько дней после получения
+    const d=new Date(+e.message.split(":")[1]*1000), p=n=>String(n).padStart(2,"0"), w=`${p(d.getDate())}.${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    toast(S.lang==="uz"?`Telegram sovg'ani ${w} dan chiqarishga ruxsat beradi. Hozir uni sotishingiz mumkin`
+                       :`Telegram разрешит вывод с ${w}. Сейчас подарок можно продать`); haptic("medium"); return; }
   if(["nft_sold","nft_price_changed"].includes(e.message)) sync();      // свежие лоты и цены
   toast(t(map[e.message]||"err_generic")); haptic("medium");
 }
