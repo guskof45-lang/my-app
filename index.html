@@ -25,6 +25,55 @@ input{font-family:inherit}
 .h{font-family:Unbounded,Manrope,sans-serif}
 svg{display:block}
 
+/* ---------- мониторинг (панель владельца) ---------- */
+:root{--mn-p:#2b8cff;--mn-c:#d97706}
+.mnh{padding:18px 16px 16px;margin-top:12px}
+.mnh small,.mnk{font-size:12.5px;font-weight:700;color:var(--muted)}
+.mnh .big{font-size:40px;font-weight:800;line-height:1.1;margin:4px 0 2px;letter-spacing:-1px}
+.mnh .big i{font-style:normal;font-size:17px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:6px}
+.mnh .sub{font-size:12.5px;color:var(--muted)}
+.mnf{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;align-items:center;margin-top:16px;text-align:center}
+.mnf>i{font-style:normal;font-weight:800;color:var(--muted);font-size:16px;margin-top:-30px}
+.mnf .n{min-width:0}
+.mnf .o{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;margin:0 auto 7px;background:var(--card2);color:var(--text)}
+.mnf .o svg{width:27px;height:27px}
+.mnf .o.c{background:var(--mn-c);color:#fff}.mnf .o.p{background:var(--mn-p);color:#fff}
+.mnf b{display:block;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mnf span{font-size:11px;color:var(--muted);display:block;line-height:1.25;margin-top:1px}
+.mnb{display:flex;gap:2px;margin-top:14px}
+.mnb u{display:block;height:10px;border-radius:5px;min-width:3px;text-decoration:none}
+.mnb.t{margin-top:7px}.mnb.t u{height:5px;border-radius:3px}
+.mnb .c,.mnl .c{background:var(--mn-c)}.mnb .p,.mnl .p{background:var(--mn-p)}
+.mnl{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:8px}
+.mnl u{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.mnc{padding:14px 14px 10px;margin-top:12px}
+.mnc .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;min-height:38px}
+.mnc .hd b{font-size:14px}.mnc .hd div{text-align:right;font-size:11.5px;color:var(--muted);line-height:1.4}.mnc .hd div b{color:var(--text);font-size:13.5px}
+.mnp{position:relative;height:130px;margin:8px 0 4px 38px}
+.mnp .g{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.mnp .g span{position:absolute;right:100%;margin-right:6px;top:-7px;font-size:10px;color:var(--muted);white-space:nowrap}
+.mnp .bs{position:absolute;inset:0;display:flex}
+.mnp .bs button{flex:1;position:relative;height:100%;padding:0;min-width:0}
+.mnp .bs u{position:absolute;left:50%;transform:translateX(-50%);width:min(70%,24px);background:var(--mn-p);opacity:.5}
+.mnp .bs button.on u,.mnp .bs button:hover u{opacity:1}
+.mnp .bs u.up{border-radius:4px 4px 0 0}.mnp .bs u.dn{border-radius:0 0 4px 4px}
+.mnx{display:flex;justify-content:space-between;margin-left:38px;font-size:10.5px;color:var(--muted)}
+.mnt{font-size:16px;font-weight:800;margin:20px 2px 9px}
+.mnr{align-items:flex-start}.mnr .rt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mnr .s{text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.mnr .s b{font-size:14px;display:block;white-space:nowrap}.mnr .s span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.mng{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mng>div{padding:12px 14px;border-radius:16px}
+.mng .w{grid-column:1/-1}.mng b{display:block;font-size:18px;font-weight:800;margin-top:2px}.mng .w b{font-size:26px}
+.mng span{font-size:11.5px;color:var(--muted)}
+.mns{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.mns svg{width:16px;height:16px}.mns.ok svg{color:var(--ok)}.mns.no svg{color:var(--warn)}
+.mnq{border-radius:18px;padding:14px;background:var(--card2)}
+.mnq .ln{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;align-items:baseline}
+.mnq .ln+.ln{border-top:1px solid var(--line)}
+.mnq .ln span{color:var(--muted);font-size:13px}.mnq .ln small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.mnq .ln b{white-space:nowrap;font-variant-numeric:tabular-nums}.mnq .ln.t b{font-size:19px}
+.mnload{opacity:.5;pointer-events:none;transition:opacity .2s}
 /* ---------- фон: свечение + NFT-подарки ---------- */
 .bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .bgfx i{position:absolute;border-radius:50%;filter:blur(100px);background:#fff;opacity:.07}
@@ -3034,9 +3083,139 @@ function panelView(){
     <div class="glass"><small>Пополнено</small><b>${fmt(st.topups_sum)}</b><span>сум</span></div>
     <div class="glass"><small>На балансах</small><b>${fmt(st.balances)}</b><span>сум</span></div>
   </div>
+  ${PN.is_owner?`<button class="wide glass tap" onclick="go('money')"><div class="wi">${MI.chart}</div><div class="wt"><b>Мониторинг</b><span>Доход с каждого заказа, карта, TON, сверка</span></div><span class="chev">${I.chev}</span></button>`:""}
   <button class="wide glass tap" onclick="go('gwadmin')"><div class="wi">${I.gift}</div><div class="wt"><b>Розыгрыши</b><span>Создание, публикация, итоги</span></div><span class="chev">${I.chev}</span></button>
   <div class="seg ptabs">${tabs.map(([k,n])=>`<button class="${PT===k?"on":""}" onclick="pTab('${k}')">${n}</button>`).join("")}</div>
   ${({pend:pPend,users:pUsers,shop:pShop,ranks:pRanks,admins:pAdmins})[PT]()}`;
+}
+
+/* --- Мониторинг: доход с каждого заказа, карта, TON-кошелёк, сверка. Только владелец --- */
+let MN=null, MP="week", MT="sum", MSEL=-1, MLIM=40, MERR="", MBUSY=false;
+const MI={
+  pay:I.card,
+  buy:sv('<path d="M3 4h2.4l2.2 11h10.6l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>'),
+  inc:sv('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>'),
+  ton:sv('<path d="M4.5 5h15L12 20.5z"/><path d="M12 5v15"/>'),
+  down:sv('<path d="M12 4v15M6 13l6 6 6-6"/>'), up:sv('<path d="M12 20V5M6 11l6-6 6 6"/>'),
+  chart:sv('<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>'),
+  star:NAV_STAR_P(), psn:sv('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M15.5 12.5h.01M18 11h.01"/>'), prem:I.crown, gift:I.gift, bad:I.alert, good:I.check };
+function NAV_STAR_P(){ return sv('<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'); }
+const MG={stars:["Telegram Stars",MI.star],premium:["Premium",MI.prem],nft:["NFT-подарки",MI.gift],gift:["Подарки",MI.gift],psn:["PlayStation",MI.psn],donate:["Донат в игры",MI.psn],prize:["Призы клиентам",MI.gift]};
+const mS=n=>(n<0?"−":"")+fmt(Math.abs(n)), mP=n=>(n>0?"+":"")+mS(n);
+const mT=n=>(n<0?"−":"")+Math.abs(n).toLocaleString("ru-RU",{maximumFractionDigits:Math.abs(n)>=100?2:4});
+const mD=(ms,o)=>new Date(ms+5*36e5).toLocaleString("ru-RU",{timeZone:"UTC",...o});
+const mDT=ms=>mD(ms,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}), mDay=ms=>mD(ms,{day:"numeric",month:"short"}).replace(".","");
+const mPer=()=>({day:"сегодня",week:"за 7 дней",month:"за 30 дней"})[MP];
+async function loadMoney(){
+  MBUSY=true; MERR=""; const p=MP; if(view==="money") render();
+  try{ const d=await api("/api/panel/money?period="+p); if(p!==MP) return; MN=d; MSEL=-1; }
+  catch(e){ if(p!==MP) return; MERR=e&&e.status===403?"Раздел открыт только владельцу":"Не получилось загрузить. Попробуйте ещё раз"; if(MN&&MN.period!==p) MN=null; }
+  MBUSY=false; if(view==="money") render();
+}
+function mPeriod(p){ if(p===MP) return; MP=p; MLIM=40; haptic(); loadMoney(); }
+function mTab(x){ MT=x; MLIM=40; haptic(); render(); }
+const mSplit=(cost,profit,thin)=>{ const c=Math.max(0,cost), p=Math.max(0,profit); return c+p>0?`<div class="mnb${thin?" t":""}" role="img" aria-label="Себестоимость ${fmt(c)}, доход ${fmt(profit)}">${c?`<u class="c" style="flex:${c} 0 0"></u>`:""}${p?`<u class="p" style="flex:${p} 0 0"></u>`:""}</div>`:""; };
+function moneyView(){
+  const head=`<div class="title"><button class="back glass tap" onclick="go('panel')">${I.left}</button><div><h2>Мониторинг</h2><span style="font-size:12px;color:var(--muted)">Сколько заработали и сходятся ли деньги</span></div></div>
+  <div class="seg glass">${[["day","Сегодня"],["week","7 дней"],["month","30 дней"]].map(([k,n])=>`<button class="${MP===k?"on":""}" onclick="mPeriod('${k}')">${n}</button>`).join("")}</div>`;
+  if(MERR&&!MN) return head+`<div class="empty">${I.alert}<b>${MERR}</b><button class="btn ghost" style="margin-top:14px" onclick="loadMoney()">Обновить</button></div>`;
+  if(!MN) return head+`<div class="empty"><span class="spin"></span>Сверяю с кошельком…</div>`;
+  const T=MN.total, bad=MN.checks.filter(c=>!c.ok).length, pct=T.paid>0?Math.round(T.profit/T.paid*100):null;
+  const hero=`<div class="glass mnh"><small>Доход ${mPer()}</small>
+    <div class="big">${mS(T.profit)}<i>сум</i></div>
+    <div class="sub">${T.n?`${fmt(T.n)} ${mW(T.n,"заказ","заказа","заказов")}${pct!==null?` · ${pct}% от оплат`:""}`:"Заказов ещё не было"}</div>
+    <div class="mnf"><div class="n"><div class="o">${MI.pay}</div><b>${mS(T.paid)}</b><span>заплатили клиенты</span></div><i>−</i>
+      <div class="n"><div class="o c">${MI.buy}</div><b>${mS(T.cost)}</b><span>себестоимость</span></div><i>=</i>
+      <div class="n"><div class="o p">${MI.inc}</div><b>${mS(T.profit)}</b><span>доход</span></div></div>
+    ${mSplit(T.cost,T.profit)}</div>
+  ${MN.bonus>0?`<p class="pnote">Бонусами на баланс раздали ${fmt(MN.bonus)} сум. С их учётом чистыми ${mS(T.profit-MN.bonus)} сум.</p>`:""}
+  ${MN.unknown.n?`<button class="warn tap" style="width:100%;text-align:left" onclick="mTab('chk')">${I.alert}<span>Ещё ${MN.unknown.n} ${mW(MN.unknown.n,"заказ","заказа","заказов")} на ${fmt(MN.unknown.paid)} сум без себестоимости. В доход не вошли, впишите её во вкладке «Сверка».</span></button>`:""}`;
+  const tabs=[["sum","Обзор"],["ord","Заказы"],["card","Карта"],["ton","TON"],["chk","Сверка"+(bad?` (${bad})`:"")]];
+  return `${head}<div class="${MBUSY?"mnload":""}">${hero}
+  <div class="seg ptabs glass">${tabs.map(([k,n])=>`<button class="${MT===k?"on":""}" onclick="mTab('${k}')">${n}</button>`).join("")}</div>
+  ${({sum:mSum,ord:mOrd,card:mCard,ton:mTon,chk:mChk})[MT]()}</div>`;
+}
+const mW=(n,a,b,c)=>{ const x=n%100,y=n%10; return x>10&&x<15?c:y===1?a:y>1&&y<5?b:c; };
+/* график дохода: один ряд, ноль — общая линия, нажатие показывает день */
+function mChart(){
+  const C=MN.chart; if(!C.some(c=>c.n)) return "";
+  const hi=Math.max(0,...C.map(c=>c.profit)), lo=Math.min(0,...C.map(c=>c.profit)), raw=(hi-lo)/3||1, e=Math.pow(10,Math.floor(Math.log10(raw))), st=[1,2,2.5,5,10].map(x=>x*e).find(x=>x>=raw);
+  const top=Math.ceil(hi/st)*st, bot=Math.floor(lo/st)*st, H=top-bot||1, y=v=>(top-v)/H*100, day=MN.period==="day";
+  let sel=MSEL; if(sel<0) for(let i=C.length-1;i>=0;i--) if(C[i].n){ sel=i; break; }
+  const s=C[sel], lab=c=>day?`${mD(c.at,{hour:"2-digit",minute:"2-digit"})}–${mD(c.at+3*36e5,{hour:"2-digit",minute:"2-digit"})}`:mDay(c.at);
+  const sh=v=>{ const a=Math.abs(v),q=v<0?"−":""; return a>=1e6?q+(+(a/1e6).toFixed(1)).toLocaleString("ru-RU")+" млн":a>=1e4?q+(+(a/1e3).toFixed(1)).toLocaleString("ru-RU")+"к":mS(v); };
+  const g=[]; for(let v=bot;v<=top+st/2;v+=st) g.push(`<div class="g" style="top:${y(v)}%"><span>${sh(v)}</span></div>`);
+  return `<div class="glass mnc"><div class="hd"><b>Доход ${day?"по часам":"по дням"}</b><div><b>${lab(s)}: ${mP(s.profit)} сум</b><br>${s.n} ${mW(s.n,"заказ","заказа","заказов")}, оплатили ${fmt(s.paid)}</div></div>
+  <div class="mnp">${g.join("")}<div class="bs">${C.map((c,i)=>{ const h=Math.abs(c.profit)/H*100; return `<button class="${i===sel?"on":""}" onclick="MSEL=${i};render()" aria-label="${lab(c)}: ${mS(c.profit)} сум">${c.profit?`<u class="${c.profit>0?"up":"dn"}" style="top:${c.profit>0?y(c.profit):y(0)}%;height:max(2px,${h}%)"></u>`:""}</button>`; }).join("")}</div></div>
+  <div class="mnx"><span>${day?"00:00":mDay(C[0].at)}</span><span>${day?"24:00":mDay(C[C.length-1].at)}</span></div></div>`;
+}
+function mSum(){
+  const ex=MN.orders.find(o=>o.tx&&o.paid>0&&o.group==="stars")||MN.orders.find(o=>o.cost!==null&&o.paid>0);
+  return `${mChart()}
+  ${MN.groups.length?`<div class="mnt">На чём заработали</div><div class="glass card">${MN.groups.map(g=>`<div class="row mnr"><div class="ri">${(MG[g.group]||MG.gift)[1]}</div><div class="rt"><b>${(MG[g.group]||[g.group])[0]}</b><span>${g.n} шт. · ${fmt(g.paid)} − ${fmt(g.cost)}</span>${mSplit(g.cost,g.profit,true)}</div><div class="s"><b>${mP(g.profit)}</b><span>сум</span></div></div>`).join("")}</div>
+  <div class="mnl"><span><u class="c"></u>Себестоимость</span><span><u class="p"></u>Доход</span></div>`:`<div class="empty">${MI.chart}<b>Пока пусто</b>Выполненные заказы появятся здесь</div>`}
+  ${ex?`<div class="mnt">Как считается, на примере</div>${mCalc(ex)}`:""}
+  ${MN.total.n?`<p class="pnote">${MN.exact>=MN.total.n?"Все заказы посчитаны точно по кошельку.":`Точно по кошельку посчитано ${MN.exact} из ${MN.total.n}. Остальные по цене поставщика.`} Курс TON берётся на минуту покупки.</p>`:""}`;
+}
+function mCalc(o){
+  return `<div class="mnq"><div class="ln"><span>${esc(o.title)}, клиент заплатил${o.refund?`<small>минус возврат ${fmt(o.refund)}</small>`:""}</span><b>${mS(o.paid)} сум</b></div>
+  <div class="ln"><span>${o.src==="none"?"Себестоимость":"Нам обошлось"}<small>${o.src==="chain"&&o.tx?`${mT(o.tx.ton)} TON × ${fmt(o.tx.rate)} сум`:esc(o.note)}</small></span><b>${o.cost===null?"не задана":"− "+fmt(o.cost)+" сум"}</b></div>
+  <div class="ln t"><span>Доход</span><b>${o.profit===null?"—":mP(o.profit)+" сум"}</b></div>${o.cost!==null?mSplit(o.cost,o.profit):""}</div>`;
+}
+const mMore=n=>n>MLIM?`<button class="btn ghost" style="margin-top:10px" onclick="MLIM+=60;render()">Показать ещё</button>`:"";
+function mOrd(){
+  if(!MN.orders.length) return `<div class="empty">${I.box}<b>Заказов нет</b>${MP==="day"?"Сегодня ещё ничего не выполнили":"За этот период пусто"}</div>`;
+  return `<div class="glass card">${MN.orders.slice(0,MLIM).map((o,i)=>`<button class="row tap mnr" onclick="mOpen(${i})"><div class="ri">${(MG[o.group]||MG.gift)[1]}</div>
+    <div class="rt"><b>${esc(o.title)}</b><span>#${o.id} · ${esc(o.user)} · ${mDT(o.at)}</span>${o.cost!==null?mSplit(o.cost,o.profit,true):""}</div>
+    <div class="s"><b>${o.profit===null?"?":mP(o.profit)}</b><span>${fmt(o.paid)} − ${o.cost===null?"?":fmt(o.cost)}</span></div></button>`).join("")}</div>
+  <div class="mnl"><span><u class="c"></u>Себестоимость</span><span><u class="p"></u>Доход</span></div>${mMore(MN.orders.length)}
+  ${MN.orders_n>MN.orders.length?`<p class="pnote">Показаны последние ${MN.orders.length} из ${fmt(MN.orders_n)}. В итогах учтены все.</p>`:""}`;
+}
+const mTxBtn=h=>h?`<button class="btn ghost" style="margin-top:10px" onclick="openLink('https://tonviewer.com/transaction/${encodeURIComponent(h)}')">Открыть транзакцию</button>`:"";
+function mOpen(i){ const o=typeof i==="number"?MN.orders[i]:MN.orders.find(x=>x.key===i); if(!o) return;
+  const src={chain:"Сверено с кошельком",calc:"Расчёт по цене поставщика",manual:"Себестоимость вписана вами",none:"Себестоимость не задана"}[o.src];
+  openSheet(`<div class="sh-title"><div class="ic ri">${(MG[o.group]||MG.gift)[1]}</div><div><h2>${esc(o.title)}</h2><p>#${o.id} · ${esc(o.user)} · ${mDT(o.at)}</p></div></div>
+  ${mCalc(o)}<p style="margin:12px 2px 0"><span class="mns ${o.src==="chain"||o.src==="manual"?"ok":"no"}">${o.src==="chain"||o.src==="manual"?I.check:I.alert}${src}</span></p>
+  ${o.tx?mTxBtn(o.tx.hash):""}
+  <div class="lbl2">Своя себестоимость, сум${o.group==="psn"?" (запомнится для этого номинала)":""}</div>
+  <div class="prow"><input class="inp" id="mc" inputmode="numeric" placeholder="${o.cost===null?"например 70000":fmt(o.cost)}" value="${o.src==="manual"?o.cost:""}"><button class="btn" onclick="mCost('${o.key}')">OK</button></div>
+  ${o.src==="manual"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',true)">Считать автоматически</button>`:""}`);
+}
+async function mCost(key,reset){
+  const v=reset?null:pNum("mc"); if(!reset&&(v===null||isNaN(v)||v<0)){ toast("Введите сумму"); return; }
+  try{ await api("/api/panel/money/cost","POST",{key,cost:v}); notify(); toast("Сохранено"); closeSheet(); loadMoney(); }catch(e){ pErr(e); }
+}
+const mState=(ok,y,n)=>`<span class="mns ${ok?"ok":"no"}">${ok?I.check:I.alert}${ok?y:n}</span>`;
+function mCard(){
+  const c=MN.card; if(!c.on) return `<div class="empty">${I.card}<b>Карта не подключена</b>Войдите в аккаунт с CardXabar на сервере бота</div>`;
+  return `<div class="mng">${c.cards.map(x=>`<div class="glass w"><span>Карта *${esc(x.card4)}</span><b>${x.balance===null?"—":mS(x.balance)+" сум"}</b><span>${x.at?"на "+mDT(x.at):""}</span></div>`).join("")}
+    <div class="glass"><span>Пришло ${mPer()}</span><b>${fmt(c.in)}</b></div><div class="glass"><span>Ушло ${mPer()}</span><b>${fmt(c.out)}</b></div></div>
+  <p style="margin:12px 4px">${mState(!c.gap,"Остаток на карте сходится",`Не сходится на ${mS(c.gap)} сум: что-то прошло без уведомления`)}</p>
+  <div class="glass card">${c.ops.slice(0,MLIM).map(o=>`<div class="row mnr"><div class="ri">${o.kind==="in"?MI.down:MI.up}</div><div class="rt"><b>${esc(o.place||(o.kind==="in"?"Поступление":"Списание"))}</b><span>${mDT(o.at)}${o.topup?` · пополнение #${o.topup.id} ${esc(o.topup.user)}`:o.kind==="in"?" · без заявки":""}</span></div><div class="s"><b>${o.kind==="in"?"+":"−"}${fmt(o.sum)}</b><span>сум</span></div></div>`).join("")||`<div class="row"><div class="rt"><span>За этот период операций нет</span></div></div>`}</div>${mMore(c.ops.length)}`;
+}
+function mTon(){
+  const w=MN.ton; if(!w.on) return `<div class="empty">${MI.ton}<b>Кошелёк не подключён</b>Отправьте боту /wallet и адрес кошелька</div>`;
+  return `${w.error?`<div class="warn">${I.alert}<span>Блокчейн сейчас не отвечает (${esc(w.error)}). Показаны последние сохранённые данные.</span></div>`:""}
+  <div class="mng"><div class="glass w"><span>TON-кошелёк ${esc(w.address.slice(0,4))}…${esc(w.address.slice(-4))}</span><b>${w.balance===null?"—":mT(w.balance)+" TON"}</b><span>${w.balance!==null&&w.rate?`≈ ${fmt(w.balance*w.rate)} сум · 1 TON = ${fmt(w.rate)}`:""}</span></div>
+    <div class="glass"><span>Пришло ${mPer()}</span><b>${mT(w.in)}</b></div><div class="glass"><span>Ушло ${mPer()}</span><b>${mT(w.out)}</b></div></div>
+  ${w.error?"":`<p style="margin:12px 4px">${mState(!w.gap,"Сходится с блокчейном до последней монеты",`Расхождение ${mT(w.gap)} TON`)}</p>`}
+  <div class="glass card">${w.ops.slice(0,MLIM).map(o=>`<button class="row tap mnr" onclick="openLink('https://tonviewer.com/transaction/${encodeURIComponent(o.hash)}')"><div class="ri">${o.kind==="in"?MI.down:MI.up}</div><div class="rt"><b>${esc(o.what)}</b><span>${mDT(o.at)} · ${o.order?`заказ #${o.order}, оплата ${fmt(o.paid)}`:/Stars|Premium/.test(o.what)?"заказ не найден":esc(o.side)}</span></div><div class="s"><b>${o.kind==="in"?"+":"−"}${mT(o.ton)} TON</b><span>${o.sum===null?"":"≈ "+fmt(o.sum)+" сум"}</span></div></button>`).join("")||`<div class="row"><div class="rt"><span>За этот период операций нет</span></div></div>`}</div>${mMore(w.ops.length)}`;
+}
+const MCH={
+  ton_balance:["TON-кошелёк сходится","TON-кошелёк не сходится","Остаток до и после каждой транзакции"],
+  card_balance:["Карта сходится","Карта не сходится","Остаток после каждого уведомления CardXabar"],
+  lost:["Лишних выдач нет","Деньги вернули, а товар куплен","Заказ отклонён, но в эти минуты с кошелька купили то же самое"],
+  stray:["Все покупки из кошелька от заказов","Куплено без заказа","TON потрачены, а подходящего заказа в боте нет"],
+  no_tx:["Все заказы есть в кошельке","Заказа нет в кошельке","Выполнен, но покупку с кошелька не нашёл. Возможно, купили с другого"],
+  ghost:["Все пополнения пришли на карту","Зачислено, а денег на карте нет","Пополнение подтвердили, но прихода на карту не видно"],
+  no_cost:["Себестоимость известна у всех","Впишите себестоимость","Нажмите на заказ и укажите, во сколько он обошёлся"]};
+function mChk(){
+  const L=[...MN.checks].sort((a,b)=>a.ok-b.ok);
+  return L.map(c=>{ const m=MCH[c.code]; if(!m) return "";
+    const v=c.value?` на ${c.code==="ton_balance"?mT(c.value)+" TON":mS(c.value)+" сум"}`:"";
+    return `<div class="glass card" style="margin-top:10px"><div class="row"><div class="ri" style="color:var(--${c.ok?"ok":"warn"})">${c.ok?I.check:I.alert}</div><div class="rt"><b>${c.ok?m[0]:m[1]+v}${c.n?` (${c.n})`:""}</b><span>${m[2]}</span></div></div>
+    ${c.items.map(i=>{ const act=i.key?`mOpen('${i.key}')`:i.hash?`openLink('https://tonviewer.com/transaction/${encodeURIComponent(i.hash)}')`:""; return `<button class="row mnr${act?" tap":""}" ${act?`onclick="${act}"`:""}><div class="rt"><b>${esc(i.title)}</b><span>${esc(i.sub||"")}${i.sub?(i.sub.endsWith(" и")?" ":" · "):""}${mDT(i.at)}</span></div><div class="s"><b>${i.sum===null||i.sum===undefined?"":fmt(i.sum)}</b><span>сум</span></div></button>`; }).join("")}</div>`; }).join("")
+  +`<button class="btn ghost" style="margin-top:14px" onclick="loadMoney()">Проверить ещё раз</button>`;
 }
 
 /* --- Заявки: пополнения, заказы, награды --- */
@@ -3212,9 +3391,9 @@ const NAV_HEART=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7
 })();
 
 function render(){
-  const V={home:homeView,rating:ratingView,games:gamesView,topup:topupView,history:historyView,profile:profileView,giveaway:giveawayView,gwadmin:gwAdminView,panel:panelView,nft:nftView,donate:donateView,dgame:dgameView}[view]||homeView;
+  const V={home:homeView,rating:ratingView,games:gamesView,topup:topupView,history:historyView,profile:profileView,giveaway:giveawayView,gwadmin:gwAdminView,panel:panelView,money:moneyView,nft:nftView,donate:donateView,dgame:dgameView}[view]||homeView;
   document.getElementById("app").innerHTML=`<div class="view">${V()}</div>`;
-  const navView = (view==="rating"||view==="giveaway"||view==="donate"||view==="dgame") ? "home" : (view==="gwadmin"||view==="panel"||view==="history") ? "profile" : view;
+  const navView = (view==="rating"||view==="giveaway"||view==="donate"||view==="dgame") ? "home" : (view==="gwadmin"||view==="panel"||view==="money"||view==="history") ? "profile" : view;
   document.getElementById("nav").innerHTML=[["home",I.home],["nft",I.gift,"nft_nav"],["topup",I.wallet],["games",NAV_STAR,"bonus"],["profile",I.userI]]
     .map(([v,ic,lbl])=>`<button class="${v==="topup"?"mid ":""}${navView===v?"on":""}" onclick="${v==="nft"?"openNft()":`go('${v}')`}">${ic}${t(lbl||v)}</button>`).join("");
   updateBack();
@@ -3227,14 +3406,14 @@ function go(v){
   liquid(()=>{ view=v; render(); onEnter(v); });
 }
 /* Данные экрана загружаются с сервера при входе */
-function onEnter(v){ if(v==="home"&&LIVE&&!DN.fresh) setTimeout(()=>loadDonate(),900); if(v!=="donate") dnHeroStop(); if(v==="donate"){ loadDonate(); setTimeout(dnHeroStart,60); } if(v==="dgame") setTimeout(dgCheck,300); if(v==="rating") loadTop(true); if(v==="games"){ loadGames(); loadSpin(); } if(v==="giveaway") loadGw(); if(v==="home"){ loadGw(true); if(LIVE&&!G) loadGames(true); } if(v==="panel") loadPanel(); if(v==="gwadmin") loadGa(); }
+function onEnter(v){ if(v==="home"&&LIVE&&!DN.fresh) setTimeout(()=>loadDonate(),900); if(v!=="donate") dnHeroStop(); if(v==="donate"){ loadDonate(); setTimeout(dnHeroStart,60); } if(v==="dgame") setTimeout(dgCheck,300); if(v==="rating") loadTop(true); if(v==="games"){ loadGames(); loadSpin(); } if(v==="giveaway") loadGw(); if(v==="home"){ loadGw(true); if(LIVE&&!G) loadGames(true); } if(v==="panel") loadPanel(); if(v==="money") loadMoney(); if(v==="gwadmin") loadGa(); }
 function setLang(l){ S.lang=l; save(); haptic(); render(); }
 function toggle(k){ S[k]=!S[k]; save(); applyTheme(); haptic(); render(); }
 
 /* ===== КНОПКА «НАЗАД» TELEGRAM ===== */
 function sheetOpen(){ return document.getElementById("sheet").classList.contains("on"); }
 function gameOpen(){ return document.getElementById("game").classList.contains("on"); }
-function canBack(){ return yrOpen() || gameOpen() || sheetOpen() || view==="rating" || view==="giveaway" || view==="nft" || view==="donate" || view==="dgame" || view==="history" || view==="gwadmin" || view==="panel" || (view==="topup" && TS.step!=="method"); }
+function canBack(){ return yrOpen() || gameOpen() || sheetOpen() || view==="rating" || view==="giveaway" || view==="nft" || view==="donate" || view==="dgame" || view==="history" || view==="gwadmin" || view==="panel" || view==="money" || (view==="topup" && TS.step!=="method"); }
 function doBack(){
   if (yrOpen()) closeYear();
   else if (gameOpen()) closeGame();
@@ -3243,6 +3422,7 @@ function doBack(){
   else if (view==="dgame") go("donate");
   else if (view==="donate") go("home");
   else if (view==="rating" || view==="giveaway" || view==="nft") go("home");
+  else if (view==="money") go("panel");
   else if (view==="gwadmin") go(S.panel?"panel":"profile");
   else if (view==="panel" || view==="history") go("profile");
   else if (view==="topup" && TS.step!=="method") topBack();
@@ -5678,7 +5858,7 @@ document.title=CONFIG.shopName;
 document.getElementById("splashName").textContent=CONFIG.shopName;
 /* Ссылки из бота: ...#giveaway — страница розыгрыша, ...#gwadmin — управление розыгрышами */
 const startHash=(h=>h.includes("=")?"":h)((location.hash||"").replace("#","").split(/[?&]/)[0]);
-if (["giveaway","gwadmin","games","panel","topup"].includes(startHash)) view=startHash;
+if (["giveaway","gwadmin","games","panel","money","topup"].includes(startHash)) view=startHash;
 initGifts(); applyTheme(); render();
 /* «Купить ещё» из бота: ...#stars / ...#premium — сразу открываем окно покупки */
 (async()=>{ await (window.__s1=sync().then(()=>{ if (startHash==="year"&&S.year) window.__yrP=openYear(); })); if (startHash==="year") {} else if (startHash==="stars") openStars(); else if (startHash==="gift"||startHash==="gifts") openGifts(); else if (startHash==="premium") openPremium(); else if (startHash==="psn") openPsn(); else if (startHash==="psnguide") openPsnGuide(); else if (startHash==="psnredeem") openPsnRedeem(); else if (startHash==="nft") openNft(); else if (startHash==="mynft") openMyNft(); })();
