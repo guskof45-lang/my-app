@@ -243,6 +243,16 @@ body.light .eb{filter:drop-shadow(0 1px 3px rgba(10,12,30,.35))}
 .wal .big{font-size:30px;font-weight:900;margin:6px 0 2px}.wal .row2{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
 .wal .row2 span{color:var(--muted)}.wal .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}
 .btn.ghost{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+/* доступ только подписчикам канала */
+#subgate{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center}
+#subgate.on{display:flex}
+#subgate .sgi{width:84px;height:84px;border-radius:26px;display:flex;align-items:center;justify-content:center;background:var(--card2);border:1px solid var(--line);color:var(--text);margin-bottom:22px}
+#subgate .sgi svg{width:40px;height:40px}
+#subgate h2{font-size:22px;font-weight:800;margin:0 0 10px}
+#subgate p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 26px;max-width:300px}
+#subgate .btn{max-width:320px}
+#subgate .btn.ghost{margin-top:10px}
+#subgate .sgm{min-height:18px;margin-top:14px;font-size:13px;color:var(--muted)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(128,128,128,.35);border-top-color:currentColor;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes rot{to{transform:rotate(360deg)}}
 
@@ -1427,9 +1437,44 @@ async function api(path, method="GET", body){
     body: body ? JSON.stringify(body) : undefined
   });
   let data={}; try{ data = await r.json(); }catch(e){}
-  if (!r.ok){ const err=new Error(data.detail||("http_"+r.status)); err.status=r.status; throw err; }
+  if (!r.ok){ const err=new Error(data.detail||("http_"+r.status)); err.status=r.status;
+    if (r.status===403 && data.detail==="need_subscribe") subGate();
+    throw err; }
   return data;
 }
+/* ===== ДОСТУП ТОЛЬКО ПОДПИСЧИКАМ КАНАЛА ===== */
+const SG={url:"",busy:false};
+function subGate(){
+  let el=document.getElementById("subgate");
+  if (el && el.classList.contains("on")) return;
+  const uz=S.lang==="uz";
+  if (!el){ el=document.createElement("div"); el.id="subgate"; document.body.appendChild(el); }
+  el.innerHTML=`<div class="sgi">${sv('<path d="M3 11l16-6v14L3 13z"/><path d="M3 11v2M7 12.5V17a2 2 0 0 0 4 0v-3"/>')}</div>
+    <h2>${uz?"Kanalga obuna bo'ling":"Подпишитесь на канал"}</h2>
+    <p>${uz?"Do'kon faqat Drip Store kanali obunachilari uchun ochiq":"Доступ к магазину открыт только подписчикам канала Drip Store"}</p>
+    <button class="btn" onclick="subGo()">${uz?"Obuna bo'lish":"Подписаться"}</button>
+    <button class="btn ghost" onclick="subCheck(true)">${uz?"Obuna bo'ldim":"Я подписался"}</button>
+    <div class="sgm" id="sgm"></div>`;
+  el.classList.add("on");
+  subCheck(false);
+}
+function subGo(){ if (SG.url) openLink(SG.url); haptic("light"); }
+async function subCheck(manual){
+  if (SG.busy) return; SG.busy=true;
+  const m=document.getElementById("sgm"); if (manual && m) m.textContent="";
+  try{
+    const r=await fetch(CONFIG.apiUrl+"/api/subscribe/check",{method:"POST",headers:{"Content-Type":"application/json","X-Init-Data":tg.initData}});
+    const d=await r.json().catch(()=>({}));
+    if (d.channel_url) SG.url=d.channel_url;
+    if (d.ok){ document.getElementById("subgate").classList.remove("on"); haptic("light"); sync(); }
+    else if (manual && m){ m.textContent=S.lang==="uz"?"Obuna hali topilmadi":"Подписка пока не найдена"; haptic("medium"); }
+  }catch(e){ if (manual && m) m.textContent=t("err_generic"); }
+  SG.busy=false;
+}
+document.addEventListener("visibilitychange",()=>{     // вернулся из канала — проверяем сами
+  const el=document.getElementById("subgate");
+  if (!document.hidden && el && el.classList.contains("on")) subCheck(false);
+});
 function apiErr(e){
   if(gfErr(e.message)) return;
   const map={nft_sold:"nft_sold",nft_price_changed:"nft_changed",try_again:"nft_retry",low_balance:"low_balance",bad_username:"bad_username",price_not_set:"err_price",card_not_set:"err_card",
