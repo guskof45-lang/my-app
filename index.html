@@ -3122,7 +3122,7 @@ const MI={
   chart:sv('<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>'),
   star:NAV_STAR_P(), psn:sv('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M15.5 12.5h.01M18 11h.01"/>'), prem:I.crown, gift:I.gift, bad:I.alert, good:I.check };
 function NAV_STAR_P(){ return sv('<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'); }
-const MG={stars:["Telegram Stars",MI.star],premium:["Premium",MI.prem],nft:["NFT-подарки",MI.gift],gift:["Подарки",MI.gift],psn:["PlayStation",MI.psn],donate:["Донат в игры",MI.psn],prize:["Призы клиентам",MI.gift]};
+const MG={stars:["Telegram Stars",MI.star],premium:["Premium",MI.prem],nft:["NFT-подарки",MI.gift],gift:["Подарки",MI.gift],psn:["PlayStation",MI.psn],donate:["Донат в игры",MI.psn],transfer:["Переводы без заказа",MI.inc],prize:["Призы клиентам",MI.gift]};
 const mS=n=>(n<0?"−":"")+fmt(Math.abs(n)), mP=n=>(n>0?"+":"")+mS(n);
 const mT=n=>(n<0?"−":"")+Math.abs(n).toLocaleString("ru-RU",{maximumFractionDigits:Math.abs(n)>=100?2:4});
 const mD=(ms,o)=>new Date(ms+5*36e5).toLocaleString("ru-RU",{timeZone:"UTC",...o});
@@ -3194,26 +3194,28 @@ function mOrd(){
   ${MN.orders_n>MN.orders.length?`<p class="pnote">Показаны последние ${MN.orders.length} из ${fmt(MN.orders_n)}. В итогах учтены все.</p>`:""}`;
 }
 const mTxBtn=h=>h?`<button class="btn ghost" style="margin-top:10px" onclick="openLink('https://tonviewer.com/transaction/${encodeURIComponent(h)}')">Открыть транзакцию</button>`:"";
-function mOpen(i){ const o=typeof i==="number"?MN.orders[i]:MN.orders.find(x=>x.key===i); if(!o) return;
-  const src={chain:"Сверено с кошельком",calc:"Расчёт по цене поставщика",manual:"Себестоимость вписана вами",none:"Себестоимость не задана"}[o.src];
+function mOpen(i){ const o=typeof i==="number"?MN.orders[i]:MN.orders.find(x=>x.key===i)||(MN.card.ops.find(x=>x.sale&&x.sale.key===i)||{}).sale; if(!o) return;
+  const src={chain:"Сверено с кошельком",calc:"Расчёт по цене поставщика",manual:"Себестоимость вписана вами",own:"Мои деньги, в счёт не идут",none:"Себестоимость не задана"}[o.src];
   openSheet(`<div class="sh-title"><div class="ic ri">${(MG[o.group]||MG.gift)[1]}</div><div><h2>${esc(o.title)}</h2><p>#${o.id} · ${esc(o.user)} · ${mDT(o.at)}</p></div></div>
   ${mCalc(o)}<p style="margin:12px 2px 0"><span class="mns ${o.src==="chain"||o.src==="manual"?"ok":"no"}">${o.src==="chain"||o.src==="manual"?I.check:I.alert}${src}</span></p>
   ${o.tx?mTxBtn(o.tx.hash):""}
   <div class="lbl2">Своя себестоимость, сум${o.group==="psn"?" (запомнится для этого номинала)":""}</div>
   <div class="prow"><input class="inp" id="mc" inputmode="numeric" placeholder="${o.cost===null?"например 70000":fmt(o.cost)}" value="${o.src==="manual"?o.cost:""}"><button class="btn" onclick="mCost('${o.key}')">OK</button></div>
-  ${o.src==="manual"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',true)">Считать автоматически</button>`:""}`);
+  ${o.src==="manual"||o.src==="own"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',true)">${o.src==="own"?"Вернуть в счёт":"Считать автоматически"}</button>`:""}
+  ${o.group==="transfer"&&o.src!=="own"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',false,-1)">Это мои деньги</button>`:""}`);
 }
-async function mCost(key,reset){
-  const v=reset?null:pNum("mc"); if(!reset&&(v===null||isNaN(v)||v<0)){ toast("Введите сумму"); return; }
+async function mCost(key,reset,own){
+  const v=own||(reset?null:pNum("mc")); if(!reset&&!own&&(v===null||isNaN(v)||v<0)){ toast("Введите сумму"); return; }
   try{ await api("/api/panel/money/cost","POST",{key,cost:v}); notify(); toast("Сохранено"); closeSheet(); loadMoney(); }catch(e){ pErr(e); }
 }
 const mState=(ok,y,n)=>`<span class="mns ${ok?"ok":"no"}">${ok?I.check:I.alert}${ok?y:n}</span>`;
 function mCard(){
   const c=MN.card; if(!c.on) return `<div class="empty">${I.card}<b>Карта не подключена</b>Войдите в аккаунт с CardXabar на сервере бота</div>`;
+  const per=c.since>MN.from?"с "+mDay(c.since):mPer();
   return `<div class="mng">${c.cards.map(x=>`<div class="glass w"><span>Карта *${esc(x.card4)}</span><b>${x.balance===null?"—":mS(x.balance)+" сум"}</b><span>${x.at?"на "+mDT(x.at):""}</span></div>`).join("")}
-    <div class="glass"><span>Пришло ${mPer()}</span><b>${fmt(c.in)}</b></div><div class="glass"><span>Ушло ${mPer()}</span><b>${fmt(c.out)}</b></div></div>
+    <div class="glass"><span>Пришло ${per}</span><b>${fmt(c.in)}</b></div><div class="glass"><span>Ушло ${per}</span><b>${fmt(c.out)}</b></div></div>
   <p style="margin:12px 4px">${mState(!c.gap,"Остаток на карте сходится",`Не сходится на ${mS(c.gap)} сум: что-то прошло без уведомления`)}</p>
-  <div class="glass card">${c.ops.slice(0,MLIM).map(o=>`<div class="row mnr"><div class="ri">${o.kind==="in"?MI.down:MI.up}</div><div class="rt"><b>${esc(o.place||(o.kind==="in"?"Поступление":"Списание"))}</b><span>${mDT(o.at)}${o.topup?` · пополнение #${o.topup.id} ${esc(o.topup.user)}`:o.kind==="in"?" · без заявки":""}</span></div><div class="s"><b>${o.kind==="in"?"+":"−"}${fmt(o.sum)}</b><span>сум</span></div></div>`).join("")||`<div class="row"><div class="rt"><span>За этот период операций нет</span></div></div>`}</div>${mMore(c.ops.length)}`;
+  <div class="glass card">${c.ops.slice(0,MLIM).map(o=>{ const s=o.sale, k=s&&s.cost!==null; return `<button class="row mnr${s?" tap":""}" ${s?`onclick="mOpen('${s.key}')"`:""}><div class="ri">${o.kind==="in"?MI.down:MI.up}</div><div class="rt"><b>${esc(o.place||(o.kind==="in"?"Поступление":"Списание"))}</b><span>${mDT(o.at)}${o.order?` · заказ #${o.order}`:o.topup?` · пополнение #${o.topup.id} ${esc(o.topup.user)}`:""}</span>${k?`<br><span>${esc(s.title)}: ${fmt(s.paid)} − ${fmt(s.cost)}</span>${mSplit(s.cost,s.profit,true)}`:s&&s.src==="own"?`<br><span>Мои деньги, не в счёте</span>`:s?`<br><span>Нажмите и впишите себестоимость</span>`:o.topup?`<br><span>На балансе клиента, доход появится с заказом</span>`:""}</div><div class="s"><b>${o.kind==="in"?"+":"−"}${fmt(o.sum)}</b><span>${k?"доход "+mP(s.profit):"сум"}</span></div></button>`; }).join("")||`<div class="row"><div class="rt"><span>За этот период операций нет</span></div></div>`}</div>${mMore(c.ops.length)}`;
 }
 function mTon(){
   const w=MN.ton; if(!w.on) return `<div class="empty">${MI.ton}<b>Кошелёк не подключён</b>Отправьте боту /wallet и адрес кошелька</div>`;
