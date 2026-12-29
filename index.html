@@ -514,6 +514,10 @@ nav button.mid.on svg{filter:none}
 .rn-c .pr>*{margin:0!important}.rn-one{text-align:center;padding:18px 6px 16px}.rn-one h2{font-size:21px;font-weight:800;margin-bottom:6px}.rn-one p{font-size:13.5px;line-height:1.45;color:var(--muted)}.rn-one[data-st=error] p{color:#ff7a7a}
 .rn-wt{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:13px;font-size:13px;color:var(--muted)}.rn-wt .spin{width:16px;height:16px}
 .rn-alt{display:flex;justify-content:center;gap:22px;margin-top:15px}.rn-alt button{font-size:13px;font-weight:600;color:var(--muted);padding:6px}
+.rn-days.five{grid-template-columns:1.35fr 1fr 1fr 1fr 1fr}.rn-days b.w{font-size:14px;line-height:1.3}
+.rn-step{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;height:56px;padding:4px;border-radius:17px;background:var(--card);border:1px solid var(--line);text-align:center;font-size:15px;font-weight:600}.rn-step b{font-size:22px;font-weight:800}
+.rn-step button{height:46px;border-radius:13px;background:#2b8cff;color:#fff;font-size:24px;font-weight:700;line-height:1}.rn-step button:disabled{background:var(--card2);color:var(--muted);opacity:.6}
+.rn-q{display:flex;gap:7px;margin:9px 0 4px;overflow-x:auto;scrollbar-width:none}.rn-q button{flex:1;height:36px;padding:0 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text);white-space:nowrap}.rn-q .on{border-color:#2b8cff;background:rgba(43,140,255,.18)}
 .rn-b.one{grid-template-columns:1fr}.rn-c .pr strong{white-space:nowrap}.rn-c .pr{gap:4px;padding:0 5px 0 9px}.rn-c .pr i{padding:5px 6px;white-space:nowrap}
 .light .rn-s{color:#0b8a53!important}.light .rn-s.w{color:#a86400!important}
 .bgdot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);flex-shrink:0}
@@ -4651,82 +4655,90 @@ function nftBuyView(nStock){
 
 
 /* ===== АРЕНДА NFT (Marketapp): каталог, покупка на срок, подключение к профилю ===== */
-let RN={on:false,tab:"cat",days:7,col:"",model:"",bg:"",sort:"cheap",items:[],next:"",loading:false,started:false,fail:false,cols:null,filt:null,q:"",my:null,seq:0,busy:false,cur:null};
-const RND=[1,3,7,30];
+let RN={on:false,tab:"cat",days:0,total:0,wait:false,col:"",model:"",bg:"",sort:"cheap",items:[],next:"",loading:false,started:false,fail:false,cols:null,filt:null,q:"",my:null,seq:0,busy:false,cur:null};
+const RND=[0,1,3,7,30];
 function rnDn(n){ if(S.lang==="uz") return "kun"; const a=n%10,b=n%100; return a===1&&b!==11?"день":a>1&&a<5&&(b<12||b>14)?"дня":"дней"; }
 const rnUntil=s=>{ const d=new Date(s*1000); return (S.lang==="uz"?d.getDate()+"-"+["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"][d.getMonth()]:d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"}))+", "+d.toTimeString().slice(0,5); };
 function rnMode(v){ if(RN.on===!!v) return; haptic(); RN.on=!!v; if(RN.on&&RN.my===null) rnMy(); render(); }
 function rnTab(k){ haptic(); RN.tab=k; if(k==="my") rnMy(); render(); }
 function rnDays(n){ if(RN.days===n) return; haptic(); RN.days=n; rnLots(true); }
 const rnClean=x=>({nft:String(x.nft||"").slice(0,80),title:String(x.title||"").slice(0,128),image:nlImg(x.image),attrs:{model:String(x.attrs?.model||"").slice(0,64),backdrop:String(x.attrs?.backdrop||"").slice(0,64)},
-  p:Object.fromEntries(RND.filter(d=>+x.p?.[d]>0).map(d=>[d,+x.p[d]]))});
+  lo:+x.lo||1,hi:+x.hi||1,d:+x.d||1,p:+x.p||0});
 async function rnLots(reset){
   if(!LIVE) return; const q=++RN.seq; RN.loading=true; RN.started=true; if(reset){ RN.items=[]; RN.next=""; } RN.fail=false; if(view==="nft") render();
   try{
     const d=await api("/api/rent/lots?"+new URLSearchParams({days:RN.days,col:RN.col,model:RN.model,bg:RN.bg,sort:RN.sort,cursor:RN.next}));
     if(q!==RN.seq) return;
-    const have=new Set(RN.items.map(x=>x.nft)); RN.items=RN.items.concat((d.items||[]).map(rnClean).filter(x=>x.nft&&!have.has(x.nft)&&x.p[RN.days])); RN.next=String(d.next||"");
+    const have=new Set(RN.items.map(x=>x.nft)); RN.items=RN.items.concat((d.items||[]).map(rnClean).filter(x=>x.nft&&!have.has(x.nft)&&x.p>0)); RN.next=String(d.next||""); RN.total=+d.total||0; RN.wait=!!d.loading;
+    if(RN.wait) setTimeout(()=>{ if(q===RN.seq&&RN.wait&&view==="nft"&&RN.on&&RN.tab==="cat"&&!sheetOpen()&&window.scrollY<200) rnLots(true); },12000);   // каталог ещё загружается
   }catch(e){ if(q!==RN.seq) return; RN.fail=true; }
   RN.loading=false; if(view==="nft") render();
 }
 async function rnMy(){ if(!LIVE) return; const was=new Set((RN.my||[]).filter(x=>x.status==="wait").map(x=>x.id)); try{ const d=await api("/api/rent/my"); RN.my=(d.items||[]).map(x=>({id:+x.id,title:String(x.title||"").slice(0,128),image:nlImg(x.image),days:+x.days,price:+x.price,end:+x.end||0,connected:!!x.connected,status:String(x.status)})); }catch(e){ if(RN.my===null) RN.my=[]; } if(view==="nft"&&RN.on) render();
   const i=RN.my.findIndex(x=>x.status==="active"&&was.has(x.id)); if(i>=0&&view==="nft"&&RN.on&&!sheetOpen()) rnShow(i); }   // аренда готова — сразу предлагаем показать
 setInterval(()=>{ if(view==="nft"&&RN.on&&!document.hidden&&(RN.my||[]).some(x=>x.status==="wait")) rnMy(); },6000);
-const rnDaysHTML=(cur,fn,ok)=>`<div class="rn-days">${RND.map(d=>`<button class="${d===cur?"on":""}" ${!ok||ok(d)?"":"disabled"} onclick="${fn}(${d})"><b>${d}</b><span>${rnDn(d)}</span></button>`).join("")}</div>`;
+const rnDaysHTML=()=>`<div class="rn-days five">${RND.map(d=>`<button class="${d===RN.days?"on":""}" onclick="rnDays(${d})">${d?`<b>${d}</b><span>${rnDn(d)}</span>`:`<b class="w">${t("rn_any")}</b><span>${t("rn_term")}</span>`}</button>`).join("")}</div>`;
 function rentView(){
   if(!RN.started) setTimeout(()=>{ if(!RN.started) rnLots(true); },0);
   const n=(RN.my||[]).filter(x=>x.status==="active"||x.status==="wait").length;
   return `<div class="tb2"><button class="${RN.tab==="cat"?"on":""}" onclick="rnTab('cat')">${t("rn_cat")}</button><button class="${RN.tab==="my"?"on":""}" onclick="rnTab('my')">${t("rn_my")}${n?" · "+n:""}</button></div>${RN.tab==="my"?rnMyView():rnCatView()}`;
 }
 function rnCatView(){
-  return `<div class="rn-l">${t("rn_how")}</div>${rnDaysHTML(RN.days,"rnDays")}
+  return `<div class="rn-l">${t("rn_how")}</div>${rnDaysHTML()}
   <div class="nftfb"><button class="${RN.col?"on":""}" onclick="rnColPk()">${RN.col?esc(RN.col):t("nl_all_cols")}${NI.down}</button>
     <button class="${RN.model?"on":""}" onclick="rnPk('model')">${RN.model?esc(RN.model):t("nft_model")}${NI.down}</button>
     <button class="${RN.bg?"on":""}" onclick="rnPk('backdrop')">${RN.bg?bgDot(RN.bg)+esc(RN.bg):t("nft_bg")}${NI.down}</button>
     <button onclick="rnSort()">${NI.sort} ${t(RN.sort==="new"?"nl_sort_new":"nl_sort_asc")}</button></div>
-  ${RN.items.length?`<div class="nftg">${RN.items.map((x,i)=>`<button class="nftc rn-c tap" onclick="rnOpen(${i})">${giftImg(x,"nfti")}<b>${esc(x.title)}</b>${x.attrs.model?`<em>${esc(x.attrs.model)}</em>`:""}<div class="pr"><strong>${money(x.p[RN.days])}</strong><i>${RN.days} ${t("rn_d")}</i></div></button>`).join("")}</div>`
+  ${RN.wait?`<div class="rn-wt" style="margin:0 0 12px"><span class="spin"></span>${t("rn_load")}</div>`:RN.total?`<div class="rn-l">${t("rn_found")}: ${fmt(RN.total)}</div>`:""}
+  ${RN.items.length?`<div class="nftg">${RN.items.map((x,i)=>`<button class="nftc rn-c tap" onclick="rnOpen(${i})">${giftImg(x,"nfti")}<b>${esc(x.title)}</b>${x.attrs.model?`<em>${esc(x.attrs.model)}</em>`:""}<div class="pr"><strong>${money(x.p)}</strong><i>${x.d} ${t("rn_d")}</i></div></button>`).join("")}</div>`
     :RN.loading?"":`<div class="nftempty">${t(RN.fail?"nft_retry":"rn_none")}</div>${RN.fail?`<button class="btn ghost" onclick="rnLots(true)">${t("rn_again")}</button>`:""}`}
   ${RN.loading?`<div style="text-align:center;padding:24px"><span class="spin"></span></div>`:RN.next?`<button class="btn ghost" style="margin-top:12px" onclick="rnLots(false)">${t("nl_more")}</button>`:""}`;
 }
 function rnSort(){ haptic(); RN.sort=RN.sort==="new"?"cheap":"new"; rnLots(true); }
 async function rnColPk(){
-  haptic(); RN.q=""; const draw=()=>openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div><h2>${t("nft_col")}</h2><p>${t("rn_rent")}</p></div></div>
+  haptic(); RN.q=""; RN.cols=null; const draw=()=>openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div><h2>${t("nft_col")}</h2><p>${t("rn_rent")}</p></div></div>
   <div class="nfts" style="margin-bottom:10px">${NI.search}<input placeholder="${t("nl_search")}" oninput="RN.q=this.value;document.getElementById('rnCols').innerHTML=rnColsHTML()" autocomplete="off"></div>
   <div id="rnCols">${RN.cols===null?`<div style="text-align:center;padding:24px"><span class="spin"></span></div>`:rnColsHTML()}</div>`);
-  draw(); if(RN.cols!==null) return;
-  try{ const d=await api("/api/rent/collections"); RN.cols=(d.items||[]).map(c=>({name:String(c.name||"").slice(0,64),image:nlImg(c.image)})).filter(c=>c.name); }catch(e){ closeSheet(); apiErr(e); return; }
+  draw();
+  try{ const d=await api("/api/rent/collections?days="+RN.days); RN.cols=(d.items||[]).map(c=>({name:String(c.name||"").slice(0,64),image:nlImg(c.image),n:+c.n||0,min:+c.min||0})).filter(c=>c.name); }catch(e){ closeSheet(); apiErr(e); return; }
   const el=document.getElementById("rnCols"); if(el) el.innerHTML=rnColsHTML();
 }
 function rnColsHTML(){
   const q=RN.q.trim().toLowerCase();
-  return `<div class="glass card">${[{name:"",image:""}].concat(RN.cols||[]).map((c,i)=>q&&!c.name.toLowerCase().includes(q)?"":`<button class="row tap" onclick="rnCol(${i-1})">${c.image?`<img src="${esc(c.image)}" alt="" loading="lazy" style="width:38px;height:38px;border-radius:10px;object-fit:cover">`:""}<div class="rt"><b>${c.name?esc(c.name):t("nl_any_col")}</b></div>${RN.col===c.name?`<span style="color:#2b8cff;font-weight:800">✓</span>`:""}</button>`).join("")}</div>`;
+  return `<div class="glass card">${[{name:"",image:""}].concat(RN.cols||[]).map((c,i)=>q&&!c.name.toLowerCase().includes(q)?"":`<button class="row tap" onclick="rnCol(${i-1})">${c.image?`<img src="${esc(c.image)}" alt="" loading="lazy" style="width:38px;height:38px;border-radius:10px;object-fit:cover">`:""}<div class="rt"><b>${c.name?esc(c.name):t("nl_any_col")}</b>${c.n?`<span>${t("nl_from").replace("{n}",money(c.min))} · ${c.n} ${t("rn_pcs")}</span>`:""}</div>${RN.col===c.name?`<span style="color:#2b8cff;font-weight:800">✓</span>`:""}</button>`).join("")}</div>`;
 }
-function rnCol(i){ haptic(); RN.col=i<0?"":RN.cols[i].name; RN.model=RN.bg=""; RN.filt=null; closeSheet(); rnLots(true); }
+function rnCol(i){ haptic(); RN.col=i<0?"":RN.cols[i].name; RN.model=""; closeSheet(); rnLots(true); }
 async function rnPk(kind){
-  haptic(); if(!RN.col){ toast(t("nl_pick_col")); rnColPk(); return; }
-  if(!RN.filt){ const c=RN.col; openSheet(`<div style="text-align:center;padding:40px"><span class="spin"></span></div>`);
-    try{ const d=await api("/api/rent/filters?"+new URLSearchParams({col:c})); if(c!==RN.col) return; RN.filt={model:(d.model||[]).map(String),backdrop:(d.backdrop||[]).map(String)}; }catch(e){ closeSheet(); apiErr(e); return; } }
-  const list=RN.filt[kind], cur=kind==="model"?RN.model:RN.bg; BGP.f="";
-  openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div style="flex:1"><h2>${t(kind==="model"?"nft_model":"nft_bg")}</h2><p>${esc(RN.col)}</p></div>${cur?`<button class="bgx" onclick="rnSet('${kind}',-1)">${t("nft_reset")}</button>`:""}</div>
-  ${!list.length?`<div class="nftempty">${t("nft_none")}</div>`:kind==="backdrop"?bgPicker(list,cur?[cur]:[],v=>rnSet(kind,v===cur?-1:list.indexOf(v))):`<div class="glass card">${list.map((v,i)=>`<button class="row tap" onclick="rnSet('model',${i})"><div class="rt"><b>${esc(v)}</b></div>${v===cur?`<span style="color:#2b8cff;font-weight:800">✓</span>`:""}</button>`).join("")}</div>`}`);
+  haptic(); if(kind==="model"&&!RN.col){ toast(t("nl_pick_col")); rnColPk(); return; }
+  openSheet(`<div style="text-align:center;padding:40px"><span class="spin"></span></div>`);
+  let F; try{ F=(await api("/api/rent/filters?"+new URLSearchParams({col:RN.col,days:RN.days})))[kind]||{}; }catch(e){ closeSheet(); apiErr(e); return; }
+  if(!sheetOpen()) return; const list=RN.filt=Object.keys(F), cur=kind==="model"?RN.model:RN.bg; BGP.f="";
+  openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div style="flex:1"><h2>${t(kind==="model"?"nft_model":"nft_bg")}</h2><p>${RN.col?esc(RN.col):t("nl_any_col")}</p></div>${cur?`<button class="bgx" onclick="rnSet('${kind}',-1)">${t("nft_reset")}</button>`:""}</div>
+  ${!list.length?`<div class="nftempty">${t("nft_none")}</div>`:kind==="backdrop"?bgPicker(list,cur?[cur]:[],v=>rnSet(kind,v===cur?-1:list.indexOf(v)),v=>+F[v]||0):`<div class="glass card">${list.map((v,i)=>`<button class="row tap" onclick="rnSet('model',${i})"><div class="rt"><b>${esc(v)}</b></div><span style="color:var(--muted);font-size:13px">${+F[v]||0}</span>${v===cur?`<span style="color:#2b8cff;font-weight:800;margin-left:8px">✓</span>`:""}</button>`).join("")}</div>`}`);
 }
-function rnSet(kind,i){ haptic(); const v=i<0?"":RN.filt[kind][i]; if(kind==="model") RN.model=v; else RN.bg=v; closeSheet(); rnLots(true); }
+function rnSet(kind,i){ haptic(); const v=i<0?"":RN.filt[i]; if(kind==="model") RN.model=v; else RN.bg=v; closeSheet(); rnLots(true); }
 /* карточка подарка: как будет в профиле, срок, цена */
-function rnOpen(i){ haptic(); const x=RN.items[i]; if(!x) return; RN.cur={x,days:x.p[RN.days]?RN.days:+Object.keys(x.p)[0]}; rnSheet(); }
-function rnSheetDays(d){ haptic(); if(RN.cur){ RN.cur.days=d; rnSheet(); } }
+async function rnOpen(i){
+  haptic(); const x=RN.items[i]; if(!x) return; const c=RN.cur={x,days:x.d,pr:{[x.d]:x.p}}; rnSheet();
+  try{ const d=await api("/api/rent/item?nft="+encodeURIComponent(x.nft)); (d.p||[]).forEach((p,k)=>{ if(+p>0) c.pr[+d.lo+k]=+p; }); x.lo=+d.lo; x.hi=Math.min(+d.hi,+d.lo+(d.p||[]).length-1); if(RN.cur===c&&sheetOpen()) rnSheet(); }
+  catch(e){ if(e.message==="rent_gone"&&RN.cur===c){ RN.items=RN.items.filter(z=>z!==x); closeSheet(); toast(t("rn_gone")); render(); } }
+}
+function rnSheetDays(d){ const c=RN.cur; if(!c||!c.pr[d]) return; haptic(); c.days=d; rnSheet(); }
 function rnSheet(){
-  const {x,days}=RN.cur, u=user, p=x.p[days], b=bgOf(x.attrs.backdrop), im=esc(x.image), nm=u.first_name||"Drip", ph=/^https:\/\/[^"')\s]+$/.test(u.photo_url||"")?u.photo_url:"";
+  const {x,days,pr}=RN.cur, u=user, p=pr[days], q=[...new Set([x.lo,1,3,7,14,30,x.hi])].filter(d=>pr[d]).sort((a,b)=>a-b).slice(0,6), b=bgOf(x.attrs.backdrop), im=esc(x.image), nm=u.first_name||"Drip", ph=/^https:\/\/[^"')\s]+$/.test(u.photo_url||"")?u.photo_url:"";
   openSheet(`<div class="sh-title" style="margin-bottom:12px"><div><h2>${esc(x.title)}</h2><p>${esc([x.attrs.model,x.attrs.backdrop].filter(Boolean).join(" · "))}</p></div></div>
   <div class="rn-prof" style="background:radial-gradient(circle at 50% 38%,#${b?b.c:"4f95d0"},#${b?b.e:"2f63a8"})"><span class="rn-tag">${t("rn_prev")}</span>
   ${im?["left:26px;top:54px;width:44px","right:28px;top:40px;width:50px","left:52px;bottom:22px;width:38px","right:62px;bottom:26px;width:36px"].map(st=>`<img class="fl" src="${im}" alt="" style="${st}">`).join(""):""}
   <div class="av"${ph?` style="background-image:url('${esc(ph)}')"`:""}>${ph?"":esc([...nm][0]||"D")}</div><div class="nm">${esc(nm.slice(0,18))}${im?` <img src="${im}" alt="">`:""}</div><small>${t("rn_online")}</small></div>
-  <div class="rn-l" style="margin:16px 2px 8px">${t("rn_how")}</div>${rnDaysHTML(days,"rnSheetDays",d=>!!x.p[d])}
+  <div class="rn-l" style="margin:16px 2px 8px">${t("rn_how")}</div><div class="rn-step"><button onclick="rnSheetDays(${days-1})" ${pr[days-1]?"":"disabled"}>−</button><div><b>${days}</b> ${rnDn(days)}</div><button onclick="rnSheetDays(${days+1})" ${pr[days+1]?"":"disabled"}>+</button></div>
+  ${q.length>1?`<div class="rn-q">${q.map(d=>`<button class="${d===days?"on":""}" onclick="rnSheetDays(${d})">${d} ${t("rn_d")}</button>`).join("")}</div>`:""}
+  <div class="rn-row"><span>${t("rn_can")}</span><b>${x.lo===x.hi?x.lo+" "+rnDn(x.lo):`${x.lo}–${x.hi} ${t("rn_d")}`}</b></div>
   <div class="rn-row"><span>${t("rn_pay")}</span><b>${money(p)}</b></div><div class="rn-row"><span>${t("rn_till")}</span><b>${rnUntil(Date.now()/1000+days*86400)}</b></div>
   <div class="rn-note">${I.alert}<span>${t("rn_note")}</span></div>
   <button class="btn" id="rnGo" onclick="rnBuy()">${S.balance<p?t("rn_topup"):`${t("rn_go")} · ${money(p)}`}</button>`);
 }
 async function rnBuy(){
-  const c=RN.cur; if(!c||RN.busy) return; const p=c.x.p[c.days];
+  const c=RN.cur; if(!c||RN.busy) return; const p=c.pr[c.days];
   if(S.balance<p){ closeSheet(); toast(t("low_balance")); go("topup"); return; }
   RN.busy=true; haptic(); const el=document.getElementById("rnGo"); if(el) el.innerHTML=`<span class="spin"></span>`;
   try{
@@ -4734,7 +4746,7 @@ async function rnBuy(){
     S.balance=+d.balance; RN.items=RN.items.filter(x=>x.nft!==c.x.nft); RN.tab="my"; closeSheet(); toast(t("rn_ok")); await rnMy(); sync();
   }catch(e){
     const m=/^rent_price:(\d+)$/.exec(e.message);
-    if(m){ c.x.p[c.days]=+m[1]; toast(t("rn_newprice")); rnSheet(); }
+    if(m){ c.pr[c.days]=+m[1]; toast(t("rn_newprice")); rnSheet(); }
     else if(e.message==="rent_gone"){ RN.items=RN.items.filter(x=>x.nft!==c.x.nft); closeSheet(); toast(t("rn_gone")); render(); }
     else { apiErr(e); rnSheet(); }
   }
@@ -4799,7 +4811,7 @@ async function rnConnect(id){
   catch(e){ toast(t(e.message==="rent_link"?"rn_badlink":e.message==="rent_gone"?"rn_s_end":"nft_retry")); b.textContent=t("rn_conn"); }
   RN.busy=false;
 }
-Object.assign(T.ru,{rn_buy:"Купить",rn_rent:"Аренда",rn_cat:"Каталог",rn_my:"Мои аренды",rn_how:"На сколько берём?",rn_d:"дн.",rn_h:"ч.",rn_m:"мин.",rn_none:"Сейчас таких подарков в аренде нет. Попробуйте другой срок или фильтр",rn_again:"Обновить",
+Object.assign(T.ru,{rn_any:"Любой",rn_term:"срок",rn_found:"Нашли подарков",rn_load:"Загружаем все подарки, появятся ещё",rn_pcs:"шт.",rn_can:"Можно взять на",rn_buy:"Купить",rn_rent:"Аренда",rn_cat:"Каталог",rn_my:"Мои аренды",rn_how:"На сколько берём?",rn_d:"дн.",rn_h:"ч.",rn_m:"мин.",rn_none:"Сейчас таких подарков в аренде нет. Попробуйте другой срок или фильтр",rn_again:"Обновить",
   rn_prev:"Так увидят твой профиль",rn_online:"в сети",rn_pay:"Цена за весь срок",rn_till:"Будет у тебя до",rn_note:"Подарок нельзя продать или передать. Когда срок закончится, он сам вернётся хозяину.",rn_go:"Арендовать",rn_topup:"Пополнить баланс",
   rn_ok:"Оформляем аренду, обычно меньше минуты",rn_newprice:"Цена изменилась, проверь новую",rn_gone:"Этот подарок уже заняли, выбери другой",rn_my_none:"Пока ничего не арендовано",rn_pick:"Выбрать подарок",
   rn_s_on:"Подключён",rn_s_new:"Готов",rn_s_soon:"Скоро конец",rn_s_wait:"Оформляем",rn_s_back:"Деньги вернули",rn_s_end:"Закончилась",rn_to:"до",rn_left:"Осталось",rn_show:"Показать в профиле",rn_my_note:"Напомним в боте за сутки до конца. Потом подарок сам вернётся хозяину.",
@@ -4809,7 +4821,7 @@ Object.assign(T.ru,{rn_buy:"Купить",rn_rent:"Аренда",rn_cat:"Кат�
   rn_e_wait:"Telegram просит подождать {n} мин. Потом нажми ещё раз.",rn_e_other:"Вход подтверждён с другого аккаунта. Подтверди с того же, с которого открыт магазин.",rn_e_late:"Время вышло. Нажми ещё раз и подтверди вход.",rn_e_fail:"Не получилось показать. Попробуй ещё раз или напиши нам.",
   rn_st1:"Открой Fragment",rn_st1d:"Войди своим Telegram, нажми Connect TON и скопируй ссылку подключения.",rn_open:"Открыть Fragment",rn_st2:"Вставь ссылку сюда",rn_st2d:"Дальше всё подключим сами.",rn_conn:"Готово",
   rn_st3:"Включи подарок в профиле",rn_st3d:"Обнови страницу Fragment, выбери подарок и покажи его в своём Telegram.",rn_help:"Не получается? Поможем",rn_badlink:"Это не ссылка подключения. Скопируй её в окне Connect TON на Fragment",rn_conn_ok:"Подключили! Обнови страницу Fragment"});
-Object.assign(T.uz,{rn_buy:"Sotib olish",rn_rent:"Ijara",rn_cat:"Katalog",rn_my:"Ijaralarim",rn_how:"Necha kunga olamiz?",rn_d:"kun",rn_h:"soat",rn_m:"daq.",rn_none:"Hozir bunday sovg'alar ijarada yo'q. Boshqa muddat yoki filtrni tanlang",rn_again:"Yangilash",
+Object.assign(T.uz,{rn_any:"Istalgan",rn_term:"muddat",rn_found:"Topilgan sovg'alar",rn_load:"Barcha sovg'alar yuklanmoqda",rn_pcs:"ta",rn_can:"Olish mumkin",rn_buy:"Sotib olish",rn_rent:"Ijara",rn_cat:"Katalog",rn_my:"Ijaralarim",rn_how:"Necha kunga olamiz?",rn_d:"kun",rn_h:"soat",rn_m:"daq.",rn_none:"Hozir bunday sovg'alar ijarada yo'q. Boshqa muddat yoki filtrni tanlang",rn_again:"Yangilash",
   rn_prev:"Profilingiz shunday ko'rinadi",rn_online:"onlayn",rn_pay:"Butun muddat narxi",rn_till:"Tugash vaqti",rn_note:"Sovg'ani sotib yoki birovga berib bo'lmaydi. Muddat tugagach, u o'zi egasiga qaytadi.",rn_go:"Ijaraga olish",rn_topup:"Balansni to'ldirish",
   rn_ok:"Ijara rasmiylashtirilmoqda, bir daqiqagacha",rn_newprice:"Narx o'zgardi, yangisini tekshiring",rn_gone:"Bu sovg'a band bo'ldi, boshqasini tanlang",rn_my_none:"Hali hech narsa ijaraga olinmagan",rn_pick:"Sovg'a tanlash",
   rn_s_on:"Ulangan",rn_s_new:"Tayyor",rn_s_soon:"Tugayapti",rn_s_wait:"Kutilmoqda",rn_s_back:"Pul qaytarildi",rn_s_end:"Tugadi",rn_to:"tugashi:",rn_left:"Qoldi",rn_show:"Profilda ko'rsatish",rn_my_note:"Tugashidan bir kun oldin botda eslatamiz. Keyin sovg'a o'zi egasiga qaytadi.",
