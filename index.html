@@ -3131,7 +3131,7 @@ const mPer=()=>({day:"сегодня",week:"за 7 дней",month:"за 30 дн
 async function loadMoney(){
   MBUSY=true; MERR=""; const p=MP; if(view==="money") render();
   try{ const d=await api("/api/panel/money?period="+p); if(p!==MP) return; MN=d; MSEL=-1; }
-  catch(e){ if(p!==MP) return; MERR=e&&e.status===403?"Раздел открыт только владельцу":"Не получилось загрузить. Попробуйте ещё раз"; if(MN&&MN.period!==p) MN=null; }
+  catch(e){ if(p!==MP) return; MERR=e&&e.status===403?"Раздел открыт только админам":"Не получилось загрузить. Попробуйте ещё раз"; if(MN&&MN.period!==p) MN=null; }
   MBUSY=false; if(view==="money") render();
 }
 function mPeriod(p){ if(p===MP) return; MP=p; MLIM=40; haptic(); loadMoney(); }
