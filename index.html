@@ -514,6 +514,7 @@ nav button.mid.on svg{filter:none}
 .rn-c .pr>*{margin:0!important}.rn-one{text-align:center;padding:18px 6px 16px}.rn-one h2{font-size:21px;font-weight:800;margin-bottom:6px}.rn-one p{font-size:13.5px;line-height:1.45;color:var(--muted)}.rn-one[data-st=error] p{color:#ff7a7a}
 .rn-wt{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:13px;font-size:13px;color:var(--muted)}.rn-wt .spin{width:16px;height:16px}
 .rn-alt{display:flex;justify-content:center;gap:22px;margin-top:15px}.rn-alt button{font-size:13px;font-weight:600;color:var(--muted);padding:6px}
+.skc i{display:block;border-radius:12px;background:linear-gradient(100deg,var(--card2) 30%,rgba(127,160,220,.22) 50%,var(--card2) 70%);background-size:220% 100%;animation:skm 1.2s linear infinite}.skc .a{aspect-ratio:1}.skc .b{height:14px;width:70%;margin:3px 4px 0}.skc .c{height:32px}@keyframes skm{from{background-position:160% 0}to{background-position:-60% 0}}
 .rn-days.five{grid-template-columns:1.35fr 1fr 1fr 1fr 1fr}.rn-days b.w{font-size:14px;line-height:1.3}
 .rn-step{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;height:56px;padding:4px;border-radius:17px;background:var(--card);border:1px solid var(--line);text-align:center;font-size:15px;font-weight:600}.rn-step b{font-size:22px;font-weight:800}
 .rn-step button{height:46px;border-radius:13px;background:#2b8cff;color:#fff;font-size:24px;font-weight:700;line-height:1}.rn-step button:disabled{background:var(--card2);color:var(--muted);opacity:.6}
@@ -4626,7 +4627,7 @@ const giftImg=(x,cls)=>x.image?`<img class="${cls}" src="${esc(x.image)}" alt=""
 function openNft(){
   if (!LIVE && !CONFIG.nft.length && !(CONFIG.nftMine||[]).length){ haptic(); toast(t("soon_t")); return; }
   if (sheetOpen()) closeSheet();
-  if (LIVE){ NL.fail=false; NL.started=true; nlLots(true); NL.cols=null; nlCols(); }
+  if (LIVE){ NL.fail=false; NL.started=true; nlLots(true); if(!NL.cols||!NL.cols.length||Date.now()-(NL.colsAt||0)>3e5){ NL.cols=null; nlCols(); } }
   go("nft");
   try{ const d=new Date().toISOString().slice(0,10); if(LIVE && localStorage.getItem("nftv")!==d){ localStorage.setItem("nftv",d); api("/api/bonus/visit","POST",{what:"nft"}).catch(()=>{}); } }catch(e){}
 }
@@ -4665,10 +4666,11 @@ function rnDays(n){ if(RN.days===n) return; haptic(); RN.days=n; rnLots(true); }
 const rnClean=x=>({nft:String(x.nft||"").slice(0,80),title:String(x.title||"").slice(0,128),image:nlImg(x.image),attrs:{model:String(x.attrs?.model||"").slice(0,64),backdrop:String(x.attrs?.backdrop||"").slice(0,64)},
   lo:+x.lo||1,hi:+x.hi||1,d:+x.d||1,p:+x.p||0});
 async function rnLots(reset){
-  if(!LIVE) return; const q=++RN.seq; RN.loading=true; RN.started=true; if(reset){ RN.items=[]; RN.next=""; } RN.fail=false; if(view==="nft") render();
+  if(!LIVE) return; const q=++RN.seq; RN.loading=true; RN.started=true; const main=reset&&!RN.days&&!RN.col&&!RN.model&&!RN.bg&&RN.sort==="cheap"; if(reset){ RN.items=main&&(lcGet("rnc")||[]).map(rnClean).filter(x=>x.nft&&x.p>0)||[]; RN.next=""; } RN.fail=false; if(view==="nft") render();
   try{
     const d=await api("/api/rent/lots?"+new URLSearchParams({days:RN.days,col:RN.col,model:RN.model,bg:RN.bg,sort:RN.sort,cursor:RN.next}));
     if(q!==RN.seq) return;
+    if(reset) RN.items=[]; if(main&&(d.items||[]).length) lcSet("rnc",d.items.slice(0,40).map(rnClean));
     const have=new Set(RN.items.map(x=>x.nft)); RN.items=RN.items.concat((d.items||[]).map(rnClean).filter(x=>x.nft&&!have.has(x.nft)&&x.p>0)); RN.next=String(d.next||""); RN.total=+d.total||0; RN.wait=!!d.loading;
     if(RN.wait) setTimeout(()=>{ if(q===RN.seq&&RN.wait&&view==="nft"&&RN.on&&RN.tab==="cat"&&!sheetOpen()&&window.scrollY<200) rnLots(true); },12000);   // каталог ещё загружается
   }catch(e){ if(q!==RN.seq) return; RN.fail=true; }
@@ -4692,7 +4694,7 @@ function rnCatView(){
   ${RN.wait?`<div class="rn-wt" style="margin:0 0 12px"><span class="spin"></span>${t("rn_load")}</div>`:RN.total?`<div class="rn-l">${t("rn_found")}: ${fmt(RN.total)}</div>`:""}
   ${RN.items.length?`<div class="nftg">${RN.items.map((x,i)=>`<button class="nftc rn-c tap" onclick="rnOpen(${i})">${giftImg(x,"nfti")}<b>${esc(x.title)}</b>${x.attrs.model?`<em>${esc(x.attrs.model)}</em>`:""}<div class="pr"><strong>${money(x.p)}</strong><i>${x.d} ${t("rn_d")}</i></div></button>`).join("")}</div>`
     :RN.loading?"":`<div class="nftempty">${t(RN.fail?"nft_retry":"rn_none")}</div>${RN.fail?`<button class="btn ghost" onclick="rnLots(true)">${t("rn_again")}</button>`:""}`}
-  ${RN.loading?`<div style="text-align:center;padding:24px"><span class="spin"></span></div>`:RN.next?`<button class="btn ghost" style="margin-top:12px" onclick="rnLots(false)">${t("nl_more")}</button>`:""}`;
+  ${RN.loading&&!RN.items.length?skG():RN.loading?`<div style="text-align:center;padding:24px"><span class="spin"></span></div>`:RN.next?`<button class="btn ghost" style="margin-top:12px" onclick="rnLots(false)">${t("nl_more")}</button>`:""}`;
 }
 function rnSort(){ haptic(); RN.sort=RN.sort==="new"?"cheap":"new"; rnLots(true); }
 async function rnColPk(){
@@ -4837,22 +4839,28 @@ let NL={col:"",model:"",bg:"",sort:"price_asc",items:[],next:0,more:false,loadin
 const nlImg=u=>/^https:\/\/nft\.fragment\.com\//.test(String(u||""))?String(u):"";
 async function nlCols(){
   if(NL.cl) return; NL.cl=true;
-  try{ const d=await api("/api/nft/live/collections"); NL.colsShown=null; NL.cols=(d.items||[]).map(c=>({name:String(c.name||"").slice(0,64),price:Math.max(0,+c.price||0),image:nlImg(c.image)})).filter(c=>c.name&&c.price>0); NL.fail=false; }
+  try{ const d=await api("/api/nft/live/collections"); NL.colsShown=null; NL.cols=(d.items||[]).map(c=>({name:String(c.name||"").slice(0,64),price:Math.max(0,+c.price||0),image:nlImg(c.image)})).filter(c=>c.name&&c.price>0); NL.colsAt=Date.now(); }
   catch(e){ NL.cols=[]; }
   NL.cl=false;
 }
+/* прошлая витрина в памяти телефона: показываем сразу, пока грузится свежая (цену и наличие сервер проверит при покупке) */
+const lcGet=k=>{ try{ const d=JSON.parse(localStorage.getItem(k)||"null"); return d&&Date.now()-d.at<2*864e5&&Array.isArray(d.v)?d.v:null; }catch(e){ return null; } };
+const lcSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify({at:Date.now(),v})); }catch(e){} };
+const skG=()=>`<div class="nftg">${`<div class="nftc skc"><i class="a"></i><i class="b"></i><i class="c"></i></div>`.repeat(6)}</div>`;
+const nlMain=()=>!NL.col&&!NL.model&&!NL.bg&&NL.sort==="price_asc";
 async function nlLots(reset){
-  if(NL.loading) return; NL.loading=true;
-  if(reset){ NL.items=[]; NL.next=0; NL.more=false; }
+  if(NL.loading&&!reset) return; const sq=NL.sq=(NL.sq||0)+1, main=reset&&nlMain(), key="nlc"+(NL.mint?1:0); NL.loading=true;
+  if(reset){ NL.items=main&&lcGet(key)||[]; NL.items=NL.items.filter(x=>x&&x.ext&&x.price>0).map(x=>({...x,image:nlImg(x.image)})); NL.next=0; NL.more=false; }
   if(view==="nft") render();
   try{
     const q=new URLSearchParams({col:NL.col,model:NL.model,bg:NL.bg,sort:NL.sort,offset:String(NL.next),mint:NL.mint?"1":"0"});
-    const d=await api("/api/nft/live/lots?"+q.toString());
+    const d=await api("/api/nft/live/lots?"+q.toString()); if(sq!==NL.sq) return;
     const add=(d.items||[]).map(x=>({ext:String(x.ext||"").slice(0,64),slug:String(x.slug||"").slice(0,96),title:String(x.title||"").slice(0,128),image:nlImg(x.image),price:Math.max(0,+x.price||0),
       attrs:Object.fromEntries(["model","backdrop","symbol"].filter(k=>Array.isArray(x.attrs?.[k])).map(k=>[k,[String(x.attrs[k][0]).slice(0,64),String(x.attrs[k][1]||"").slice(0,8)]])),mint:!!x.mint})).filter(x=>x.ext&&x.price>0);
+    if(reset) NL.items=[]; if(main&&add.length) lcSet(key,add.slice(0,30));
     const seen=new Set(NL.items.map(x=>x.ext)); NL.items=NL.items.concat(add.filter(x=>!seen.has(x.ext)));
     NL.more=!!d.more; NL.next=+d.next||0; NL.fail=false;
-  }catch(e){ if(reset) NL.fail=true; else apiErr(e); }
+  }catch(e){ if(sq!==NL.sq) return; if(reset) NL.fail=true; else apiErr(e); }
   NL.loading=false; if(view==="nft") render();
 }
 async function nlFilt(){ NL.filt=null; try{ NL.filt=await api("/api/nft/live/filters?col="+encodeURIComponent(NL.col)); }catch(e){ NL.filt={model:[],backdrop:[]}; } }
@@ -4899,7 +4907,7 @@ function liveView(){
     <button onclick="nlSort()">${NI.sort} ${t(sortL)}</button></div>
   ${NL.items.length?`<div class="nftg">${NL.items.map((x,i)=>`<button class="nftc tap" onclick="nlPick(${i})"><span class="favb${isFav(x)?" on":""}" onclick="event.stopPropagation();favL(${i})">${NAV_HEART}</span>${x.mint?`<span class="mintb">${t("mint_tag")}</span>`:""}${giftImg(x,"nfti")}<b>${esc(x.title)}</b>${x.attrs?.model?`<em>${esc(x.attrs.model[0])}${x.attrs.model[1]?" · "+esc(x.attrs.model[1]):""}</em>`:""}${x.attrs?.backdrop?`<em>${esc(x.attrs.backdrop[0])}</em>`:""}<span>${money(x.price)}</span>${x.mint?`<em class="mintl">${t("mint_line")}</em>`:""}</button>`).join("")}</div>`
     :(NL.loading?"":`<div class="nftempty">${t("nl_empty")}</div>`)}
-  ${NL.loading?`<div style="text-align:center;padding:24px"><span class="spin"></span></div>`:NL.more?`<button class="btn ghost" style="margin-top:12px" onclick="nlLots(false)">${t("nl_more")}</button>`:""}`;
+  ${NL.loading&&!NL.items.length?skG():NL.loading?`<div style="text-align:center;padding:24px"><span class="spin"></span></div>`:NL.more?`<button class="btn ghost" style="margin-top:12px" onclick="nlLots(false)">${t("nl_more")}</button>`:""}`;
 }
 function nlColsHTML(){
   const L=NL.colsShown||NL.cols||[]; NL.colsShown=L;
