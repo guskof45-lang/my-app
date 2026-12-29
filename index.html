@@ -480,6 +480,18 @@ nav button.mid.on svg{filter:none}
 .pkr .cb svg{width:14px;height:14px;opacity:0}.pkr.on .cb{background:var(--inv-bg);border-color:var(--inv-bg)}.pkr.on .cb svg{opacity:1}
 .pkf{display:flex;gap:10px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin:0 -18px;padding-left:18px;padding-right:18px;background:var(--bg)}
 .pkf .btn{margin:0;flex:1}
+.bgdot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);flex-shrink:0}
+.bgx{height:34px;padding:0 12px;border-radius:11px;background:var(--card2);font-size:13px;font-weight:700;color:var(--text)}
+.bgf{display:flex;align-items:center;gap:9px;overflow-x:auto;margin:0 -18px 14px;padding:4px 18px;scrollbar-width:none}.bgf::-webkit-scrollbar{display:none}
+.bgf button{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);transition:box-shadow .15s}
+.bgf .on{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px #2b8cff}
+.bgf .all{width:auto;padding:0 13px;border-radius:16px;background:var(--card2);font-size:13px;font-weight:700;color:var(--text)}
+.bgg button{display:flex;align-items:center;gap:13px;width:100%;padding:8px 2px;color:var(--text);border-bottom:1px solid var(--line)}
+.bgg span{width:40px;height:40px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.bgg b{flex:1;min-width:0;text-align:left;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgg small{font-size:13px;color:var(--muted)}
+.bgg i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex-shrink:0}.bgg i svg{width:14px;height:14px;opacity:0;color:#fff}
+.bgg .on i{background:#2b8cff;border-color:#2b8cff}.bgg .on i svg{opacity:1}
 .pfr{display:flex;align-items:center;gap:8px;color:var(--muted)}.pfr .inp{margin:0;flex:1;min-width:0;font-weight:700}
 .pfq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pfq button{height:34px;padding:0 12px;border-radius:17px;font-size:13px;font-weight:700;color:var(--text);background:var(--card);border:1px solid var(--line)}
 .pfq button.on{background:var(--inv-bg);color:var(--inv-text);border-color:transparent}
@@ -1395,7 +1407,7 @@ Object.assign(T.uz,{gw_live:"Davom etmoqda",gw:"Konkurs",gw_d:"Do'stlarni taklif
 
 /* ===== ТЕКСТЫ: игры ===== */
 Object.assign(T.ru,{tokens:"Игровые токены",tokens_d:"Токены нельзя купить или вывести. Копите их: 1000 токенов = скидка на Stars и Premium.",daily_get:"Забрать 15",daily_next:"Следующие через",daily_ok:"+15 токенов",bet:"Ставка",mines_n:"Мины",opened:"Открыто",coef:"Коэфф.",payout:"Выплата",cashout:"Забрать",start_game:"Играть",win:"Выигрыш",lose:"Мина! Ставка проиграна",crashed:"Взрыв на",cashed:"Забрано на",rules:"Правила",history_g:"История игр",no_games:"Пока нет игр",mines_rules:"Поле 5×5. Выберите ставку и число мин. Каждая открытая ячейка без мины увеличивает коэффициент. Мина — ставка сгорает. «Забрать» — получить ставку × коэффициент. Положение мин выбирает сервер до начала раунда и не показывает его, пока раунд не закончится. Коэффициенты честные: в среднем игра возвращает 96% ставок.",rocket_rules:"Одна ракета для всех. 7 секунд на ставки, потом взлёт — множитель растёт с 1.00x. В случайный момент ракета взрывается. Успейте нажать «Забрать» — получите ставку × множитель. Точку взрыва сервер выбирает заранее и не показывает до конца раунда.",odds:"Вероятность долететь до коэффициента",fun_only:"Играйте, выполняйте задания и копите токены на скидку.",next_coef:"След.",low_tokens:"Недостаточно токенов",round_active:"Сначала закончите текущий раунд",bad_bet:"Ставка от 2 токенов",open_first:"Сначала откройте хотя бы одну ячейку",launch:"Запустить",flying:"Летим…",game_mines:"Drip Mines",game_rocket:"Drip Rocket",g_sd:"Drip Dash",g_cl:"Drip Climb",g_cl_d:"Qozonda tog'ga chiq. Nazorat nuqtalarisiz",g_cl:"Drip Climb",g_cl_d:"Лезь на гору в казане. Без чекпоинтов",g_sd_d:"Лети и не падай — бесплатно",hint_sd:"Нажимай, чтобы ракета взлетала"});
-Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок появится у вас в профиле, в разделе «Мои NFT» — оттуда его можно вывести себе или продать.",nft_to:"Подарок появится в разделе «Мои NFT»",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок появится в разделе «Мои NFT» через пару минут — мы пришлём сообщение.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_col:"Коллекция",nft_search:"Быстрый поиск",nft_none:"Ничего не найдено",nft_minp:"Мин. цена",nft_reset:"Сбросить",nft_apply:"Применить",nft_sort0:"Сначала дешёвые",nft_sort1:"Сначала дорогие",nft_sort2:"Сначала редкие",nft_filter:"Фильтр",nft_price:"Цена",nft_from:"от",nft_to2:"до",nft_upto:"до {n}",nft_fromn:"от {n}",nft_mln:"млн",nft_order:"Порядок",nft_found:"Подходит подарков: {n}",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор",
+Object.assign(T.ru,{bg_all:"Все",nft_t:"NFT-подарки",nft_d:"Коллекционные подарки Telegram",nft_info:"Уникальные подарки Telegram с маркетплейса. После оплаты подарок появится у вас в профиле, в разделе «Мои NFT» — оттуда его можно вывести себе или продать.",nft_to:"Подарок появится в разделе «Мои NFT»",nft_need_user:"Чтобы получить подарок, задайте себе юзернейм в настройках Telegram",nft_after:"Подарок появится в разделе «Мои NFT» через пару минут — мы пришлём сообщение.",nft_back:"Все подарки",nft_changed:"Цена подарка изменилась — откройте его ещё раз",nft_retry:"Не удалось проверить наличие. Попробуйте через минуту",nft_sold:"Этот подарок уже купили — выберите другой",nft_all:"Все",nft_col:"Коллекция",nft_search:"Быстрый поиск",nft_none:"Ничего не найдено",nft_minp:"Мин. цена",nft_reset:"Сбросить",nft_apply:"Применить",nft_sort0:"Сначала дешёвые",nft_sort1:"Сначала дорогие",nft_sort2:"Сначала редкие",nft_filter:"Фильтр",nft_price:"Цена",nft_from:"от",nft_to2:"до",nft_upto:"до {n}",nft_fromn:"от {n}",nft_mln:"млн",nft_order:"Порядок",nft_found:"Подходит подарков: {n}",nft_model:"Модель",nft_bg:"Фон",nft_sym:"Узор",
   nft_fee_in:"В цену входит комиссия Telegram за передачу подарка.",nft_user:"от пользователя",nft_own:"Это ваш подарок — его нельзя купить",
   my_nft:"Мои NFT",my_nft_d:"Продать или вывести свои подарки",my_nft_how:"Как добавить подарок",my_nft_s1:"Напишите {a} любое сообщение (если ещё не писали)",
   my_nft_s2:"Отправьте ему свой NFT-подарок",my_nft_s3:"Через минуту подарок появится здесь — выставьте его на продажу за свою цену или выведите обратно",
@@ -1407,7 +1419,7 @@ Object.assign(T.ru,{nft_t:"NFT-подарки",nft_d:"Коллекционные
   nft_wd_ok:"Подарок отправлен вам в Telegram",nft_wd_fail:"Не удалось вывести — комиссия вернулась на баланс",nft_wd_unk:"Вывод проверяет оператор — напишите в поддержку",
   nft_busy:"Подарок сейчас покупают — попробуйте позже",nft_tab_all:"Все",nft_tab_stock:"В наличии",
   nft_stock_d:"Подарки уже у нас — придут на ваш аккаунт сразу после оплаты.",nft_stock_none:"Сейчас в наличии ничего нет",nft_sold_t:"Продажа NFT",nft_minprice:"Цена — от 1 000 сум"});
-Object.assign(T.uz,{nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a profilingizda, «Mening NFT'larim» bo'limida paydo bo'ladi — u yerdan uni o'zingizga chiqarishingiz yoki sotishingiz mumkin.",nft_to:"Sovg'a «Mening NFT'larim» bo'limida paydo bo'ladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a bir-ikki daqiqada «Mening NFT'larim» bo'limida paydo bo'ladi — xabar yuboramiz.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_col:"Kolleksiya",nft_search:"Tezkor qidiruv",nft_none:"Hech narsa topilmadi",nft_minp:"Min. narx",nft_reset:"Tozalash",nft_apply:"Qo'llash",nft_sort0:"Avval arzonlari",nft_sort1:"Avval qimmatlari",nft_sort2:"Avval noyoblari",nft_filter:"Filtr",nft_price:"Narx",nft_from:"dan",nft_to2:"gacha",nft_upto:"{n} gacha",nft_fromn:"{n} dan",nft_mln:"mln",nft_order:"Tartib",nft_found:"Mos sovg'alar: {n}",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh",
+Object.assign(T.uz,{bg_all:"Hammasi",nft_t:"NFT sovg'alar",nft_d:"Telegram kolleksion sovg'alari",nft_info:"Marketpleysdan Telegram'ning noyob sovg'alari. To'lovdan keyin sovg'a profilingizda, «Mening NFT'larim» bo'limida paydo bo'ladi — u yerdan uni o'zingizga chiqarishingiz yoki sotishingiz mumkin.",nft_to:"Sovg'a «Mening NFT'larim» bo'limida paydo bo'ladi",nft_need_user:"Sovg'ani olish uchun Telegram sozlamalarida o'zingizga username qo'ying",nft_after:"Sovg'a bir-ikki daqiqada «Mening NFT'larim» bo'limida paydo bo'ladi — xabar yuboramiz.",nft_back:"Barcha sovg'alar",nft_changed:"Sovg'a narxi o'zgardi — uni qaytadan oching",nft_retry:"Mavjudligini tekshirib bo'lmadi. Bir daqiqadan keyin urinib ko'ring",nft_sold:"Bu sovg'ani allaqachon sotib olishdi — boshqasini tanlang",nft_all:"Barchasi",nft_col:"Kolleksiya",nft_search:"Tezkor qidiruv",nft_none:"Hech narsa topilmadi",nft_minp:"Min. narx",nft_reset:"Tozalash",nft_apply:"Qo'llash",nft_sort0:"Avval arzonlari",nft_sort1:"Avval qimmatlari",nft_sort2:"Avval noyoblari",nft_filter:"Filtr",nft_price:"Narx",nft_from:"dan",nft_to2:"gacha",nft_upto:"{n} gacha",nft_fromn:"{n} dan",nft_mln:"mln",nft_order:"Tartib",nft_found:"Mos sovg'alar: {n}",nft_model:"Model",nft_bg:"Fon",nft_sym:"Naqsh",
   nft_fee_in:"Narxga sovg'ani o'tkazish uchun Telegram komissiyasi kiradi.",nft_user:"foydalanuvchidan",nft_own:"Bu sizning sovg'angiz — uni sotib olib bo'lmaydi",
   my_nft:"Mening NFT'larim",my_nft_d:"Sovg'alaringizni soting yoki chiqarib oling",my_nft_how:"Sovg'ani qanday qo'shish mumkin",my_nft_s1:"{a} ga istalgan xabar yozing (agar hali yozmagan bo'lsangiz)",
   my_nft_s2:"Unga NFT sovg'angizni yuboring",my_nft_s3:"Bir daqiqadan so'ng sovg'a shu yerda paydo bo'ladi — uni o'z narxingizda soting yoki qaytarib oling",
@@ -4635,10 +4647,15 @@ function nlColPk(){
 function nlSort(){ haptic(); const o=["price_asc","price_desc","new"]; NL.sort=o[(o.indexOf(NL.sort)+1)%3]; nlLots(true); }
 function nlPk(kind){
   haptic(); if(!NL.col){ toast(t("nl_pick_col")); nlColPk(); return; } const f=NL.filt; const list=f?(f[kind]||[]):null;
+  if(kind==="backdrop"&&list){ BGP.f=""; nlBgPk(list); return; }
   openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div><h2>${t(kind==="model"?"nft_model":"nft_bg")}</h2><p>${esc(NL.col)}</p></div></div>
   ${list===null?`<div style="text-align:center;padding:24px"><span class="spin"></span></div>`:
    `<div class="glass card">${[""].concat(list).map(v=>`<button class="row tap" onclick="nlSet('${kind}',${JSON.stringify(v).replace(/"/g,"&quot;")})"><div class="rt"><b>${v?esc(v):t("nl_any")}</b></div>${(kind==="model"?NL.model:NL.bg)===v?`<span style="color:#2b8cff;font-weight:800">✓</span>`:""}</button>`).join("")}</div>`}`);
   if(list===null) setTimeout(()=>{ if(NL.filt) nlPk(kind); },700);
+}
+function nlBgPk(list){
+  openSheet(`<div class="sh-title"><div class="ic">${I.gift}</div><div style="flex:1"><h2>${t("nft_bg")}</h2><p>${esc(NL.col)}</p></div>${NL.bg?`<button class="bgx" onclick="nlSet('backdrop','')">${t("nft_reset")}</button>`:""}</div>
+  ${list.length?bgPicker(list,NL.bg?[NL.bg]:[],v=>nlSet("backdrop",v===NL.bg?"":v)):`<div class="nftempty">${t("nft_none")}</div>`}`);
 }
 function nlSet(kind,v){ if(kind==="model") NL.model=v; else NL.bg=v; closeSheet(); nlLots(true); }
 async function nlPick(i, fromFav){
@@ -4658,7 +4675,7 @@ function liveView(){
   const sortL={price_asc:"nl_sort_asc",price_desc:"nl_sort_desc",new:"nl_sort_new"}[NL.sort];
   return `<div class="nftfb"><button class="${NL.col?"on":""}" onclick="nlColPk()">${NL.col?esc(NL.col):t("nl_all_cols")}${NI.down}</button>
     <button class="${NL.model?"on":""}" onclick="nlPk('model')">${NL.model?esc(NL.model):t("nft_model")}${NI.down}</button>
-    <button class="${NL.bg?"on":""}" onclick="nlPk('backdrop')">${NL.bg?esc(NL.bg):t("nft_bg")}${NI.down}</button>
+    <button class="${NL.bg?"on":""}" onclick="nlPk('backdrop')">${NL.bg?bgDot(NL.bg)+esc(NL.bg):t("nft_bg")}${NI.down}</button>
     <button onclick="nlSort()">${NI.sort} ${t(sortL)}</button></div>
   ${NL.items.length?`<div class="nftg">${NL.items.map((x,i)=>`<button class="nftc tap" onclick="nlPick(${i})"><span class="favb${isFav(x)?" on":""}" onclick="event.stopPropagation();favL(${i})">${NAV_HEART}</span>${x.mint?`<span class="mintb">${t("mint_tag")}</span>`:""}${giftImg(x,"nfti")}<b>${esc(x.title)}</b>${x.attrs?.model?`<em>${esc(x.attrs.model[0])}${x.attrs.model[1]?" · "+esc(x.attrs.model[1]):""}</em>`:""}${x.attrs?.backdrop?`<em>${esc(x.attrs.backdrop[0])}</em>`:""}<span>${money(x.price)}</span>${x.mint?`<em class="mintl">${t("mint_line")}</em>`:""}</button>`).join("")}</div>`
     :(NL.loading?"":`<div class="nftempty">${t("nl_empty")}</div>`)}
@@ -4683,6 +4700,23 @@ function nftTab(k){ if(NF.tab===k) return; haptic(); NF.tab=k;
 let NF={q:"",col:[],model:[],backdrop:[],symbol:[],sort:0,pmin:0,pmax:0,tab:"all"}, PK=null;
 const NI={search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),down:sv('<path d="M6 9l6 6 6-6"/>',2.2),x:sv('<path d="M6 6l12 12M18 6L6 18"/>',2.2),
   sort:sv('<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>'),reset:sv('<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'),ok:sv('<path d="M5 12l5 5 9-10"/>',3)};
+/* Настоящие цвета фонов подарков Telegram: [имя, центр, край, семья цвета], порядок — по радуге */
+const BGC=[["Black","353637","000000","k"],["Onyx Black","4c5153","393d3f","k"],["Gunmetal","4b5c62","36434b","k"],["Rifle Green","64695c","535948","w"],["Battleship Grey","8b8b84","75756e","w"],["Feldgrau","889187","6a756c","w"],["Steel Grey","96a1ab","72808a","w"],["Platinum","b0aca5","95908a","w"],["Roman Silver","a3a8b5","878b96","w"],["Ivory White","bab6b0","a8a59e","w"],["Chestnut","bd6e53","a35440","n"],["Chocolate","a36d58","825144","n"],["Seal Brown","664d45","503c34","n"],["Cappuccino","b1907e","8c7162","n"],["Burgundy","a15d65","7e4a53","n"],["Rosewood","b67976","90595d","n"],["Fire Engine","ef5e4f","d0434b","r"],["Carmine","df574a","b94240","r"],["Mystic Pearl","d08a6d","b9666e","r"],["Strawberry","dd8d6f","c36865","r"],["Coral Red","d9886a","ca6f57","r"],["Tomato","e6783e","d85b40","r"],["Raspberry","de7a85","c36381","r"],["Burnt Sienna","d66f3c","bf5030","o"],["Carrot Juice","da9666","cc7b55","o"],["Persimmon","e6a55a","ce7a5d","o"],["Copper","cf8656","ab6e3b","o"],["Orange","d0993a","c67b44","o"],["Caramel","cf9832","be7f31","y"],["Desert Sand","b29e81","8e8167","y"],["Old Gold","b58c38","9e7229","y"],["Mustard","d3970d","c98111","y"],["Amber","d9b245","bc8e31","y"],["Satin Gold","be9b47","9a803d","y"],["Pure Gold","cbaa40","a78936","y"],["Light Olive","c1ae64","988c4e","y"],["Khaki Green","abae6f","7d8b5d","g"],["Lemongrass","acb85a","6f9e4b","g"],["Camo Green","74934c","5e7c45","g"],["Pistachio","96af7b","6a8f5a","g"],["Shamrock Green","89b062","639c4e","g"],["Ranger Green","5f7849","455b40","g"],["Malachite","94b457","549f54","g"],["Dark Green","506341","354d34","g"],["Hunter Green","8dac77","5e8e63","g"],["Mint Green","7ecb82","56ab66","g"],["Emerald","77c585","51ab76","g"],["Gunship Green","548964","44715b","g"],["Pine Green","6aa87c","4b8574","g"],["Pacific Green","6dc692","4aa888","g"],["Jade Green","54c39b","43a683","g"],["Tactical Pine","43816a","356c69","c"],["Aquamarine","60b196","4cacac","c"],["Turquoise","5dbeb6","469f9a","c"],["Deep Cyan","30b4a9","209e9e","c"],["Pacific Cyan","59bca6","459fb5","c"],["Moonstone","7db0b3","63909a","c"],["Azure Blue","5cb0ca","4b96b4","b"],["Sky Blue","58b2c8","5497c4","b"],["Silver Blue","7fa3b7","69879c","b"],["Celtic Blue","45b7ed","3b93df","b"],["French Blue","5b9ac3","427ea5","b"],["Indigo Dye","537890","466880","b"],["Sapphire","58a3c8","5485c4","b"],["Navy Blue","6b9ddc","627bce","b"],["Midnight Blue","5b6884","414d65","b"],["Marine Blue","4d679a","405384","b"],["Cobalt Blue","6087ce","566dbf","b"],["Neon Blue","7494f8","6c71ea","b"],["Cyberpunk","858df2","866ddc","p"],["Electric Indigo","a67ff2","7169df","p"],["Lavender","b688e3","9766c8","p"],["Grape","9c73c0","8258a9","p"],["French Violet","c160e6","9f53dc","p"],["Electric Purple","c970c7","a465d0","p"],["English Violet","af84b9","92689d","p"],["Purple","ad6bad","915191","m"],["Dark Lilac","b07ca4","976285","m"],["Fandango","e189b5","b66798","m"],["Mexican Pink","e26591","d05182","m"]];
+const BGM=new Map(BGC.map((x,i)=>[x[0].toLowerCase(),{i,c:x[1],e:x[2],f:x[3]}]));
+const BGF=[["k","#1b1d1e"],["w","#a3a8b0"],["n","#8a5546"],["r","#e0524a"],["o","#dc8449"],["y","#cda43c"],["g","#62aa62"],["c","#4bb0ac"],["b","#4f95d0"],["p","#9a6fe0"],["m","#d0669a"]];
+let BGP={f:"",list:[],names:[],sel:[],pick:null,info:null};
+const bgOf=n=>BGM.get(String(n||"").trim().toLowerCase());
+const bgCss=n=>{ const b=bgOf(n); return b?`background:radial-gradient(circle at 50% 42%,#${b.c},#${b.e})`:"background:var(--card2)"; };
+const bgDot=n=>`<i class="bgdot" style="${bgCss(n)}"></i>`;
+/* names — какие фоны есть, sel — выбранные, pick(имя) — нажали, info(имя) — подпись под именем */
+function bgPicker(names,sel,pick,info,keep){ BGP={f:BGP.f,names,sel,pick,info,keep,list:[]}; return `<div id="bgp">${bgPickerIn()}</div>`; }
+function bgPickerIn(){
+  const fam=n=>bgOf(n)?.f||"w", has=new Set(BGP.names.map(fam)); if(BGP.f&&!has.has(BGP.f)) BGP.f="";
+  BGP.list=BGP.names.filter(n=>!BGP.f||fam(n)===BGP.f); if(!BGP.keep) BGP.list.sort((a,b)=>(bgOf(a)?.i??999)-(bgOf(b)?.i??999)||a.localeCompare(b));
+  return `${has.size>1?`<div class="bgf"><button class="all${BGP.f?"":" on"}" onclick="bgFam('')">${t("bg_all")}</button>${BGF.filter(x=>has.has(x[0])).map(x=>`<button class="${BGP.f===x[0]?"on":""}" style="--c:${x[1]}" onclick="bgFam('${x[0]}')"></button>`).join("")}</div>`:""}
+  <div class="bgg">${BGP.list.map((n,i)=>`<button class="tap${BGP.sel.includes(n)?" on":""}" onclick="BGP.pick(BGP.list[${i}])"><span style="${bgCss(n)}"></span><b>${esc(n)}</b>${BGP.info?`<small>${BGP.info(n)}</small>`:""}<i>${NI.ok}</i></button>`).join("")}</div>`;
+}
+function bgFam(f){ haptic(); BGP.f=BGP.f===f?"":f; const el=document.getElementById("bgp"); if(el) el.innerHTML=bgPickerIn(); }
 const NFK=[["col","nft_col"],["model","nft_model"],["backdrop","nft_bg"],["symbol","nft_sym"]];
 const nftVal=(x,k)=>k==="col"?nftCol(x):(x.attrs&&x.attrs[k]?x.attrs[k][0]:"");
 function nftPass(x,skip){
@@ -4759,7 +4793,7 @@ function nftOpts(k){
 }
 const nftPkOpen=()=>document.getElementById("nftpk").classList.contains("on");
 function nftPk(k){
-  haptic(); PK={k,sel:[...NF[k]],q:"",by:"name"};
+  haptic(); BGP.f=""; PK={k,sel:[...NF[k]],q:"",by:"name"};
   const el=document.getElementById("nftpk"), l=t(NFK.find(z=>z[0]===k)[1]);
   el.innerHTML=`<div class="grab"></div><div class="pkh"><h2>${l}</h2><button class="pkx" onclick="nftPkClose()">${NI.x}</button></div>
   <div class="nfts">${NI.search}<input placeholder="${t("nft_search")}" oninput="PK.q=this.value;nftPkList()" autocomplete="off"></div>
@@ -4773,6 +4807,8 @@ function nftPkList(){
   const o=nftOpts(PK.k).filter(z=>!q||z.v.toLowerCase().includes(q))
     .sort(PK.by==="price"?(a,b)=>(a.min||1e18)-(b.min||1e18):(a,b)=>a.v.localeCompare(b.v));
   PK.list=o.map(z=>z.v);
+  if(PK.k==="backdrop"&&o.length){ const by=new Map(o.map(z=>[z.v,z]));
+    document.getElementById("pkl").innerHTML=bgPicker(PK.list,PK.sel,v=>nftPkTog(PK.list.indexOf(v)),v=>by.get(v)?.min?money(by.get(v).min):"",PK.by==="price"); return; }
   document.getElementById("pkl").innerHTML=o.length?o.map((z,i)=>`<button class="pkr${PK.sel.includes(z.v)?" on":""}" onclick="nftPkTog(${i})">
     <div class="im">${giftImg(z.img,"")}${z.n?`<small>${z.n}</small>`:""}</div>
     <div class="nm"><b>${esc(z.v)}</b>${z.pct?`<i>${esc(z.pct)}</i>`:""}</div>
