@@ -3094,10 +3094,10 @@ const pDate=ms=>ms?new Date(ms).toLocaleString("ru-RU",{day:"2-digit",month:"2-d
 const pWho=u=>`${esc(u.name||"—")}${u.username?" @"+esc(u.username):""} · ID ${u.tg}`;
 
 function panelView(){
-  const back=`<div class="title"><button class="back glass tap" onclick="go('profile')">${I.left}</button><div><h2>Панель владельца</h2><span style="font-size:12px;color:var(--muted)">Управление магазином</span></div></div>`;
+  const back=`<div class="title"><button class="back glass tap" onclick="go('profile')">${I.left}</button><div><h2>${!PN||PN.is_owner?"Панель владельца":"Панель админа"}</h2><span style="font-size:12px;color:var(--muted)">Управление магазином</span></div></div>`;
   if(!PN) return back+`<div class="empty"><span class="spin"></span></div>`;
   const st=PN.stats;
-  const tabs=[["pend","Заявки"+(st.pending?` (${st.pending})`:"")],["users","Люди"],["shop","Цены"],["ranks","Ранги"],["admins","Админы"]];
+  const tabs=[["pend","Заявки"+(st.pending?` (${st.pending})`:"")],["users","Люди"],["shop",PN.is_owner?"Цены":"Карта"],["ranks","Ранги"],["admins","Админы"]].filter(x=>PN.is_owner||x[0]!=="ranks");
   return `${back}
   <div class="pstats">
     <div class="glass"><small>Пользователи</small><b>${fmt(st.users)}</b></div>
@@ -3105,7 +3105,7 @@ function panelView(){
     <div class="glass"><small>Пополнено</small><b>${fmt(st.topups_sum)}</b><span>сум</span></div>
     <div class="glass"><small>На балансах</small><b>${fmt(st.balances)}</b><span>сум</span></div>
   </div>
-  ${PN.is_owner?`<button class="wide glass tap" onclick="go('money')"><div class="wi">${MI.chart}</div><div class="wt"><b>Мониторинг</b><span>Доход с каждого заказа, карта, TON, сверка</span></div><span class="chev">${I.chev}</span></button>`:""}
+  <button class="wide glass tap" onclick="go('money')"><div class="wi">${MI.chart}</div><div class="wt"><b>Мониторинг</b><span>Доход с каждого заказа, карта, TON, сверка</span></div><span class="chev">${I.chev}</span></button>
   <button class="wide glass tap" onclick="go('gwadmin')"><div class="wi">${I.gift}</div><div class="wt"><b>Розыгрыши</b><span>Создание, публикация, итоги</span></div><span class="chev">${I.chev}</span></button>
   <div class="seg ptabs">${tabs.map(([k,n])=>`<button class="${PT===k?"on":""}" onclick="pTab('${k}')">${n}</button>`).join("")}</div>
   ${({pend:pPend,users:pUsers,shop:pShop,ranks:pRanks,admins:pAdmins})[PT]()}`;
@@ -3188,7 +3188,7 @@ const mMore=n=>n>MLIM?`<button class="btn ghost" style="margin-top:10px" onclick
 function mOrd(){
   if(!MN.orders.length) return `<div class="empty">${I.box}<b>Заказов нет</b>${MP==="day"?"Сегодня ещё ничего не выполнили":"За этот период пусто"}</div>`;
   return `<div class="glass card">${MN.orders.slice(0,MLIM).map((o,i)=>`<button class="row tap mnr" onclick="mOpen(${i})"><div class="ri">${(MG[o.group]||MG.gift)[1]}</div>
-    <div class="rt"><b>${esc(o.title)}</b><span>#${o.id} · ${esc(o.user)} · ${mDT(o.at)}</span>${o.cost!==null?mSplit(o.cost,o.profit,true):""}</div>
+    <div class="rt"><b>${esc(o.title)}</b><span>#${o.id}${o.user?" · "+esc(o.user):""} · ${mDT(o.at)}</span>${o.cost!==null?mSplit(o.cost,o.profit,true):""}</div>
     <div class="s"><b>${o.profit===null?"?":mP(o.profit)}</b><span>${fmt(o.paid)} − ${o.cost===null?"?":fmt(o.cost)}</span></div></button>`).join("")}</div>
   <div class="mnl"><span><u class="c"></u>Себестоимость</span><span><u class="p"></u>Доход</span></div>${mMore(MN.orders.length)}
   ${MN.orders_n>MN.orders.length?`<p class="pnote">Показаны последние ${MN.orders.length} из ${fmt(MN.orders_n)}. В итогах учтены все.</p>`:""}`;
@@ -3196,12 +3196,12 @@ function mOrd(){
 const mTxBtn=h=>h?`<button class="btn ghost" style="margin-top:10px" onclick="openLink('https://tonviewer.com/transaction/${encodeURIComponent(h)}')">Открыть транзакцию</button>`:"";
 function mOpen(i){ const o=typeof i==="number"?MN.orders[i]:MN.orders.find(x=>x.key===i); if(!o) return;
   const src={chain:"Сверено с кошельком",calc:"Расчёт по цене поставщика",manual:"Себестоимость вписана вами",none:"Себестоимость не задана"}[o.src];
-  openSheet(`<div class="sh-title"><div class="ic ri">${(MG[o.group]||MG.gift)[1]}</div><div><h2>${esc(o.title)}</h2><p>#${o.id} · ${esc(o.user)} · ${mDT(o.at)}</p></div></div>
+  openSheet(`<div class="sh-title"><div class="ic ri">${(MG[o.group]||MG.gift)[1]}</div><div><h2>${esc(o.title)}</h2><p>#${o.id}${o.user?" · "+esc(o.user):""} · ${mDT(o.at)}</p></div></div>
   ${mCalc(o)}<p style="margin:12px 2px 0"><span class="mns ${o.src==="chain"||o.src==="manual"?"ok":"no"}">${o.src==="chain"||o.src==="manual"?I.check:I.alert}${src}</span></p>
   ${o.tx?mTxBtn(o.tx.hash):""}
-  <div class="lbl2">Своя себестоимость, сум${o.group==="psn"?" (запомнится для этого номинала)":""}</div>
+  ${PN&&!PN.is_owner?"":`<div class="lbl2">Своя себестоимость, сум${o.group==="psn"?" (запомнится для этого номинала)":""}</div>
   <div class="prow"><input class="inp" id="mc" inputmode="numeric" placeholder="${o.cost===null?"например 70000":fmt(o.cost)}" value="${o.src==="manual"?o.cost:""}"><button class="btn" onclick="mCost('${o.key}')">OK</button></div>
-  ${o.src==="manual"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',true)">Считать автоматически</button>`:""}`);
+  ${o.src==="manual"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',true)">Считать автоматически</button>`:""}`}`);
 }
 async function mCost(key,reset){
   const v=reset?null:pNum("mc"); if(!reset&&(v===null||isNaN(v)||v<0)){ toast("Введите сумму"); return; }
@@ -3268,11 +3268,11 @@ function pConfirm(q,action){
 
 /* --- Пользователи --- */
 function pUsers(){
-  return `<div class="psearch"><input class="inp" id="pq" placeholder="@username, имя или Telegram ID" value="${esc(PQ)}" onkeydown="if(event.key==='Enter'){PQ=this.value;loadUsers()}">
+  return `<div class="psearch"><input class="inp" id="pq" placeholder="${PN.is_owner?"@username, имя или Telegram ID":"Точный @username или Telegram ID"}" value="${esc(PQ)}" onkeydown="if(event.key==='Enter'){PQ=this.value;loadUsers()}">
     <button class="btn" onclick="PQ=document.getElementById('pq').value;loadUsers()">Найти</button></div>
   <div class="glass card">${PU.map(u=>`<button class="row tap" onclick="pUser(${u.tg})"><div class="ri">${I.userI}</div>
     <div class="rt"><b>${esc(u.name||"—")}${u.username?" @"+esc(u.username):""}${u.admin?` · <span class="pbadge">${u.admin==="owner"?"владелец":"админ"}</span>`:""}${u.banned?' · <span class="pbadge bad">блок</span>':""}</b>
-    <span>ID ${u.tg} · ${fmt(u.balance)} сум${u.withdrawable?` (вывод ${fmt(u.withdrawable)})`:""} · ${fmt(u.tokens)} ток. · ${esc(u.rank)}</span></div><span class="chev">${I.chev}</span></button>`).join("")||`<div class="row"><div class="rt"><span>Никого не найдено</span></div></div>`}</div>`;
+    <span>ID ${u.tg} · ${fmt(u.balance)} сум${u.withdrawable?` (вывод ${fmt(u.withdrawable)})`:""} · ${fmt(u.tokens)} ток. · ${esc(u.rank)}</span></div><span class="chev">${I.chev}</span></button>`).join("")||`<div class="row"><div class="rt"><span>${PN.is_owner||PQ?"Никого не найдено":"Введите @username или ID клиента из заявки"}</span></div></div>`}</div>`;
 }
 function pUser(tg){
   const u=PU.find(x=>x.tg===tg); if(!u) return;
@@ -3280,7 +3280,7 @@ function pUser(tg){
   openSheet(`<div class="sh-title"><div class="ic ri">${I.userI}</div><div><h2>${esc(u.name||"—")}</h2><p>${u.username?"@"+esc(u.username)+" · ":""}ID ${u.tg}</p></div></div>
   <div class="pgrid"><div><small>Баланс</small><b>${fmt(u.balance)}</b></div><div><small>Токены</small><b>${fmt(u.tokens)}</b></div>
     <div><small>Покупки</small><b>${fmt(u.spent)}</b></div><div><small>Ранг</small><b>${esc(u.rank)}</b></div></div>
-  <div class="lbl2">Можно вывести на карту, сум (деньги от продажи NFT; не больше баланса)</div>
+  ${PN.is_owner?`<div class="lbl2">Можно вывести на карту, сум (деньги от продажи NFT; не больше баланса)</div>
   <div class="prow"><input class="inp" id="pw" inputmode="numeric" value="${u.withdrawable||0}"><button class="btn" onclick="pAct(${tg},'withdrawable')">OK</button></div>
   <div class="lbl2">Баланс, сум: «500000» — начислить, «-500000» — списать</div>
   <div class="prow"><input class="inp" id="pb" inputmode="numeric" placeholder="+ / − сумма"><button class="btn" onclick="pAct(${tg},'balance')">OK</button></div>
@@ -3289,9 +3289,9 @@ function pUser(tg){
   <div class="prow"><input class="inp" id="pt" inputmode="numeric" placeholder="+ / − токены"><button class="btn" onclick="pAct(${tg},'tokens')">OK</button></div>
   <div class="lbl2">Сумма покупок (от неё зависит ранг)</div>
   <div class="prow"><input class="inp" id="ps" inputmode="numeric" value="${u.spent}"><button class="btn" onclick="pAct(${tg},'spent')">OK</button></div>
-  <p class="pnote">${ranksHint}</p>
+  <p class="pnote">${ranksHint}</p>`:""}
   ${u.admin==="owner"?"":`<button class="btn ghost" style="margin-top:12px" onclick="pAct(${tg},'ban',${!u.banned})">${u.banned?"Разблокировать":"Заблокировать"}</button>`}
-  ${PN.is_owner&&u.admin!=="owner"?`<button class="btn ghost" style="margin-top:8px" onclick="pConfirm('${u.admin?"Снять права администратора?":"Дать полные права администратора? Он сможет менять цены, карту и балансы."}','pAct(${tg},\\'admin\\',${!u.admin})')">${u.admin?"Снять админа":"Сделать админом"}</button>`:""}`);
+  ${PN.is_owner&&u.admin!=="owner"?`<button class="btn ghost" style="margin-top:8px" onclick="pConfirm('${u.admin?"Снять права администратора?":"Дать полные права администратора? Он сможет менять карту, подтверждать заявки и смотреть доход."}','pAct(${tg},\\'admin\\',${!u.admin})')">${u.admin?"Снять админа":"Сделать админом"}</button>`:""}`);
 }
 async function pAct(tg,what,flag){
   let body;
@@ -3310,6 +3310,11 @@ async function pAct(tg,what,flag){
 function pShop(){
   const s=PN.settings;
   const f=(id,l,v,ph="")=>`<div class="lbl2">${l}</div><input class="inp" id="${id}" inputmode="numeric" value="${v??""}" placeholder="${ph}">`;
+  if(!PN.is_owner) return `<div class="glass card" style="padding:14px">
+    <div class="lbl2">Номер карты для пополнения</div><input class="inp" id="s_card" inputmode="numeric" value="${esc(s.card_number)}" placeholder="8600 0000 0000 0000">
+    <div class="lbl2">Имя владельца карты</div><input class="inp" id="s_holder" value="${esc(s.card_holder)}" placeholder="IMYA FAMILIYA">
+    <button class="btn" style="margin-top:14px" onclick="pShopSave()">Сохранить</button>
+  </div><p class="pnote">О смене карты бот сразу сообщит владельцу и всем администраторам. Цены меняет только владелец.</p>`;
   return `<div class="glass card" style="padding:14px">
     ${f("s_star","Цена 1 Telegram Star, сум",s.star_price)}
     ${f("s_p3","Premium 3 мес., сум",s.premium_3)}${f("s_p6","Premium 6 мес., сум",s.premium_6)}${f("s_p12","Premium 12 мес., сум",s.premium_12)}
@@ -3323,7 +3328,7 @@ function pShop(){
 }
 function pShopSave(){
   const s=PN.settings, card=document.getElementById("s_card").value.replace(/\D/g,"");
-  const body={star_price:pNum("s_star"),premium_3:pNum("s_p3"),premium_6:pNum("s_p6"),premium_12:pNum("s_p12"),daily_tokens:pNum("s_daily"),nft_wd_fee:(v=>isNaN(v)?null:v)(parseFloat(String(document.getElementById("s_wdfee").value).replace(",","."))),
+  const body=!PN.is_owner?{card_number:document.getElementById("s_card").value,card_holder:document.getElementById("s_holder").value}:{star_price:pNum("s_star"),premium_3:pNum("s_p3"),premium_6:pNum("s_p6"),premium_12:pNum("s_p12"),daily_tokens:pNum("s_daily"),nft_wd_fee:(v=>isNaN(v)?null:v)(parseFloat(String(document.getElementById("s_wdfee").value).replace(",","."))),
     card_number:document.getElementById("s_card").value,card_holder:document.getElementById("s_holder").value,shop_open:document.getElementById("s_open").checked};
   if(card && card.length!==16){ toast("Номер карты — 16 цифр"); return; }
   const go2=async()=>{ try{ const d=await api("/api/panel/settings","POST",body); notify(); toast(d.changed?"Сохранено":"Изменений нет"); await loadPanel(); sync(); }catch(e){ pErr(e); } };
@@ -3354,9 +3359,9 @@ function pAdmins(){
   return `<div class="glass card">${PN.admins.map(a=>`<div class="row"><div class="ri">${I.userI}</div><div class="rt"><b>${esc(a.name||"—")}${a.username?" @"+esc(a.username):""}</b>
     <span>ID ${a.tg} · ${a.owner?"владелец (.env)":"админ"}</span></div>
     ${PN.is_owner&&!a.owner?`<div class="abtn" style="width:auto;margin:0"><button onclick="pConfirm('Снять права администратора?','pAdminSet(${a.tg},false)')">Снять</button></div>`:""}</div>`).join("")}</div>
-  ${PN.is_owner?`<div class="lbl2">Дать полные права (Telegram ID; человек должен хотя бы раз открыть бота)</div>
+  ${PN.is_owner?`<div class="lbl2">Дать права админа (Telegram ID; человек должен хотя бы раз открыть бота)</div>
   <div class="prow"><input class="inp" id="pa" inputmode="numeric" placeholder="123456789"><button class="btn" onclick="const v=pNum('pa'); if(v) pConfirm('Дать полные права администратора ID '+v+'?','pAdminSet('+v+',true)')">Дать</button></div>
-  <p class="pnote">Админ может всё, что и вы, кроме назначения других админов. Свой ID человек узнает командой /myid в боте.</p>`
+  <p class="pnote">Админ разбирает заявки, меняет карту и смотрит доход. Цены, балансы, настройки и список клиентов — только у вас. Свой ID человек узнает командой /myid в боте.</p>`
   :`<p class="pnote">Назначать администраторов может только владелец.</p>`}`;
 }
 async function pAdminSet(tg,on){
