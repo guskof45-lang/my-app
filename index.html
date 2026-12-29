@@ -511,7 +511,10 @@ nav button.mid.on svg{filter:none}
 .sw2 button{border-radius:14px;font-size:15.5px;font-weight:800;color:var(--muted)}.sw2 .on{background:#2b8cff;color:#fff;box-shadow:0 8px 20px rgba(43,140,255,.38)}
 .tb2{display:flex;gap:20px;margin:0 4px 13px}.tb2 button{font-size:14px;font-weight:700;color:var(--muted);padding:5px 0 7px;border-bottom:2.5px solid transparent;white-space:nowrap}.tb2 .on{color:var(--text);border-color:#2b8cff}
 .rn-days button:disabled{opacity:.35}.rn-prof .av{overflow:hidden;background-size:cover;background-position:center}.rn-in input{flex:1;min-width:0;height:44px;border-radius:13px;background:var(--card2);border:1px solid var(--line);padding:0 12px;font-size:13px;color:var(--text);outline:0}
-.rn-c .pr>*{margin:0!important}.rn-b.one{grid-template-columns:1fr}.rn-c .pr strong{white-space:nowrap}.rn-c .pr{gap:4px;padding:0 5px 0 9px}.rn-c .pr i{padding:5px 6px;white-space:nowrap}
+.rn-c .pr>*{margin:0!important}.rn-one{text-align:center;padding:18px 6px 16px}.rn-one h2{font-size:21px;font-weight:800;margin-bottom:6px}.rn-one p{font-size:13.5px;line-height:1.45;color:var(--muted)}.rn-one[data-st=error] p{color:#ff7a7a}
+.rn-wt{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:13px;font-size:13px;color:var(--muted)}.rn-wt .spin{width:16px;height:16px}
+.rn-alt{display:flex;justify-content:center;gap:22px;margin-top:15px}.rn-alt button{font-size:13px;font-weight:600;color:var(--muted);padding:6px}
+.rn-b.one{grid-template-columns:1fr}.rn-c .pr strong{white-space:nowrap}.rn-c .pr{gap:4px;padding:0 5px 0 9px}.rn-c .pr i{padding:5px 6px;white-space:nowrap}
 .light .rn-s{color:#0b8a53!important}.light .rn-s.w{color:#a86400!important}
 .bgdot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);flex-shrink:0}
 .bgx{height:34px;padding:0 12px;border-radius:11px;background:var(--card2);font-size:13px;font-weight:700;color:var(--text)}
@@ -4666,7 +4669,8 @@ async function rnLots(reset){
   }catch(e){ if(q!==RN.seq) return; RN.fail=true; }
   RN.loading=false; if(view==="nft") render();
 }
-async function rnMy(){ if(!LIVE) return; try{ const d=await api("/api/rent/my"); RN.my=(d.items||[]).map(x=>({id:+x.id,title:String(x.title||"").slice(0,128),image:nlImg(x.image),days:+x.days,price:+x.price,end:+x.end||0,connected:!!x.connected,status:String(x.status)})); }catch(e){ if(RN.my===null) RN.my=[]; } if(view==="nft"&&RN.on) render(); }
+async function rnMy(){ if(!LIVE) return; const was=new Set((RN.my||[]).filter(x=>x.status==="wait").map(x=>x.id)); try{ const d=await api("/api/rent/my"); RN.my=(d.items||[]).map(x=>({id:+x.id,title:String(x.title||"").slice(0,128),image:nlImg(x.image),days:+x.days,price:+x.price,end:+x.end||0,connected:!!x.connected,status:String(x.status)})); }catch(e){ if(RN.my===null) RN.my=[]; } if(view==="nft"&&RN.on) render();
+  const i=RN.my.findIndex(x=>x.status==="active"&&was.has(x.id)); if(i>=0&&view==="nft"&&RN.on&&!sheetOpen()) rnShow(i); }   // аренда готова — сразу предлагаем показать
 setInterval(()=>{ if(view==="nft"&&RN.on&&!document.hidden&&(RN.my||[]).some(x=>x.status==="wait")) rnMy(); },6000);
 const rnDaysHTML=(cur,fn,ok)=>`<div class="rn-days">${RND.map(d=>`<button class="${d===cur?"on":""}" ${!ok||ok(d)?"":"disabled"} onclick="${fn}(${d})"><b>${d}</b><span>${rnDn(d)}</span></button>`).join("")}</div>`;
 function rentView(){
@@ -4748,8 +4752,38 @@ function rnMyView(){
     ${act?`<div class="rn-bar${w?" w":""}"><i style="width:${pc}%"></i></div><div class="rn-t"><span>${t("rn_left")}</span><b>${L}</b></div><div class="rn-b one"><button class="p" onclick="rnShow(${i})">${t("rn_show")}</button></div>`:""}</div>`; }).join("")
     +`<div class="rn-note">${I.alert}<span>${t("rn_my_note")}</span></div>`;
 }
-/* подключение к Fragment: клиент копирует ссылку TON Connect и вставляет её сюда */
-function rnShow(i){
+/* «Показать в профиле» одной кнопкой: клиент подтверждает вход в Telegram, остальное делает сервер */
+let RSH={id:0,state:"none",link:"",err:"",t:0};
+function rnShow(i){ haptic(); const x=RN.my[i]; if(!x) return; if(RSH.id!==x.id) RSH={id:x.id,state:"none",link:"",err:"",t:0}; rnShowDraw(); }
+function rnShowDraw(){
+  const i=(RN.my||[]).findIndex(z=>z.id===RSH.id), x=RN.my?.[i]; if(!x) return; const st=RSH.state, done=st==="done"||(x.connected&&st==="none"), u=user, b=esc(x.image);
+  const nm=u.first_name||"Drip", ph=/^https:\/\/[^"')\s]+$/.test(u.photo_url||"")?u.photo_url:"";
+  const e=/^rent_wait:(\d+)$/.exec(RSH.err), er=st==="error"?(e?t("rn_e_wait").replace("{n}",e[1]):t({rent_other:"rn_e_other",rent_late:"rn_e_late"}[RSH.err]||"rn_e_fail")):"";
+  openSheet(`<div class="rn-prof" style="background:radial-gradient(circle at 50% 38%,#4f95d0,#2f63a8);margin-top:6px">
+  ${x.image?["left:26px;top:44px;width:44px","right:28px;top:30px;width:50px","left:52px;bottom:22px;width:38px","right:62px;bottom:26px;width:36px"].map(q=>`<img class="fl" src="${b}" alt="" style="${q}">`).join(""):""}
+  <div class="av"${ph?` style="background-image:url('${esc(ph)}')"`:""}>${ph?"":esc([...nm][0]||"D")}</div><div class="nm">${esc(nm.slice(0,18))}${x.image?` <img src="${b}" alt="">`:""}</div><small>${esc(x.title)}</small></div>
+  <div class="rn-one" data-st="${done?"done":st}"><h2>${t(done?"rn_done":st==="wait"?"rn_wait":"rn_one")}</h2><p>${er||t(done?"rn_done_d":st==="wait"?"rn_wait_d":"rn_one_d")}</p></div>
+  ${st==="busy"?`<button class="btn"><span class="spin"></span></button>`:st==="wait"?`<button class="btn" onclick="rnOauth()">${t("rn_conf")}</button><div class="rn-wt"><span class="spin"></span>${t("rn_wt")}</div>`:
+    done?`<button class="btn" onclick="closeSheet()">${t("rn_fine")}</button>`:`<button class="btn" onclick="rnShowGo()">${t(st==="error"?"rn_again2":"rn_show")}</button>`}
+  <div class="rn-alt">${done?`<button onclick="rnShowGo()">${t("rn_more")}</button><button onclick="rnTgOff()">${t("rn_off")}</button>`:`<button onclick="rnManual(${i})">${t("rn_other")}</button><button onclick="openSupport()">${t("rn_help")}</button>`}</div>`);
+}
+function rnOauth(){ haptic(); if(/^https:\/\/t\.me\/oauth(\/|\?)/.test(RSH.link)) openLink(RSH.link); }
+async function rnShowGo(){
+  if(RSH.state==="busy") return; haptic(); RSH.state="busy"; RSH.err=""; rnShowDraw(); const id=RSH.id;
+  try{ const d=await api("/api/rent/show","POST",{id}); if(RSH.id!==id) return; Object.assign(RSH,{state:String(d.state),link:String(d.link||""),err:String(d.err||"")}); }
+  catch(e){ RSH.state="error"; RSH.err=e.message; }
+  if(RSH.state==="wait"){ rnOauth(); rnShowPoll(id); } else if(RSH.state==="done"){ haptic("medium"); rnMy(); }
+  if(sheetOpen()) rnShowDraw();
+}
+function rnShowPoll(id){
+  clearTimeout(RSH.t); RSH.t=setTimeout(async()=>{ if(RSH.id!==id||RSH.state!=="wait") return;
+    try{ const d=await api("/api/rent/show/"+id), was=RSH.state+RSH.link; if(RSH.id!==id) return; Object.assign(RSH,{state:d.state==="none"?"error":String(d.state),link:String(d.link||RSH.link),err:String(d.err||"")});
+      if(RSH.state==="done"){ haptic("medium"); await rnMy(); } if(was!==RSH.state+RSH.link&&document.querySelector("#sheet.on .rn-one")) rnShowDraw(); }catch(e){}
+    rnShowPoll(id); },2500);
+}
+async function rnTgOff(){ haptic(); try{ await api("/api/rent/tgoff","POST"); closeSheet(); toast(t("rn_off_ok")); }catch(e){ apiErr(e); } }
+/* запасной путь через Fragment: клиент копирует ссылку TON Connect и вставляет её сюда */
+function rnManual(i){
   haptic(); const x=RN.my[i]; if(!x) return; const n=k=>`<div><h4>${t("rn_st"+k)}</h4><p>${t("rn_st"+k+"d")}</p>`;
   openSheet(`<div class="rn-top"><img src="${esc(x.image)}" alt=""><div><b>${esc(x.title)}</b><span>${t("rn_to")} ${rnUntil(x.end)}</span></div></div>
   <div class="rn-st now"><div class="n">1</div>${n(1)}<button class="btn" onclick="openLink('https://fragment.com')">${t("rn_open")}</button></div></div>
@@ -4761,20 +4795,28 @@ async function rnConnect(id){
   const v=document.getElementById("rnLink").value.trim(), b=document.getElementById("rnLb");
   if(!/^(tc|https):\/\//.test(v)||!/[?&]id=[0-9a-f]{64}/i.test(v)){ toast(t("rn_badlink")); haptic("medium"); return; }
   if(RN.busy) return; RN.busy=true; b.innerHTML=`<span class="spin"></span>`;
-  try{ await api("/api/rent/connect","POST",{id,link:v}); toast(t("rn_conn_ok")); haptic("light"); await rnMy(); const i=RN.my.findIndex(x=>x.id===id); if(i>=0&&sheetOpen()) rnShow(i); }
+  try{ await api("/api/rent/connect","POST",{id,link:v}); toast(t("rn_conn_ok")); haptic("light"); await rnMy(); const i=RN.my.findIndex(x=>x.id===id); if(i>=0&&sheetOpen()) rnManual(i); }
   catch(e){ toast(t(e.message==="rent_link"?"rn_badlink":e.message==="rent_gone"?"rn_s_end":"nft_retry")); b.textContent=t("rn_conn"); }
   RN.busy=false;
 }
 Object.assign(T.ru,{rn_buy:"Купить",rn_rent:"Аренда",rn_cat:"Каталог",rn_my:"Мои аренды",rn_how:"На сколько берём?",rn_d:"дн.",rn_h:"ч.",rn_m:"мин.",rn_none:"Сейчас таких подарков в аренде нет. Попробуйте другой срок или фильтр",rn_again:"Обновить",
   rn_prev:"Так увидят твой профиль",rn_online:"в сети",rn_pay:"Цена за весь срок",rn_till:"Будет у тебя до",rn_note:"Подарок нельзя продать или передать. Когда срок закончится, он сам вернётся хозяину.",rn_go:"Арендовать",rn_topup:"Пополнить баланс",
-  rn_ok:"Оформляем аренду, это займёт до минуты",rn_newprice:"Цена изменилась, проверь новую",rn_gone:"Этот подарок уже заняли, выбери другой",rn_my_none:"Пока ничего не арендовано",rn_pick:"Выбрать подарок",
+  rn_ok:"Оформляем аренду, обычно меньше минуты",rn_newprice:"Цена изменилась, проверь новую",rn_gone:"Этот подарок уже заняли, выбери другой",rn_my_none:"Пока ничего не арендовано",rn_pick:"Выбрать подарок",
   rn_s_on:"Подключён",rn_s_new:"Готов",rn_s_soon:"Скоро конец",rn_s_wait:"Оформляем",rn_s_back:"Деньги вернули",rn_s_end:"Закончилась",rn_to:"до",rn_left:"Осталось",rn_show:"Показать в профиле",rn_my_note:"Напомним в боте за сутки до конца. Потом подарок сам вернётся хозяину.",
+  rn_one:"Показать в профиле",rn_one_d:"Нажми кнопку и подтверди вход в Telegram. Это нужно один раз, дальше подарки будут появляться сами. Вход идёт через сервис Marketapp, отключить его можно здесь в любой момент.",
+  rn_wait:"Подтверди в Telegram",rn_wait_d:"Нажми «Подтвердить» в сообщении Telegram и вернись сюда.",rn_conf:"Открыть подтверждение",rn_wt:"Ждём подтверждения…",rn_done:"Подарок в твоём профиле",rn_done_d:"Теперь его видят все, кто открывает твой профиль.",
+  rn_fine:"Отлично",rn_again2:"Попробовать ещё раз",rn_more:"Показать заново",rn_off:"Отключить Telegram",rn_off_ok:"Telegram отключён",rn_other:"Другой способ",
+  rn_e_wait:"Telegram просит подождать {n} мин. Потом нажми ещё раз.",rn_e_other:"Вход подтверждён с другого аккаунта. Подтверди с того же, с которого открыт магазин.",rn_e_late:"Время вышло. Нажми ещё раз и подтверди вход.",rn_e_fail:"Не получилось показать. Попробуй ещё раз или напиши нам.",
   rn_st1:"Открой Fragment",rn_st1d:"Войди своим Telegram, нажми Connect TON и скопируй ссылку подключения.",rn_open:"Открыть Fragment",rn_st2:"Вставь ссылку сюда",rn_st2d:"Дальше всё подключим сами.",rn_conn:"Готово",
   rn_st3:"Включи подарок в профиле",rn_st3d:"Обнови страницу Fragment, выбери подарок и покажи его в своём Telegram.",rn_help:"Не получается? Поможем",rn_badlink:"Это не ссылка подключения. Скопируй её в окне Connect TON на Fragment",rn_conn_ok:"Подключили! Обнови страницу Fragment"});
 Object.assign(T.uz,{rn_buy:"Sotib olish",rn_rent:"Ijara",rn_cat:"Katalog",rn_my:"Ijaralarim",rn_how:"Necha kunga olamiz?",rn_d:"kun",rn_h:"soat",rn_m:"daq.",rn_none:"Hozir bunday sovg'alar ijarada yo'q. Boshqa muddat yoki filtrni tanlang",rn_again:"Yangilash",
   rn_prev:"Profilingiz shunday ko'rinadi",rn_online:"onlayn",rn_pay:"Butun muddat narxi",rn_till:"Tugash vaqti",rn_note:"Sovg'ani sotib yoki birovga berib bo'lmaydi. Muddat tugagach, u o'zi egasiga qaytadi.",rn_go:"Ijaraga olish",rn_topup:"Balansni to'ldirish",
   rn_ok:"Ijara rasmiylashtirilmoqda, bir daqiqagacha",rn_newprice:"Narx o'zgardi, yangisini tekshiring",rn_gone:"Bu sovg'a band bo'ldi, boshqasini tanlang",rn_my_none:"Hali hech narsa ijaraga olinmagan",rn_pick:"Sovg'a tanlash",
   rn_s_on:"Ulangan",rn_s_new:"Tayyor",rn_s_soon:"Tugayapti",rn_s_wait:"Kutilmoqda",rn_s_back:"Pul qaytarildi",rn_s_end:"Tugadi",rn_to:"tugashi:",rn_left:"Qoldi",rn_show:"Profilda ko'rsatish",rn_my_note:"Tugashidan bir kun oldin botda eslatamiz. Keyin sovg'a o'zi egasiga qaytadi.",
+  rn_one:"Profilda ko'rsatish",rn_one_d:"Tugmani bosing va Telegram'da kirishni tasdiqlang. Bu bir marta kerak, keyin sovg'alar o'zi paydo bo'ladi. Kirish Marketapp xizmati orqali, uni istalgan payt shu yerda uzish mumkin.",
+  rn_wait:"Telegram'da tasdiqlang",rn_wait_d:"Telegram xabarida tasdiqlash tugmasini bosing va shu yerga qayting.",rn_conf:"Tasdiqlashni ochish",rn_wt:"Tasdiqlashni kutyapmiz…",rn_done:"Sovg'a profilingizda",rn_done_d:"Endi uni profilingizni ochgan hamma ko'radi.",
+  rn_fine:"Zo'r",rn_again2:"Yana urinib ko'rish",rn_more:"Qayta ko'rsatish",rn_off:"Telegram'ni uzish",rn_off_ok:"Telegram uzildi",rn_other:"Boshqa usul",
+  rn_e_wait:"Telegram {n} daqiqa kutishni so'rayapti. Keyin yana bosing.",rn_e_other:"Kirish boshqa akkauntdan tasdiqlandi. Do'kon ochilgan akkauntdan tasdiqlang.",rn_e_late:"Vaqt tugadi. Yana bosing va kirishni tasdiqlang.",rn_e_fail:"Ko'rsatib bo'lmadi. Yana urinib ko'ring yoki bizga yozing.",
   rn_st1:"Fragment'ni oching",rn_st1d:"Telegram'ingiz bilan kiring, Connect TON'ni bosing va ulanish havolasini nusxalang.",rn_open:"Fragment'ni ochish",rn_st2:"Havolani shu yerga qo'ying",rn_st2d:"Qolganini o'zimiz ulaymiz.",rn_conn:"Tayyor",
   rn_st3:"Sovg'ani profilda yoqing",rn_st3d:"Fragment sahifasini yangilang, sovg'ani tanlang va Telegram'ingizda ko'rsating.",rn_help:"Bo'lmayaptimi? Yordam beramiz",rn_badlink:"Bu ulanish havolasi emas. Uni Fragment'dagi Connect TON oynasidan nusxalang",rn_conn_ok:"Ulandi! Fragment sahifasini yangilang"});
 
