@@ -217,6 +217,7 @@ body.light .glass{background:var(--card);box-shadow:0 6px 20px rgba(10,12,30,.06
 .eb{display:inline-block;vertical-align:-2px;margin-left:4px;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}.eb svg{width:100%;height:100%}
 body.light .eb{filter:drop-shadow(0 1px 3px rgba(10,12,30,.35))}
 .elnote{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11.5px;color:var(--muted)}.elnote .eb{margin:0}
+.legp{display:grid;gap:9px;background:var(--card2);border-radius:14px;padding:12px 14px;color:var(--muted)}.legp div{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600}.legp svg{width:17px;height:17px;flex-shrink:0}.legp.on{color:var(--text)}
 .rw div{flex:1;padding:11px;border-radius:14px;background:var(--card2);font-size:11.5px}
 .rw div b{display:block;font-size:12.5px;margin-bottom:6px}
 .rw button{width:100%;padding:8px;border-radius:10px;font-weight:800;font-size:12px;background:var(--inv-bg);color:var(--inv-text)}
@@ -1360,7 +1361,7 @@ const T = {
   rank:"Ваш ранг",next:"До ранга «{r}» осталось",max_rank:"Вы достигли максимального ранга",spent:"Покупки",reward:"Награда",rw_stars:"100 Stars в подарок",rw_nft:"Случайный NFT-подарок",
   claim:"Забрать",claimed:"Получено",locked:"Ранг «{r}»",ranks_all:"Все ранги",rw_sent:"Заявка на награду отправлена",new_rank:"Новый ранг: ",from:"от",
   games_d:"Бесплатно — просто чтобы скоротать время",mp_soon:"Игры с другими игроками — скоро",play:"Играть",best:"Рекорд",game_over:"Игра окончена",again:"Ещё раз",close:"Закрыть",
-  g1:"Космо-шутер",g1d:"Сбивай астероиды",g2:"Звездопад",g2d:"Лови звёзды, избегай бомб",g3:"2048",g3d:"Соединяй одинаковые плитки",hint_move:"Веди пальцем по экрану",hint_swipe:"Свайпай в любую сторону",lives:"жизни",rw_stars150:"150 Stars в подарок",elite_note:"Отметка Элиты Drip Store",friend_start:"Получатель должен нажать Start в нашем боте",st_wait:"Ожидает",st_cancel:"Отменён",st_rej:"Отклонён",wait_auto:"Заявка создана — ожидает проверки",demo_credit:"Демо-начисление (тест)",demo_credit_btn:"ДЕМО: начислить 100 000 тестовых сум",demo_pay_note:"Демо: автозачисление ещё не подключено, баланс не пополнится.",soon_srv:"Скоро — после запуска сервера",g_mines:"Drip Mines",g_mines_d:"Открывай ячейки, избегай мин",g_rocket:"Drip Rocket",g_rocket_d:"Забери выигрыш до взрыва",g_uk:"Uchar Ketmon",g_uk_d:"Прыгай через препятствия — бесплатно",hint_tap:"Нажимай, чтобы прыгать (можно дважды)",b_shield:"Щит",b_slow:"Замедление",b_life:"+1 жизнь",b_x2:"Очки ×2",err_generic:"Ошибка, попробуйте ещё раз",err_price:"Цены ещё не настроены — напишите в поддержку",err_card:"Оплата временно недоступна",err_often:"Слишком часто — подождите минуту",err_open:"У вас уже есть неоплаченные заявки",err_amount:"Неверная сумма",err_auth:"Откройте магазин через бота заново",err_closed:"Магазин временно закрыт",err_rank:"Ранг ещё не достигнут"},
+  g1:"Космо-шутер",g1d:"Сбивай астероиды",g2:"Звездопад",g2d:"Лови звёзды, избегай бомб",g3:"2048",g3d:"Соединяй одинаковые плитки",hint_move:"Веди пальцем по экрану",hint_swipe:"Свайпай в любую сторону",lives:"жизни",rw_stars150:"150 Stars в подарок",elite_note:"Отметка Элиты Drip Store",leg_t:"привилегии",leg_on:"привилегии активны",leg_b:"Корона рядом с именем",leg_s:"Вторая бесплатная прокрутка каждый день",leg_o:"Заказы и заявки вне очереди",leg_h:"Поддержка отвечает вам первым",friend_start:"Получатель должен нажать Start в нашем боте",st_wait:"Ожидает",st_cancel:"Отменён",st_rej:"Отклонён",wait_auto:"Заявка создана — ожидает проверки",demo_credit:"Демо-начисление (тест)",demo_credit_btn:"ДЕМО: начислить 100 000 тестовых сум",demo_pay_note:"Демо: автозачисление ещё не подключено, баланс не пополнится.",soon_srv:"Скоро — после запуска сервера",g_mines:"Drip Mines",g_mines_d:"Открывай ячейки, избегай мин",g_rocket:"Drip Rocket",g_rocket_d:"Забери выигрыш до взрыва",g_uk:"Uchar Ketmon",g_uk_d:"Прыгай через препятствия — бесплатно",hint_tap:"Нажимай, чтобы прыгать (можно дважды)",b_shield:"Щит",b_slow:"Замедление",b_life:"+1 жизнь",b_x2:"Очки ×2",err_generic:"Ошибка, попробуйте ещё раз",err_price:"Цены ещё не настроены — напишите в поддержку",err_card:"Оплата временно недоступна",err_often:"Слишком часто — подождите минуту",err_open:"У вас уже есть неоплаченные заявки",err_amount:"Неверная сумма",err_auth:"Откройте магазин через бота заново",err_closed:"Магазин временно закрыт",err_rank:"Ранг ещё не достигнут"},
  uz:{balance:"Balans",topup:"To'ldirish",topup_title:"Balansni to'ldirish",promo:"Promokodlar",support:"Yordam",techsupport:"Texnik yordam",techsupport_d:"Operator bilan bog'lanish",
   video:"Balansni qanday to'ldirish?",video_d:"Video yo'riqnoma — ko'rish",links:"Havolalar",howto:"Qanday to'ldirish?",home:"Asosiy",games:"O'yinlar",orders:"Buyurtmalar",profile:"Profil",
   sum:"so'm",cashback:"Keshbek",tagline:"Yulduzlar va Premium — tez va avtomatik",stars_d:"O‘zingizga yoki do‘stingizga",prem_d:"Obuna rasmiylashtiring",donate:"O'yinlarga donat",
@@ -1385,7 +1386,7 @@ const T = {
   rank:"Darajangiz",next:"«{r}» darajasigacha qoldi",max_rank:"Siz maksimal darajaga yetdingiz",spent:"Xaridlar",reward:"Mukofot",rw_stars:"Sovg'a 100 Stars",rw_nft:"Tasodifiy NFT sovg'a",
   claim:"Olish",claimed:"Olindi",locked:"«{r}» darajasi",ranks_all:"Barcha darajalar",rw_sent:"Mukofot so'rovi yuborildi",new_rank:"Yangi daraja: ",from:"dan",
   games_d:"Bepul — shunchaki vaqt o'tkazish uchun",mp_soon:"Boshqa o'yinchilar bilan o'yinlar — tez orada",play:"O'ynash",best:"Rekord",game_over:"O'yin tugadi",again:"Yana",close:"Yopish",
-  g1:"Kosmo-shuter",g1d:"Asteroidlarni urib tushir",g2:"Yulduzlar yomg'iri",g2d:"Yulduzlarni tut, bombalardan qoch",g3:"2048",g3d:"Bir xil plitkalarni birlashtir",hint_move:"Barmog'ingizni ekran bo'ylab yurgizing",hint_swipe:"Istalgan tomonga suring",lives:"jon",rw_stars150:"Sovg'a 150 Stars",elite_note:"Drip Store Elita belgisi",friend_start:"Qabul qiluvchi botimizda Start bosishi kerak",st_wait:"Kutilmoqda",st_cancel:"Bekor qilindi",st_rej:"Rad etildi",wait_auto:"So'rov yaratildi — tekshiruv kutilmoqda",demo_credit:"Demo hisoblash (test)",demo_credit_btn:"DEMO: 100 000 test so'm qo'shish",demo_pay_note:"Demo: avto to'lov hali ulanmagan, balans to'ldirilmaydi.",soon_srv:"Tez orada — server ishga tushgach",g_mines:"Drip Mines",g_mines_d:"Kataklarni och, minalardan qoch",g_rocket:"Drip Rocket",g_rocket_d:"Portlashdan oldin yutuqni ol",g_uk:"Uchar Ketmon",g_uk_d:"To'siqlardan sakra — bepul",hint_tap:"Sakrash uchun bosing (ikki marta ham mumkin)",b_shield:"Qalqon",b_slow:"Sekinlashuv",b_life:"+1 jon",b_x2:"Ochko ×2",err_generic:"Xatolik, qayta urinib ko'ring",err_price:"Narxlar hali sozlanmagan — yordamga yozing",err_card:"To'lov vaqtincha mavjud emas",err_often:"Juda tez — bir daqiqa kuting",err_open:"Sizda to'lanmagan so'rovlar bor",err_amount:"Noto'g'ri summa",err_auth:"Do'konni bot orqali qayta oching",err_closed:"Do'kon vaqtincha yopiq",err_rank:"Daraja hali yetmagan"}
+  g1:"Kosmo-shuter",g1d:"Asteroidlarni urib tushir",g2:"Yulduzlar yomg'iri",g2d:"Yulduzlarni tut, bombalardan qoch",g3:"2048",g3d:"Bir xil plitkalarni birlashtir",hint_move:"Barmog'ingizni ekran bo'ylab yurgizing",hint_swipe:"Istalgan tomonga suring",lives:"jon",rw_stars150:"Sovg'a 150 Stars",elite_note:"Drip Store Elita belgisi",leg_t:"imtiyozlar",leg_on:"imtiyozlar faol",leg_b:"Ism yonida toj",leg_s:"Har kuni ikkinchi bepul aylantirish",leg_o:"Buyurtma va arizalar navbatsiz",leg_h:"Yordam xizmati sizga birinchi javob beradi",friend_start:"Qabul qiluvchi botimizda Start bosishi kerak",st_wait:"Kutilmoqda",st_cancel:"Bekor qilindi",st_rej:"Rad etildi",wait_auto:"So'rov yaratildi — tekshiruv kutilmoqda",demo_credit:"Demo hisoblash (test)",demo_credit_btn:"DEMO: 100 000 test so'm qo'shish",demo_pay_note:"Demo: avto to'lov hali ulanmagan, balans to'ldirilmaydi.",soon_srv:"Tez orada — server ishga tushgach",g_mines:"Drip Mines",g_mines_d:"Kataklarni och, minalardan qoch",g_rocket:"Drip Rocket",g_rocket_d:"Portlashdan oldin yutuqni ol",g_uk:"Uchar Ketmon",g_uk_d:"To'siqlardan sakra — bepul",hint_tap:"Sakrash uchun bosing (ikki marta ham mumkin)",b_shield:"Qalqon",b_slow:"Sekinlashuv",b_life:"+1 jon",b_x2:"Ochko ×2",err_generic:"Xatolik, qayta urinib ko'ring",err_price:"Narxlar hali sozlanmagan — yordamga yozing",err_card:"To'lov vaqtincha mavjud emas",err_often:"Juda tez — bir daqiqa kuting",err_open:"Sizda to'lanmagan so'rovlar bor",err_amount:"Noto'g'ri summa",err_auth:"Do'konni bot orqali qayta oching",err_closed:"Do'kon vaqtincha yopiq",err_rank:"Daraja hali yetmagan"}
 };
 
 /* ===== ТЕКСТЫ: розыгрыши ===== */
@@ -1569,7 +1570,7 @@ async function sync(){
     const d = await api("/api/me");
     S.balance=d.user.balance; S.spent=d.user.spent; setTimeout(()=>{ try{ loadDonate(); }catch(e){} },1200); if(!window.__dnHash&&(location.hash==="#games"||((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||"")==="games")){ window.__dnHash=1; setTimeout(()=>{ try{ openDonate(); }catch(e){} },400); } S.cashback=d.user.cashback;
     S.withdrawable=Math.max(0,Math.floor(Number(d.user.withdrawable)||0)); S.wdMin=Math.max(0,Math.floor(Number(d.user.wd_min)||20000)); S.wdFee=Math.max(0,Math.min(20,Number(d.user.wd_fee)||0));
-    if(/^\w{5,32}$/.test(d.bot||"")) CONFIG.botUsername=d.bot;
+    if(/^\w{5,32}$/.test(d.bot||"")) CONFIG.botUsername=d.bot; S.legend=!!d.legend;
     S.claimed={}; d.claimed.forEach(k=>S.claimed[k]=true); S.isAdmin=!!d.is_admin; S.panel=!!d.panel; S.discount=d.discount||0; S.discountMax=d.discount_max||0; S.dnDisc=d.dn_discount||0; S.dnMax=d.dn_disc_max||10000; S.dnMin=d.dn_disc_min||30000; S.year=d.year||0; S.yearShow=!!d.year_show; yrAuto();
     if (d.support) CONFIG.support=d.support; CONFIG.reviews=d.reviews||"";
     if (Array.isArray(d.ranks) && d.ranks.length) CONFIG.ranks=d.ranks.map(r=>({ru:r.ru,uz:r.uz||r.ru,min:r.min,reward:r.reward||undefined,badge:!!r.badge}));
@@ -1782,7 +1783,15 @@ const rankIdx = sp => { let i=0; CONFIG.ranks.forEach((r,k)=>{ if(sp>=r.min) i=k
 const rName = i => CONFIG.ranks[i][S.lang];
 /* Отметка Элиты — внутренняя отметка Drip Store, не верификация Telegram */
 const isElite = () => CONFIG.ranks.some((r,k)=>r.badge && S.spent>=r.min);
-const eliteBadge = (sz=16) => isElite() ? `<span class="eb" title="Drip Store Elite" style="width:${sz}px;height:${sz}px">${I.elite}</span>` : "";
+/* Последний ранг: привилегии выдаёт сервер (app/legend.py); в демо считаем по сумме покупок */
+const isLegend = () => LIVE ? !!S.legend : CONFIG.ranks.length>1 && S.spent>=CONFIG.ranks[CONFIG.ranks.length-1].min;
+function legendPerks(){
+  const L=CONFIG.ranks.length-1; if(L<1) return "";
+  const rows=[[I.crown,t("leg_b")],[I.gift,t("leg_s")],[I.bolt,t("leg_o")],[I.headset,t("leg_h")]];
+  return `<div class="lbl2">${esc(rName(L))} · ${isLegend()?t("leg_on"):t("leg_t")}</div>
+  <div class="legp${isLegend()?" on":""}">${rows.map(([i,x])=>`<div>${i}<span>${x}</span></div>`).join("")}</div>`;
+}
+const eliteBadge = (sz=16) => isLegend() ? `<span class="eb" title="Drip Store" style="width:${sz}px;height:${sz}px">${I.crown}</span>` : isElite() ? `<span class="eb" title="Drip Store Elite" style="width:${sz}px;height:${sz}px">${I.elite}</span>` : "";
 function rewardText(r){ return r.reward==="stars"?t("rw_stars"):r.reward==="stars150"?t("rw_stars150"):r.reward==="nft"?t("rw_nft"):(r.reward||""); }
 function rankCard(){
   const i=rankIdx(S.spent), R=CONFIG.ranks, nx=R[i+1];
@@ -1792,19 +1801,20 @@ function rankCard(){
     <div class="rank-top"><div class="rbig">${rankIcon(i)}</div><div style="flex:1"><small>${t("rank")}</small><b>${rName(i)}</b></div>
       <button class="tap" onclick="openRanks()" style="font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center">${t("ranks_all")}<span class="chev">${I.chev}</span></button></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    ${isElite()?`<div class="elnote">${eliteBadge(18)}${t("elite_note")}</div>`:""}
+    ${isElite()&&!isLegend()?`<div class="elnote">${eliteBadge(18)}${t("elite_note")}</div>`:""}
     <div class="rank-note" style="margin-top:8px">${nx ? `${t("next").replace("{r}",rName(i+1))}: <b style="color:var(--text)">${money(nx.min-S.spent)}</b>` : t("max_rank")}</div>
     <div class="rw">${rw.map(o=>{
       const can=S.spent>=o.r.min, got=S.claimed[o.k];
       return `<div><b>${rewardText(o.r)}</b><span style="color:var(--muted)">${t("locked").replace("{r}",rName(o.k))}</span>
         <button style="margin-top:8px" ${(!can||got)?"disabled":""} onclick="claim(${o.k})">${got?t("claimed"):t("claim")}</button></div>`;}).join("")}</div>
+    ${legendPerks()}
   </div>`;
 }
 function openRanks(){
   haptic();
   openSheet(`<div class="sh-title"><div class="ic" style="color:var(--text)">${rankIcon(4)}</div><div><h2>${t("ranks_all")}</h2><p>${t("spent")}: ${money(S.spent)}</p></div></div>
   <div class="glass card rlist">${CONFIG.ranks.map((r,k)=>`<div class="row"><div class="ri">${rankIcon(k)}</div>
-    <div class="rt"><b>${r[S.lang]}</b><span>${t("from")} ${money(r.min)}</span></div>${r.reward?`<span class="pill">${rewardText(r)}</span>`:""}</div>`).join("")}</div>`);
+    <div class="rt"><b>${r[S.lang]}</b><span>${t("from")} ${money(r.min)}</span></div>${r.reward?`<span class="pill">${rewardText(r)}</span>`:""}</div>`).join("")}</div>${legendPerks()}`);
 }
 async function claim(k){
   const r=CONFIG.ranks[k]; if (S.spent<r.min || S.claimed[k]) return;
@@ -3227,7 +3237,7 @@ function pPend(){
     const title = x.kind==="tp" ? `Пополнение #${x.id}: +${fmt(x.amount)} сум (${x.method==="uzcard"?"карта":"банкомат"})`
       : x.kind==="or" ? `Заказ #${x.id}: ${x.title?esc(x.title):x.product==="stars"?fmt(x.qty)+" Stars":"Premium "+x.qty+" мес."} → @${esc(x.recipient)} · ${fmt(x.amount)} сум`
       : `Награда за ранг: ${esc(x.reward||"")}`;
-    return `<div class="row"><div class="ri">${x.kind==="tp"?I.wallet:x.kind==="or"?I.box:I.gift}</div><div class="rt"><b>${title}</b><span>${pWho(x.user)} · ${pDate(x.date)}</span></div>
+    return `<div class="row"><div class="ri">${x.kind==="tp"?I.wallet:x.kind==="or"?I.box:I.gift}</div><div class="rt"><b>${title}</b><span>${x.user.vip?`<span class="pbadge">${esc(CONFIG.ranks[CONFIG.ranks.length-1].ru)}, вне очереди</span> · `:""}${pWho(x.user)} · ${pDate(x.date)}</span></div>
       <div class="abtn"><button class="pr" onclick="pDecideAsk('${x.kind}',${x.id},true)">${x.kind==="tp"?"Зачислить":x.kind==="or"?"Выполнено":"Выдано"}</button>
       <button onclick="pDecideAsk('${x.kind}',${x.id},false)">Отклонить</button></div></div>`; }).join("")}</div>
   <p class="pnote">Пополнение: «Зачислить» — только если деньги реально пришли на карту. Заказ: «Выполнено» — после отправки Stars/Premium. «Отклонить» заказ — деньги вернутся клиенту.</p>`;
@@ -4019,7 +4029,7 @@ function srPlace(x,win){ const st=document.getElementById("srStrip"), w=document
   for(let i=a;i<=b;i++){ const n=Math.max(0,1-Math.abs(i*SR_W-x)/SR_W), hit=win&&i===SR_WIN, e=st.children[i];
     e.style.transform=`scale(${(.94+.12*n+(hit?.1*win:0)).toFixed(3)})`; e.style.zIndex=n>.5?2:1; e.style.opacity=((.8+.2*n)*(hit||!win?1:1-.6*win)).toFixed(2); } }
 function srText(r){ const uz=w2U(), k=r.prize, a=r.amount;
-  if(k==="none") return [uz?"Bugun sovg‘asiz":"Сегодня без приза",uz?"Ertaga yana bepul":"Завтра снова бесплатно"];
+  if(k==="none") return [uz?"Bugun sovg‘asiz":"Сегодня без приза",r.free?(uz?"Yana bitta bepul aylantirish bor":"Есть ещё одна бесплатная прокрутка"):(uz?"Ertaga yana bepul":"Завтра снова бесплатно")];
   if(k.startsWith("tok")) return [uz?`+${a} token`:`+${a} токенов`,uz?"Ularni «Vazifalar»da chegirmaga almashtiring":"Меняй их на скидку во вкладке «Задания»"];
   if(k.startsWith("pct")) return [uz?`Donatga −${a}%`:`Твоя скидка −${a}%`,uz?"30 000 so‘mdan donatga, 10 000 so‘mgacha, 7 kun":"На донат от 30 000 сум, до 10 000 сум, 7 дней"];
   if(k.startsWith("cash")) return [uz?`+${fmt(a)} so‘m`:`+${fmt(a)} сум`,uz?"Pul allaqachon balansingizda":"Деньги уже на балансе"];
@@ -4034,7 +4044,7 @@ function spinView(){
   if(!st){ loadSpin(); return `<div style="text-align:center;padding:40px"><span class="spin"></span></div>`; }
   if(!st.on) return msg(t("sp_off"));
   if(!SPN.seq){ SPN.seq=srSeq(); SPN.x=2*SR_W; }
-  const won=SPN.won, tx=won?srText(won):[uz?"Kun sovg‘asi":"Подарок дня",uz?"Har kuni bitta bepul aylantirish":"Одна бесплатная прокрутка каждый день"];
+  const won=SPN.won, tx=won?srText(won):[uz?"Kun sovg‘asi":"Подарок дня",isLegend()?(uz?"Har kuni ikkita bepul aylantirish":"Две бесплатные прокрутки каждый день"):(uz?"Har kuni bitta bepul aylantirish":"Одна бесплатная прокрутка каждый день")];
   setTimeout(()=>srPlace(SPN.x,won?1:0),0);
   const btn=won?`<button class="srbtn tap" onclick="srTake()">${t("sp_take")}</button>`
     :`<button class="srbtn tap" id="spinBtn" ${st.spins>0&&!SPN.spinning?"":"disabled"} onclick="doSpin()">${SPN.spinning?(uz?"Aylanmoqda":"Крутим"):st.spins>0?(st.free?(uz?"Bepul aylantirish":"Крутить бесплатно"):(uz?`Aylantirish · ${st.spins}`:`Крутить · ${st.spins}`)):t("sp_none2")}</button>`;
@@ -4043,7 +4053,7 @@ function spinView(){
     <div class="srwin${won?" won":""}" id="srWin"><u class="up"></u><div class="srs" id="srStrip">${SPN.seq.map(srTile).join("")}</div><u class="dn"></u></div>${btn}</div>
   ${wins.length?`<div class="bn-h">${uz?"Katta yutuqlar":"Крупные выигрыши"}</div><div class="srw">${wins.map(w=>{ const m=srMeta(w.k); return `<div class="glass"><img src="${m.i}" alt=""><b>${m.n}</b><small>${esc(w.n)}</small></div>`; }).join("")}</div>`:""}
   <div class="bn-h">${t("spn_how")}</div>
-  <div class="glass bn-task"><div class="ti">${NAV_CAL}</div><div class="tt"><b>${t("sp_w1")}</b><span style="font-size:11.5px;color:var(--muted)">${t("sp_w1d")}</span></div><span class="tr2">+1</span></div>
+  <div class="glass bn-task"><div class="ti">${NAV_CAL}</div><div class="tt"><b>${t("sp_w1")}</b><span style="font-size:11.5px;color:var(--muted)">${isLegend()?t("leg_s"):t("sp_w1d")}</span></div><span class="tr2">+${isLegend()?2:1}</span></div>
   <div class="glass bn-task"><div class="ti">${I.card}</div><div class="tt"><b>${t("sp_w2").replace("{n}",money(st.buy||20000))}</b><span style="font-size:11.5px;color:var(--muted)">${t("sp_w2d")}</span></div><span class="tr2">+1</span></div>
   <div class="glass bn-task"><div class="ti">${I.people}</div><div class="tt"><b>${t("sp_w3")}</b><span style="font-size:11.5px;color:var(--muted)">${t("sp_w3d")}</span></div><span class="tr2">+1</span></div>`;
 }
@@ -4068,7 +4078,7 @@ async function doSpin(){
   SPN.x=SR_WIN*SR_W; await new Promise(z=>setTimeout(z,120));
   if(r.prize==="none") haptic("light"); else notify("success");
   await run(S.noanim?1:380,q=>srPlace(SPN.x,1+2.7*Math.pow(q-1,3)+1.7*Math.pow(q-1,2)));
-  SPN.st.spins=r.spins; SPN.st.free=false; if(r.tokens!=null&&typeof G!=="undefined"&&G) G.tokens=r.tokens;
+  SPN.st.spins=r.spins; SPN.st.free=!!r.free; if(r.tokens!=null&&typeof G!=="undefined"&&G) G.tokens=r.tokens;
   SPN.won=r; SPN.spinning=false;
   if(r.prize.startsWith("pct")) S.dnDisc=Math.max(S.dnDisc||0,r.amount);
   if(r.prize.startsWith("cash")&&LIVE) api("/api/me").then(d=>{ S.balance=d.user.balance; }).catch(()=>{});
@@ -4958,7 +4968,9 @@ function openPromo(){
   <input class="inp" id="pc" placeholder="${t("promo_ph")}" style="text-transform:uppercase">
   <button class="btn" style="margin-top:14px" onclick="if(document.getElementById('pc').value.trim()){toast(t('promo_bad'));haptic('medium')}">${t("apply")}</button>`);
 }
-function openSupport(){ haptic(); openLink("https://t.me/"+CONFIG.support); }
+function openSupport(){ haptic();
+  if(LIVE&&isLegend()) api("/api/support/open","POST").catch(()=>{});       // админы узнают, что ответить нужно первым
+  openLink("https://t.me/"+CONFIG.support); }
 function invite(){
   haptic();
   const link=`https://t.me/${CONFIG.botUsername}?start=r_${user.id}`;
