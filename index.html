@@ -1304,6 +1304,27 @@ body.light .gf-hot{background:radial-gradient(90% 65% at 50% 0,rgba(255,45,85,.1
 #cardBtn{display:flex;align-items:center;justify-content:center;gap:9px}
 .gf-top+.btn{margin-top:18px}
 
+/* ===== Новый вид (v2) ===== */
+html.v2{background:#0a1a3c!important}body.v2{background:transparent!important}body.v2::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(120% 46% at 50% -6%,#1f52ad 0,rgba(24,64,146,.55) 42%,rgba(10,26,60,0) 78%),linear-gradient(180deg,#0c2150,#0a1835 55%,#0a1630)}
+#fallfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body.v2 .glass:not(.balpill):not(.back),body.v2 .nftc,body.v2 .rn-c{background:linear-gradient(180deg,rgba(26,44,84,.93),rgba(19,33,64,.95))!important;backdrop-filter:none!important;border-color:rgba(150,190,255,.14)!important;box-shadow:0 10px 26px rgba(2,8,24,.36)!important}
+body.v2 .sw2,body.v2 .seg,body.v2 .rn-days button:not(.on),body.v2 .nftfb>button:not(.on),body.v2 .back.glass,body.v2 .balpill{background:#172650!important;backdrop-filter:none!important}
+body.v2 .tb2 button:not(.on),body.v2 .rn-l,body.v2 .title span{color:#aebddb!important}body.v2 .spsnow{display:none!important}body.v2 .title,body.v2 .tb2,body.v2 .rn-l,body.v2 .sect,body.v2 .cap{text-shadow:0 1px 8px rgba(8,22,58,.9),0 0 3px rgba(8,22,58,.7)}
+.rkp{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+body.v2 .rk{gap:5px}body.v2 .rk .rkp{width:19px;height:19px;margin:-4px 0}
+body.v2 .rbig{width:74px;height:74px;margin:-6px 0 -4px -6px;filter:drop-shadow(0 6px 12px rgba(2,8,26,.45))}
+body.v2 .rlist .row .ri{background:none!important;border:0!important;box-shadow:none!important;width:52px;height:52px}
+body.v2 .rlist .rt span{white-space:nowrap}body.v2 .rlist .pill{font-size:10.5px;padding-left:9px;padding-right:9px}body.v2 .rlist .row{padding-top:10px;padding-bottom:10px}
+body.v2 .sh-title .ic .rkp{width:46px;height:46px}
+body.v2 .eb{position:relative;filter:none;vertical-align:middle;margin:-8px 0 -5px 5px}body.v2 .elnote .eb{margin:0}
+body.v2 .eb.lg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:260% 100%;-webkit-mask:url(ui/legend.webp) center/contain no-repeat;mask:url(ui/legend.webp) center/contain no-repeat;animation:ebsh 4.5s linear infinite}
+@keyframes ebsh{0%{background-position:130% 0}22%,100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){body.v2 .eb.lg::after{animation:none}}
+body.v2 .stats{gap:7px;margin-top:13px}body.v2 .stats>div{padding:8px 6px 9px;border-radius:13px}body.v2 .stats span{font-size:9px}body.v2 .stats b{font-size:13.5px;margin-top:2px}
+body.v2 .stats .si{width:35px;height:35px;margin:0 auto 3px;padding:0;background:none;border-radius:0}
+body.v2 .dn-seg button:not(.on),body.v2 .nfts,body.v2 .warn,body.v2 .walbtn,body.v2 .btn.ghost,body.v2 .dc-ask{background-color:#18274f!important;backdrop-filter:none!important}
+body.v2 #app p,body.v2 .empty,body.v2 .title+p{text-shadow:0 1px 8px rgba(8,22,58,.95),0 0 3px rgba(8,22,58,.8)}
+.legp>div .rkp{width:22px;height:22px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -1521,6 +1542,11 @@ const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp 
 const inTG = !!(tg && tg.initData);
 if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
 const user = (inTG && tg.initDataUnsafe && tg.initDataUnsafe.user) || { id: 0, first_name: "Mehmon", username: "guest", language_code: "ru" };
+/* Новый вид (12.2026): тёмный фон с падающими предметами, стеклянные ранги и значки. Пока видит только создатель; true — включить всем */
+const NEW_LOOK_ALL=false;
+const V2 = NEW_LOOK_ALL || String(user.username||"").toLowerCase()===String(CONFIG.creator).toLowerCase();
+if(V2){ document.documentElement.classList.add("v2"); document.body.classList.add("v2"); ["r0","r1","r2","r3","r4","elite","legend","bal","buy","cash"].forEach(k=>{ (new Image()).src="ui/"+k+".webp"; }); }
+const uiImg = k => `<img class="rkp" src="ui/${k}.webp" alt="" draggable="false">`;
 /* Боевой режим: есть адрес сервера и приложение открыто внутри Telegram */
 const LIVE = !!(CONFIG.apiUrl && inTG);
 if (LIVE) CONFIG.demo = false;
@@ -1738,6 +1764,7 @@ const I = {
 };
 /* Значки рангов */
 function rankIcon(i){
+  if(V2) return uiImg("r"+Math.min(i,4));
   const sh='<path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/>';
   const inner=[ '<circle cx="12" cy="11.5" r="1.6"/>',
     '<path d="M8.5 12.5l3.5-3 3.5 3"/>',
@@ -1789,6 +1816,7 @@ const validUser = u => /^[a-zA-Z0-9_]{5,32}$/.test(u.replace(/^@/,""));
 function openLink(url){ try{ if(tg && url.startsWith("https://t.me/")) tg.openTelegramLink(url); else if(tg) tg.openLink(url); else window.open(url,"_blank"); }catch(e){ window.open(url,"_blank"); } }
 function applyTheme(){
   if(S.th!==2){ S.light=false; S.th=2; save(); }   // 12.2026: по умолчанию тёмная (один раз для всех), светлую можно включить в профиле
+  if(V2&&S.light){ S.light=false; save(); }   // в новом виде тема одна — тёмная
   document.body.classList.toggle("light", S.light);
   document.body.classList.toggle("noanim", S.noanim);
   document.documentElement.style.background = S.light ? "#e7f1ff" : "#0b1530";
@@ -1836,17 +1864,19 @@ function liquid(cb){
 /* ===== РАНГИ ===== */
 const rankIdx = sp => { let i=0; CONFIG.ranks.forEach((r,k)=>{ if(sp>=r.min) i=k; }); return i; };
 const rName = i => CONFIG.ranks[i][S.lang];
+const glassBadge = sz => { const L=isLegend(); if(!L&&!isElite()) return ""; const n=Math.round(sz*(L?1.28:1.05));
+  return `<span class="eb${L?" lg":""}" title="Drip Store" style="width:${n}px;height:${n}px">${uiImg(L?"legend":"elite")}</span>`; };
 /* Отметка Элиты — внутренняя отметка Drip Store, не верификация Telegram */
 const isElite = () => CONFIG.ranks.some((r,k)=>r.badge && S.spent>=r.min);
 /* Последний ранг: привилегии выдаёт сервер (app/legend.py); в демо считаем по сумме покупок */
 const isLegend = () => LIVE ? !!S.legend : CONFIG.ranks.length>1 && S.spent>=CONFIG.ranks[CONFIG.ranks.length-1].min;
 function legendPerks(){
   const L=CONFIG.ranks.length-1; if(L<1) return "";
-  const rows=[[I.crown,t("leg_b")],[I.gift,t("leg_s")],[I.bolt,t("leg_o")],[I.headset,t("leg_h")]];
+  const rows=[V2?[uiImg("legend"),S.lang==="uz"?"Ism yonida «Afsona» belgisi":"Значок «Легенды» рядом с именем"]:[I.crown,t("leg_b")],[I.gift,t("leg_s")],[I.bolt,t("leg_o")],[I.headset,t("leg_h")]];
   return `<div class="lbl2">${esc(rName(L))} · ${isLegend()?t("leg_on"):t("leg_t")}</div>
   <div class="legp${isLegend()?" on":""}">${rows.map(([i,x])=>`<div>${i}<span>${x}</span></div>`).join("")}</div>`;
 }
-const eliteBadge = (sz=16) => isLegend() ? `<span class="eb" title="Drip Store" style="width:${sz}px;height:${sz}px">${I.crown}</span>` : isElite() ? `<span class="eb" title="Drip Store Elite" style="width:${sz}px;height:${sz}px">${I.elite}</span>` : "";
+const eliteBadge = (sz=16) => V2 ? glassBadge(sz) : isLegend() ? `<span class="eb" title="Drip Store" style="width:${sz}px;height:${sz}px">${I.crown}</span>` : isElite() ? `<span class="eb" title="Drip Store Elite" style="width:${sz}px;height:${sz}px">${I.elite}</span>` : "";
 function rewardText(r){ return r.reward==="stars"?t("rw_stars"):r.reward==="stars150"?t("rw_stars150"):r.reward==="nft"?t("rw_nft"):(r.reward||""); }
 function rankCard(){
   const i=rankIdx(S.spent), R=CONFIG.ranks, nx=R[i+1];
@@ -2066,7 +2096,7 @@ function profileView(){
   <div class="glass prof">${avatar()}<b>${user.first_name||""} ${user.last_name||""}${eliteBadge(20)}</b>
     <div class="un">${user.username?"@"+user.username:""}</div>
     <button class="idc tap" onclick="copy('${user.id}')">ID: ${user.id} ${I.copy}</button>
-    <div class="stats"><div><span>${t("balance")}</span><b>${fmt(S.balance)}</b></div><div><span>${t("spent")}</span><b>${fmt(S.spent)}</b></div><div><span>${t("cashback")}</span><b>${fmt(S.cashback)}</b></div></div>
+    <div class="stats"><div>${V2?`<div class="si">${uiImg("bal")}</div>`:""}<span>${t("balance")}</span><b>${fmt(S.balance)}</b></div><div>${V2?`<div class="si">${uiImg("buy")}</div>`:""}<span>${t("spent")}</span><b>${fmt(S.spent)}</b></div><div>${V2?`<div class="si">${uiImg("cash")}</div>`:""}<span>${t("cashback")}</span><b>${fmt(S.cashback)}</b></div></div>
   </div>
   ${S.withdrawable>0?`<div class="glass card" style="display:flex;align-items:center;gap:12px;padding:14px;margin-top:12px"><div class="ri">${I.card}</div><div class="rt"><b>${t("wd_avail")}: ${money(S.withdrawable)}</b><span>${t("wd_from_nft")}</span></div>
     <button class="tap" style="height:36px;padding:0 14px;border-radius:18px;background:#2b8cff;color:#fff;font-weight:800;font-size:12.5px;white-space:nowrap" onclick="openWithdraw()">${t("wd_btn")}</button></div>`:""}
@@ -2089,7 +2119,7 @@ function profileView(){
   <div class="glass card">
     <button class="row" onclick="toggle('sound')"><div class="ri">${I.drop}</div><div class="rt"><b>${t("sound")}</b><span>${t("sound_d")}</span></div><span class="sw ${S.sound?"on":""}"></span></button>
     <button class="row" onclick="toggle('noanim')"><div class="ri">${I.bolt}</div><div class="rt"><b>${t("anim")}</b><span>${t("anim_d")}</span></div><span class="sw ${S.noanim?"on":""}"></span></button>
-    <button class="row" onclick="toggle('light')"><div class="ri">${I.sun}</div><div class="rt"><b>${t("light")}</b><span>${t("light_d")}</span></div><span class="sw ${S.light?"on":""}"></span></button>
+    ${V2?"":`<button class="row" onclick="toggle('light')"><div class="ri">${I.sun}</div><div class="rt"><b>${t("light")}</b><span>${t("light_d")}</span></div><span class="sw ${S.light?"on":""}"></span></button>`}
   </div>
   ${S.isAdmin?`<button class="walbtn tap" onclick="openWallet()">${I.card} Кошелёк Fragment</button>`:""}
   <div class="foot">${S.lang==="uz"?"Yaratuvchi":"Создатель"}: <button onclick="openLink('https://t.me/${CONFIG.creator}')">@${CONFIG.creator}</button>
@@ -3426,7 +3456,7 @@ const NAV_SEND=sv('<path d="M22 3L2 10.5l7 2.5 2.5 7z"/><path d="M9 13l4-4"/>');
 const NAV_HEART=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 2.9 1.5-1.8 3-2.9 5.1-2.9 3.7 0 6 3.7 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
 /* новогодний фон: снежинки (готовые спрайты — без shadowBlur в каждом кадре), гирлянда, сугробы */
 (function winter(){
-  if(document.getElementById("snowfx")) return;
+  if(V2||document.getElementById("snowfx")) return;   // в новом виде вместо снега — падающие предметы
   const cv=document.createElement("canvas"); cv.id="snowfx"; document.body.prepend(cv);
   const gar=document.createElement("div"); gar.className="garl";
   const cols=["#ff4d5e","#ffc531","#2bd17e","#2b8cff","#b46bff"];
@@ -3462,6 +3492,50 @@ const NAV_HEART=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7
     ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1;
     requestAnimationFrame(f);
   }
+  requestAnimationFrame(f);
+})();
+
+/* ===== Живой фон: всё, что есть в магазине, медленно падает в глубине. Положение — функция времени, без накопления ошибок ===== */
+(function fallFx(){
+  if(!V2||document.getElementById("fallfx")) return;
+  const FALL_LIFT={1:1.5,5:1.2}, FALL_NEAR=[0,2,6], FALL_MID=[5,0,1,2,5,3,4,1,6];   // 0 звезда,1 кепка,2 премиум,3 мишка,4 кристалл,5 сумка,6 сердце,7 UC,8 PlayStation,9 алмазы
+  const cv=document.createElement("canvas"); cv.id="fallfx"; document.body.prepend(cv);
+  const ctx=cv.getContext("2d"), DPR=Math.min(window.devicePixelRatio||1,2);
+  /* слои: дальний, средний, ближний — [сколько, размер от, до, размытие, прозрачность, скорость px/с, покачивание] */
+  const L=[[11,24,34,1.5,.42,9,5],[9,42,56,.4,.5,17,9],[2,88,106,4,.3,30,14]];
+  const rnd=(a,b)=>{ const x=Math.sin(a*127.1+b*311.7)*43758.5453; return x-Math.floor(x); };
+  const imgs=[0,1,2,3,4,5,6,7,8,9].map(s=>{ const i=new Image(); i.src=`ui/f${s}.webp`; return i; });
+  const P=[]; L.forEach((l,li)=>{ for(let i=0;i<l[0];i++) P.push({li,i,id:P.length,n:l[0]}); });
+  let W=0,H=0,SP={},run=true,last=0;
+  function size(){ W=innerWidth; H=innerHeight; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); }
+  /* заготовка: предмет слегка уходит в синий и размывается — рисуем один раз, потом только копируем */
+  function sprite(k,li){
+    const key=k+"_"+li; if(SP[key]) return SP[key]; const im=imgs[k]; if(!im.complete||!im.naturalWidth) return null;
+    const l=L[li], s=l[2], pad=l[3]*3+2, o=document.createElement("canvas"), light=document.body.classList.contains("light"); o.width=o.height=Math.ceil((s+pad*2)*DPR); const x=o.getContext("2d"); x.scale(DPR,DPR);
+    const r=s/Math.max(im.naturalWidth,im.naturalHeight), w=im.naturalWidth*r, h=im.naturalHeight*r; 
+    if("filter" in x){ x.filter=`blur(${l[3]}px)`; x.drawImage(im,pad+(s-w)/2,pad+(s-h)/2,w,h); x.filter="none"; }
+    else { /* iPhone не умеет filter на холсте: размытие — уменьшить и растянуть обратно */
+      let src=im, sx=pad+(s-w)/2, sy=pad+(s-h)/2, sw=w, sh=h;
+      if(l[3]>.8){ const n=Math.max(8,Math.round((s+pad*2)/(l[3]*1.1))), q=document.createElement("canvas"); q.width=q.height=n; const y=q.getContext("2d"), e=n/(s+pad*2); y.imageSmoothingQuality="high"; y.drawImage(im,sx*e,sy*e,sw*e,sh*e); src=q; sx=sy=0; sw=sh=s+pad*2; }
+      x.imageSmoothingQuality="high"; x.drawImage(src,sx,sy,sw,sh); }
+    x.globalCompositeOperation="source-atop"; x.fillStyle=light?`rgba(214,230,255,${[.5,.28,.4][li]})`:`rgba(16,44,112,${[.42,.2,.34][li]*(FALL_LIFT[k]?.25:1)})`; x.fillRect(0,0,s+pad*2,s+pad*2);
+    return SP[key]={o,full:s+pad*2,s};
+  }
+  function draw(t){
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    for(const p of P){
+      const l=L[p.li], span=H+l[2]*2, y0=(p.i+.5*rnd(p.id,1))/p.n*span, d=y0+t*l[5]*(.85+.3*rnd(p.id,2)), n=Math.floor(d/span), y=d-n*span-l[2];
+      const k=p.li===2?FALL_NEAR[(p.i+n)%FALL_NEAR.length]:p.li===1?FALL_MID[(p.i+n)%FALL_MID.length]:(p.id*3+n*7)%imgs.length, q=sprite(k,p.li); if(!q) continue;
+      const lane=((p.i*.618+p.li*.29+n*.37)%1), x=lane*(W+l[1])-l[1]/2+Math.sin(t*.45+p.id*1.7)*l[6], z=(l[1]+(l[2]-l[1])*rnd(p.id,n+3))/l[2], a=Math.sin(t*.22+p.id*2.1)*.38+(rnd(p.id,n+9)-.5)*.5, f=q.full*z;
+      ctx.globalAlpha=Math.min(1,l[4]*(FALL_LIFT[k]||1))*Math.min(1,(y+l[2])/90); ctx.translate(x,y); ctx.rotate(a); ctx.drawImage(q.o,-f/2,-f/2,f,f); ctx.setTransform(DPR,0,0,DPR,0,0);
+    }
+    ctx.globalAlpha=1;
+  }
+  const still=()=>document.body.classList.contains("noanim")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let T=60,theme="";
+  function f(ts){ if(!run) return; const d=ts-last; if(d<30){ requestAnimationFrame(f); return; } last=ts; if(!still()) T+=Math.min(d,100)/1000;
+    const th=document.body.classList.contains("light")?"l":"d"; if(th!==theme){ theme=th; SP={}; } draw(T); requestAnimationFrame(f); }
+  size(); addEventListener("resize",size); document.addEventListener("visibilitychange",()=>{ run=!document.hidden; if(run){ last=performance.now(); requestAnimationFrame(f); } });
   requestAnimationFrame(f);
 })();
 
