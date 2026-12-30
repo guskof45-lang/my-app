@@ -1599,7 +1599,8 @@ const inTG = !!(tg && tg.initData);
 if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
 const user = (inTG && tg.initDataUnsafe && tg.initDataUnsafe.user) || { id: 0, first_name: "Mehmon", username: "guest", language_code: "ru" };
 /* Новый вид (12.2026): тёмный фон с падающими предметами, стеклянные ранги и значки. Включатель NEW_LOOK_ALL — рядом с заставкой, в начале страницы */
-const V2 = NEW_LOOK_ALL || String(user.username||"").toLowerCase()===String(CONFIG.creator).toLowerCase();
+const V2_OWNER = String(user.username||"").toLowerCase()===String(CONFIG.creator).toLowerCase();
+const V2 = NEW_LOOK_ALL || V2_OWNER || (()=>{ try{ return localStorage.getItem("drip_v2")==="1"; }catch(e){ return false; } })();   // админам метку ставит sync()
 try{ V2?localStorage.setItem("drip_v2","1"):localStorage.removeItem("drip_v2"); }catch(e){}
 if(!V2) document.documentElement.classList.remove("v2");
 if(V2){ document.documentElement.classList.add("v2"); if(!document.getElementById("splcv")) document.documentElement.classList.add("spl-old"); document.body.classList.add("v2"); ["r0","r1","r2","r3","r4","elite","legend","bal","buy","cash"].forEach(k=>{ (new Image()).src="ui/"+k+".webp"; }); }
@@ -1709,7 +1710,8 @@ async function sync(){
     S.balance=d.user.balance; S.spent=d.user.spent; setTimeout(()=>{ try{ loadDonate(); }catch(e){} },1200); if(!window.__dnHash&&(location.hash==="#games"||((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||"")==="games")){ window.__dnHash=1; setTimeout(()=>{ try{ openDonate(); }catch(e){} },400); } S.cashback=d.user.cashback;
     S.withdrawable=Math.max(0,Math.floor(Number(d.user.withdrawable)||0)); S.wdMin=Math.max(0,Math.floor(Number(d.user.wd_min)||20000)); S.wdFee=Math.max(0,Math.min(20,Number(d.user.wd_fee)||0));
     if(/^\w{5,32}$/.test(d.bot||"")) CONFIG.botUsername=d.bot; S.legend=!!d.legend; S.subReq=!!d.sub_required;
-    S.claimed={}; d.claimed.forEach(k=>S.claimed[k]=true); S.isAdmin=!!d.is_admin; S.panel=!!d.panel; S.rent=!!d.rent; S.discount=d.discount||0; S.invDisc=d.inv_discount||0; S.discountMax=d.discount_max||0; S.dnDisc=d.dn_discount||0; S.dnMax=d.dn_disc_max||10000; S.dnMin=d.dn_disc_min||30000; S.year=d.year||0; S.yearShow=!!d.year_show; yrAuto();
+    S.claimed={}; d.claimed.forEach(k=>S.claimed[k]=true); S.isAdmin=!!d.is_admin; S.panel=!!d.panel;
+    if(!NEW_LOOK_ALL&&!V2_OWNER) try{ d.panel?localStorage.setItem("drip_v2","1"):localStorage.removeItem("drip_v2"); }catch(e){}   // новый вид — админам, включится при следующем открытии S.rent=!!d.rent; S.discount=d.discount||0; S.invDisc=d.inv_discount||0; S.discountMax=d.discount_max||0; S.dnDisc=d.dn_discount||0; S.dnMax=d.dn_disc_max||10000; S.dnMin=d.dn_disc_min||30000; S.year=d.year||0; S.yearShow=!!d.year_show; yrAuto();
     if (d.support) CONFIG.support=d.support; CONFIG.reviews=d.reviews||"";
     if (Array.isArray(d.ranks) && d.ranks.length) CONFIG.ranks=d.ranks.map(r=>({ru:r.ru,uz:r.uz||r.ru,min:r.min,reward:r.reward||undefined,badge:!!r.badge}));
     S.history=d.history.map(h=>({...h, title:histTitle(h)}));
