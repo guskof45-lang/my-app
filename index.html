@@ -4654,7 +4654,8 @@ function openBear(){
   <div class="gf-top"><div class="gf-big" id="gfBig"><img src="${gfImg(g)}" alt=""></div><h2>${GFR.new?(uz?"Yangi yil ayiqchasi":"Новогодний мишка"):(uz?"Ayiqcha":"Мишка")}</h2>
     <p>${uz?"Do‘stlarni taklif qilganlarga bepul":"Бесплатно тем, кто приглашает друзей"}</p></div>
   <div class="lbl2">${uz?"Qanday olish mumkin":"Как получить"}</div>
-  <div class="glass card steps">${step(1,uz?"Do‘stingga o‘z havolangni yubor":"Отправь другу свою ссылку")}${step(2,uz?"Do‘sting botga kirib, mini-ilovani ochsa, hisoblanadi":"Друг заходит в бота и открывает мини-апп — он засчитан")}${step(3,uz?"Bot tasodifiy paytda senga ayiqcha sovg‘a qiladi":"В случайный момент бот дарит тебе мишку")}</div>
+  <div class="glass card steps">${step(1,uz?"Do‘stingga o‘z havolangni yubor":"Отправь другу свою ссылку")}${step(2,uz?"Do‘sting botga kirib, mini-ilovani ochsa, hisoblanadi":"Друг заходит в бота и открывает мини-апп — он засчитан")}${step(3,uz?"Kanalimizda sen va do‘sting haqida post chiqadi":"В нашем канале выходит пост: ты пригласил друга")}${step(4,uz?"Bot kimga ayiqcha berishni tasodifiy tanlaydi. Omading kelsa, post ostida javob chiqadi":"Бот рандомно выбирает, кому дать мишку. Повезло — ответ выйдет под твоим постом")}</div>
+  ${GFR.url?`<button class="glass row tap gf-free" onclick="haptic();openLink(GFR.url)"><div class="ri">${I.gift}</div><div class="rt"><b>${esc(GFR.title||"Drip Refs")}</b><span>${uz?"Postlar va ayiqchalarni shu yerda kuzat":"Следи за постами и выдачей мишек здесь"}</span></div><span class="chev">${I.chev}</span></button>`:""}
   <div class="lbl2">${uz?"Sening havolang":"Твоя ссылка"}</div>
   <button class="inp gf-link tap" onclick="copy(refLink())">${esc(link)}</button>
   <button class="btn" style="margin-top:14px" onclick="invite()">${uz?"Do‘stga yuborish":"Отправить другу"}</button>
@@ -4665,7 +4666,7 @@ async function openGifts(){
   haptic(); gfDraw();
   try{
     if(LIVE){ const d=await api("/api/gifts"); GFL=d.items; GFR=d.ref||null; }
-    else if(!GFL){ GFR={gift:1,new:1}; GFL=[{id:1,ru:"Мишка",uz:"Ayiqcha",stars:15,price:4000,ok:1,img:W2.bear},{id:2,ru:"Сердце",uz:"Yurak",stars:15,price:4000,ok:1,img:W2.heart}]; }
+    else if(!GFL){ GFR={gift:1,new:1,title:"DripStore Refs",url:"https://t.me/dripstorerefs"}; GFL=[{id:1,ru:"Мишка",uz:"Ayiqcha",stars:15,price:4000,ok:1,img:W2.bear},{id:2,ru:"Сердце",uz:"Yurak",stars:15,price:4000,ok:1,img:W2.heart}]; }
   }catch(e){ if(!Array.isArray(GFL)) GFL="err"; }
   const sh=document.getElementById("sheet"); if(sh.classList.contains("on")&&sh.dataset.gf==="gifts") gfDraw();
 }
