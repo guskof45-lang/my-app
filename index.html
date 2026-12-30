@@ -3439,9 +3439,9 @@ function pShopSave(){
 /* --- Наценка на аренду NFT: админы --- */
 let RP=null, RPE="", RPT=0, RPD=false;
 async function loadPRent(){ RPE=""; try{ RP=await api("/api/panel/rent"); RPD=false; }catch(e){ RPE=e&&e.status===404?"Обновите сервер — этот раздел появится после установки":"Не удалось загрузить"; } if(PT==="rent"&&view==="panel") render(); }
-const rpBody=dry=>({markup:RP.markup,min_profit:RP.min_profit,bg_markup:RP.bg_markup,rare_markup:RP.rare_markup,bg:RP.bg,cols:RP.cols,dry});
+const rpBody=dry=>({markup:RP.markup,min_profit:RP.min_profit,day_profit:RP.day_profit,bg_markup:RP.bg_markup,rare_markup:RP.rare_markup,bg:RP.bg,cols:RP.cols,dry});
 function rpEx(){ return RP.examples.length?RP.examples.map(e=>`<div class="rpx"><img src="${esc(e.image)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="rpi"><small>${e.kind} · +${fmt(e.pct)}%</small><b>${esc(e.title)}</b><span>${esc([e.attrs.model,e.attrs.backdrop].filter(Boolean).join(" · "))}</span><span>${e.days} дн. · нам ${fmt(e.cost)}</span></div><div class="rpp"><b>${fmt(e.price)}</b><span>+${fmt(e.price-e.cost)}</span></div></div>`).join(""):`<div class="pnote" style="margin:0">Каталог ещё загружается, примеры появятся через пару минут.</div>`; }
-function rpSet(k,v){ const n=parseFloat(String(v).replace(/\s/g,"").replace(",",".")); if(isNaN(n)||n<0) return; if(k.startsWith("c:")) RP.cols[k.slice(2)]=Math.min(300,n); else RP[k]=k==="min_profit"?Math.round(n):Math.min(300,n); rpDry(); }
+function rpSet(k,v){ const n=parseFloat(String(v).replace(/\s/g,"").replace(",",".")); if(isNaN(n)||n<0) return; if(k.startsWith("c:")) RP.cols[k.slice(2)]=Math.min(300,n); else RP[k]=k==="min_profit"||k==="day_profit"?Math.round(n):Math.min(300,n); rpDry(); }
 function rpDry(){ RPD=true; const b=document.getElementById("rpSave"); if(b) b.disabled=false; clearTimeout(RPT); RPT=setTimeout(async()=>{ try{ const d=await api("/api/panel/rent","POST",rpBody(true)); RP.examples=d.examples; const x=document.getElementById("rpEx"); if(x) x.innerHTML=rpEx(); }catch(e){} },500); }
 function rpAdd(kind){ haptic(); const list=(kind==="bg"?RP.bgs.filter(x=>!RP.bg.includes(x)):RP.names.filter(x=>RP.cols[x]==null));
   openSheet(`<div class="sh-title"><div><h2>${kind==="bg"?"Редкий фон":"Коллекция"}</h2><p>${kind==="bg"?"Какой фон считать редким":"Кому поставить свою наценку"}</p></div></div><input class="inp" placeholder="Поиск" oninput="const q=this.value.toLowerCase();document.querySelectorAll('#rpL button').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')"><div id="rpL" class="rpl">${list.map(x=>`<button class="tap" data-v="${esc(x)}" onclick="rpPick('${kind}',this.dataset.v)">${esc(x)}</button>`).join("")||"Каталог ещё загружается"}</div>`); }
@@ -3456,6 +3456,7 @@ function pRent(){
   return `<div class="glass card rp">
     ${row("Обычная наценка","На все подарки, цена Marketapp уже внутри",p("markup",RP.markup))}
     ${row("Прибыль не меньше","С одной аренды, чтобы не возиться с мелочью",p("min_profit",RP.min_profit,"сум"))}
+    ${RP.day_profit==null?"":row("За каждый следующий день","Сверху к прибыли, чтобы месяц не стоил как сутки",p("day_profit",RP.day_profit,"сум"))}
     ${row("Редкий фон","Наценка на фоны из списка ниже",p("bg_markup",RP.bg_markup))}
     <div class="rpcs">${RP.bg.map(v=>chip("bg",v)).join("")}<button class="rpc add tap" onclick="rpAdd('bg')">+ фон</button></div>
     ${row("Редкая модель","Если подарок втрое дороже обычного в своей коллекции",p("rare_markup",RP.rare_markup))}
