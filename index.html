@@ -1304,6 +1304,11 @@ body.light .gf-hot{background:radial-gradient(90% 65% at 50% 0,rgba(255,45,85,.1
 #cardBtn{display:flex;align-items:center;justify-content:center;gap:9px}
 .gf-top+.btn{margin-top:18px}
 
+.rp{padding:4px 14px 6px}.rpr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rp .rpr:last-child{border:0}.rpr>div{flex:1;min-width:0}.rpr b{display:block;font-size:14px}.rpr span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}.rpr a{color:#7fb0ff}
+.rpn{display:flex;align-items:center;gap:5px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:0 11px;height:40px;flex-shrink:0}.rpn input{width:46px;background:none;border:0;outline:0;color:var(--text);font:800 15px Inter,sans-serif;text-align:right;padding:0}.rpn i{font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+.rpcs{display:flex;flex-wrap:wrap;gap:7px;padding:10px 0;align-items:center;border-bottom:1px solid var(--line)}.rpc{height:32px;padding:0 12px;border-radius:16px;background:var(--card2);color:var(--text);font-size:12.5px;font-weight:700}.rpc i{font-style:normal;opacity:.6;margin-left:3px}.rpc.add{background:rgba(43,140,255,.18);color:#8dbcff}
+.rpx{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.rpx:last-child{border:0}.rpx img{width:50px;height:50px;border-radius:12px;flex-shrink:0;object-fit:cover;background:var(--card2)}.rpi{flex:1;min-width:0}.rpi small{font-size:10.5px;font-weight:800;color:#7fb0ff}.rpi b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rpi span,.rpp span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rpp{text-align:right}.rpp b{font-size:15px}.rpp span{color:#5fdc9a;font-weight:700}
+.rpl{display:grid;gap:6px;margin-top:10px;max-height:52vh;overflow:auto}.rpl button{text-align:left;padding:12px 14px;border-radius:13px;background:var(--card2);color:var(--text);font-weight:700;font-size:13.5px}
 /* ===== Новый вид (v2) ===== */
 html.v2:not(.spl-old) #splash{background:radial-gradient(120% 46% at 50% -6%,#1f52ad 0,rgba(24,64,146,.55) 42%,rgba(10,26,60,0) 78%),linear-gradient(180deg,#0c2150,#0a1835 55%,#0a1630)!important;transition:opacity .4s}
 html.v2:not(.spl-old) #splash>*:not(#splcv){display:none!important}#splcv{position:absolute;inset:0;width:100%;height:100%}html.spl-old #splcv{display:none}
@@ -1325,6 +1330,7 @@ body.v2 .eb.lg::after{content:"";position:absolute;inset:0;background:linear-gra
 /* меньше только сами иконки: отступы держат прежний размер квадратиков */
 body.v2 .stats .si{width:37px;height:37px;margin:3px auto 9px;padding:0;background:none;border-radius:0}
 body.v2 .dn-seg button:not(.on),body.v2 .nfts,body.v2 .warn,body.v2 .walbtn,body.v2 .btn.ghost,body.v2 .dc-ask{background-color:#18274f!important;backdrop-filter:none!important}
+body.v2 #app .btn:disabled{opacity:1;background:#1a3157;color:#8195bd;box-shadow:none}
 body.v2 #app p,body.v2 .empty,body.v2 .title+p{text-shadow:0 1px 8px rgba(8,22,58,.95),0 0 3px rgba(8,22,58,.8)}
 .legp>div .rkp{width:22px;height:22px;flex-shrink:0}
 </style>
@@ -3219,7 +3225,7 @@ async function loadPanel(){
 }
 async function loadPend(){ try{ PP=(await api("/api/panel/pending")).items; }catch(e){ pErr(e); } if(view==="panel") render(); }
 async function loadUsers(){ try{ PU=(await api("/api/panel/users?q="+encodeURIComponent(PQ))).items; }catch(e){ pErr(e); } if(view==="panel") render(); }
-function pTab(x){ PT=x; haptic(); render(); if(x==="pend") loadPend(); if(x==="users") loadUsers(); }
+function pTab(x){ PT=x; haptic(); render(); if(x==="pend") loadPend(); if(x==="users") loadUsers(); if(x==="rent") loadPRent(); }
 const pDate=ms=>ms?new Date(ms).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
 const pWho=u=>`${esc(u.name||"—")}${u.username?" @"+esc(u.username):""} · ID ${u.tg}`;
 
@@ -3227,7 +3233,7 @@ function panelView(){
   const back=`<div class="title"><button class="back glass tap" onclick="go('profile')">${I.left}</button><div><h2>Панель владельца</h2><span style="font-size:12px;color:var(--muted)">Управление магазином</span></div></div>`;
   if(!PN) return back+`<div class="empty"><span class="spin"></span></div>`;
   const st=PN.stats;
-  const tabs=[["pend","Заявки"+(st.pending?` (${st.pending})`:"")],["users","Люди"],["shop","Цены"],["ranks","Ранги"],["admins","Админы"]];
+  const tabs=[["pend","Заявки"+(st.pending?` (${st.pending})`:"")],["users","Люди"],["shop","Цены"],["ranks","Ранги"],["admins","Админы"]]; if(PN.is_owner) tabs.splice(3,0,["rent","Аренда"]);
   return `${back}
   <div class="pstats">
     <div class="glass"><small>Пользователи</small><b>${fmt(st.users)}</b></div>
@@ -3238,7 +3244,7 @@ function panelView(){
   ${PN.is_owner||PN.money?`<button class="wide glass tap" onclick="go('money')"><div class="wi">${MI.chart}</div><div class="wt"><b>Мониторинг</b><span>Доход с каждого заказа, карта, TON, сверка</span></div><span class="chev">${I.chev}</span></button>`:""}
   <button class="wide glass tap" onclick="go('gwadmin')"><div class="wi">${I.gift}</div><div class="wt"><b>Розыгрыши</b><span>Создание, публикация, итоги</span></div><span class="chev">${I.chev}</span></button>
   <div class="seg ptabs">${tabs.map(([k,n])=>`<button class="${PT===k?"on":""}" onclick="pTab('${k}')">${n}</button>`).join("")}</div>
-  ${({pend:pPend,users:pUsers,shop:pShop,ranks:pRanks,admins:pAdmins})[PT]()}`;
+  ${({pend:pPend,users:pUsers,shop:pShop,ranks:pRanks,admins:pAdmins,rent:pRent})[PT]()}`;
 }
 
 /* --- Мониторинг: доход с каждого заказа, карта, TON-кошелёк, сверка. Только владелец --- */
@@ -3459,6 +3465,39 @@ function pShopSave(){
   const go2=async()=>{ try{ const d=await api("/api/panel/settings","POST",body); notify(); toast(d.changed?"Сохранено":"Изменений нет"); await loadPanel(); sync(); }catch(e){ pErr(e); } };
   if(card!==s.card_number.replace(/\D/g,"")){ window.__pgo=go2; pConfirm("Сменить карту для оплаты? Клиенты будут переводить деньги на новую карту.","window.__pgo()"); }
   else go2();
+}
+
+/* --- Наценка на аренду NFT: только владелец --- */
+let RP=null, RPE="", RPT=0, RPD=false;
+async function loadPRent(){ RPE=""; try{ RP=await api("/api/panel/rent"); RPD=false; }catch(e){ RPE=e&&e.status===404?"Обновите сервер — этот раздел появится после установки":"Не удалось загрузить"; } if(PT==="rent"&&view==="panel") render(); }
+const rpBody=dry=>({markup:RP.markup,min_profit:RP.min_profit,bg_markup:RP.bg_markup,rare_markup:RP.rare_markup,bg:RP.bg,cols:RP.cols,dry});
+function rpEx(){ return RP.examples.length?RP.examples.map(e=>`<div class="rpx"><img src="${esc(e.image)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="rpi"><small>${e.kind} · +${fmt(e.pct)}%</small><b>${esc(e.title)}</b><span>${esc([e.attrs.model,e.attrs.backdrop].filter(Boolean).join(" · "))}</span><span>${e.days} дн. · нам ${fmt(e.cost)}</span></div><div class="rpp"><b>${fmt(e.price)}</b><span>+${fmt(e.price-e.cost)}</span></div></div>`).join(""):`<div class="pnote" style="margin:0">Каталог ещё загружается, примеры появятся через пару минут.</div>`; }
+function rpSet(k,v){ const n=parseFloat(String(v).replace(/\s/g,"").replace(",",".")); if(isNaN(n)||n<0) return; if(k.startsWith("c:")) RP.cols[k.slice(2)]=Math.min(300,n); else RP[k]=k==="min_profit"?Math.round(n):Math.min(300,n); rpDry(); }
+function rpDry(){ RPD=true; const b=document.getElementById("rpSave"); if(b) b.disabled=false; clearTimeout(RPT); RPT=setTimeout(async()=>{ try{ const d=await api("/api/panel/rent","POST",rpBody(true)); RP.examples=d.examples; const x=document.getElementById("rpEx"); if(x) x.innerHTML=rpEx(); }catch(e){} },500); }
+function rpAdd(kind){ haptic(); const list=(kind==="bg"?RP.bgs.filter(x=>!RP.bg.includes(x)):RP.names.filter(x=>RP.cols[x]==null));
+  openSheet(`<div class="sh-title"><div><h2>${kind==="bg"?"Редкий фон":"Коллекция"}</h2><p>${kind==="bg"?"Какой фон считать редким":"Кому поставить свою наценку"}</p></div></div><input class="inp" placeholder="Поиск" oninput="const q=this.value.toLowerCase();document.querySelectorAll('#rpL button').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')"><div id="rpL" class="rpl">${list.map(x=>`<button class="tap" data-v="${esc(x)}" onclick="rpPick('${kind}',this.dataset.v)">${esc(x)}</button>`).join("")||"Каталог ещё загружается"}</div>`); }
+function rpPick(kind,v){ if(kind==="bg") RP.bg.push(v); else RP.cols[v]=Math.max(RP.markup,RP.bg_markup); closeSheet(); render(); rpDry(); }
+function rpDel(kind,v){ haptic(); if(kind==="bg") RP.bg=RP.bg.filter(x=>x!==v); else delete RP.cols[v]; render(); rpDry(); }
+async function rpSave(){ clearTimeout(RPT); try{ RP=await api("/api/panel/rent","POST",rpBody(false)); RPD=false; notify(); toast("Цены аренды сохранены"); render(); }catch(e){ pErr(e); } }
+function pRent(){
+  if(!RP) return RPE?`<div class="empty">${I.alert}<b>${RPE}</b><button class="btn" style="margin-top:12px" onclick="loadPRent()">Повторить</button></div>`:`<div class="empty"><span class="spin"></span></div>`;
+  const p=(k,v,u="%")=>`<label class="rpn"><input inputmode="decimal" value="${v}" data-k="${esc(k)}" oninput="rpSet(this.dataset.k,this.value)"><i>${u}</i></label>`;
+  const row=(b,s,f)=>`<div class="rpr"><div><b>${b}</b><span>${s}</span></div>${f}</div>`;
+  const chip=(kind,v)=>`<button class="rpc tap" data-v="${esc(v)}" onclick="rpDel('${kind}',this.dataset.v)">${esc(v)} <i>×</i></button>`;
+  return `<div class="glass card rp">
+    ${row("Обычная наценка","На все подарки, цена Marketapp уже внутри",p("markup",RP.markup))}
+    ${row("Прибыль не меньше","С одной аренды, чтобы не возиться с мелочью",p("min_profit",RP.min_profit,"сум"))}
+    ${row("Редкий фон","Наценка на фоны из списка ниже",p("bg_markup",RP.bg_markup))}
+    <div class="rpcs">${RP.bg.map(v=>chip("bg",v)).join("")}<button class="rpc add tap" onclick="rpAdd('bg')">+ фон</button></div>
+    ${row("Редкая модель","Если подарок втрое дороже обычного в своей коллекции",p("rare_markup",RP.rare_markup))}
+  </div>
+  <div class="cap">Своя наценка на коллекции</div>
+  <div class="glass card rp">${Object.keys(RP.cols).sort().map(c=>row(esc(c),`<a data-v="${esc(c)}" onclick="rpDel('col',this.dataset.v)">убрать</a>`,p("c:"+c,RP.cols[c]))).join("")}
+    <div class="rpcs" style="border:0">${Object.keys(RP.cols).length?"":`<span class="pnote" style="margin:0 6px 0 0">Важнее всех правил выше.</span>`}<button class="rpc add tap" onclick="rpAdd('col')">+ коллекция</button></div></div>
+  <div class="cap">Примеры из каталога</div>
+  <div class="glass card rp" id="rpEx">${rpEx()}</div>
+  <button class="btn" id="rpSave" style="margin-top:14px" ${RPD?"":"disabled"} onclick="rpSave()">Сохранить</button>
+  <p class="pnote">Если подходит несколько правил, берётся самая высокая наценка. «Нам» — аренда на Marketapp вместе с расходом на сеть. Этот раздел видишь только ты.</p>`;
 }
 
 /* --- Ранги --- */
