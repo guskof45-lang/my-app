@@ -3233,7 +3233,7 @@ function panelView(){
   const back=`<div class="title"><button class="back glass tap" onclick="go('profile')">${I.left}</button><div><h2>Панель владельца</h2><span style="font-size:12px;color:var(--muted)">Управление магазином</span></div></div>`;
   if(!PN) return back+`<div class="empty"><span class="spin"></span></div>`;
   const st=PN.stats;
-  const tabs=[["pend","Заявки"+(st.pending?` (${st.pending})`:"")],["users","Люди"],["shop","Цены"],["ranks","Ранги"],["admins","Админы"]]; if(PN.is_owner) tabs.splice(3,0,["rent","Аренда"]);
+  const tabs=[["pend","Заявки"+(st.pending?` (${st.pending})`:"")],["users","Люди"],["shop","Цены"],["ranks","Ранги"],["admins","Админы"]]; tabs.splice(3,0,["rent","Аренда"]);
   return `${back}
   <div class="pstats">
     <div class="glass"><small>Пользователи</small><b>${fmt(st.users)}</b></div>
@@ -3467,7 +3467,7 @@ function pShopSave(){
   else go2();
 }
 
-/* --- Наценка на аренду NFT: только владелец --- */
+/* --- Наценка на аренду NFT: админы --- */
 let RP=null, RPE="", RPT=0, RPD=false;
 async function loadPRent(){ RPE=""; try{ RP=await api("/api/panel/rent"); RPD=false; }catch(e){ RPE=e&&e.status===404?"Обновите сервер — этот раздел появится после установки":"Не удалось загрузить"; } if(PT==="rent"&&view==="panel") render(); }
 const rpBody=dry=>({markup:RP.markup,min_profit:RP.min_profit,bg_markup:RP.bg_markup,rare_markup:RP.rare_markup,bg:RP.bg,cols:RP.cols,dry});
@@ -3497,7 +3497,7 @@ function pRent(){
   <div class="cap">Примеры из каталога</div>
   <div class="glass card rp" id="rpEx">${rpEx()}</div>
   <button class="btn" id="rpSave" style="margin-top:14px" ${RPD?"":"disabled"} onclick="rpSave()">Сохранить</button>
-  <p class="pnote">Если подходит несколько правил, берётся самая высокая наценка. «Нам» — аренда на Marketapp вместе с расходом на сеть. Этот раздел видишь только ты.</p>`;
+  <p class="pnote">Если подходит несколько правил, берётся самая высокая наценка. «Нам» — аренда на Marketapp вместе с расходом на сеть. Раздел видят только админы, о каждом изменении бот им напишет.</p>`;
 }
 
 /* --- Ранги --- */
