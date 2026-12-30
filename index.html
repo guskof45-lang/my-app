@@ -1307,6 +1307,8 @@ body.light .gf-hot{background:radial-gradient(90% 65% at 50% 0,rgba(255,45,85,.1
 @media (prefers-reduced-motion:reduce){.gf-new,.gf-sk{animation:none}}
 #cardBtn{display:flex;align-items:center;justify-content:center;gap:9px}
 .gf-top+.btn{margin-top:18px}
+.gf-free{border-radius:20px;margin-top:14px;padding:10px 14px}.gf-free img{width:52px;height:52px;object-fit:contain;flex-shrink:0;margin:-2px 0}
+.gf-link{word-break:break-all;font-size:14px;font-weight:700;line-height:1.4;text-align:left;user-select:all;-webkit-user-select:all}
 
 .rp{padding:4px 14px 6px}.rpr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rp .rpr:last-child{border:0}.rpr>div{flex:1;min-width:0}.rpr b{display:block;font-size:14px}.rpr span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}.rpr a{color:#7fb0ff}
 .rpn{display:flex;align-items:center;gap:5px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:0 11px;height:40px;flex-shrink:0}.rpn input{width:46px;background:none;border:0;outline:0;color:var(--text);font:800 15px Inter,sans-serif;text-align:right;padding:0}.rpn i{font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
@@ -3227,7 +3229,7 @@ const MI={
   chart:sv('<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>'),
   star:NAV_STAR_P(), psn:sv('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M15.5 12.5h.01M18 11h.01"/>'), prem:I.crown, gift:I.gift, bad:I.alert, good:I.check };
 function NAV_STAR_P(){ return sv('<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'); }
-const MG={stars:["Telegram Stars",MI.star],premium:["Premium",MI.prem],nft:["NFT-подарки",MI.gift],gift:["Подарки",MI.gift],psn:["PlayStation",MI.psn],donate:["Донат в игры",MI.psn],prize:["Призы клиентам",MI.gift]};
+const MG={stars:["Telegram Stars",MI.star],premium:["Premium",MI.prem],nft:["NFT-подарки",MI.gift],gift:["Подарки",MI.gift],psn:["PlayStation",MI.psn],donate:["Донат в игры",MI.psn],transfer:["Переводы без заказа",MI.inc],prize:["Призы клиентам",MI.gift]};
 const mS=n=>(n<0?"−":"")+fmt(Math.abs(n)), mP=n=>(n>0?"+":"")+mS(n);
 const mT=n=>(n<0?"−":"")+Math.abs(n).toLocaleString("ru-RU",{maximumFractionDigits:Math.abs(n)>=100?2:4});
 const mD=(ms,o)=>new Date(ms+5*36e5).toLocaleString("ru-RU",{timeZone:"UTC",...o});
@@ -3256,7 +3258,8 @@ function moneyView(){
       <div class="n"><div class="o p">${MI.inc}</div><b>${mS(T.profit)}</b><span>доход</span></div></div>
     ${mSplit(T.cost,T.profit)}</div>
   ${MN.bonus>0?`<p class="pnote">Бонусами на баланс раздали ${fmt(MN.bonus)} сум. С их учётом чистыми ${mS(T.profit-MN.bonus)} сум.</p>`:""}
-  ${MN.unknown.n?`<button class="warn tap" style="width:100%;text-align:left" onclick="mTab('chk')">${I.alert}<span>Ещё ${MN.unknown.n} ${mW(MN.unknown.n,"заказ","заказа","заказов")} на ${fmt(MN.unknown.paid)} сум без себестоимости. В доход не вошли, впишите её во вкладке «Сверка».</span></button>`:""}`;
+  ${MN.unknown.n?`<button class="warn tap" style="width:100%;text-align:left" onclick="mTab('chk')">${I.alert}<span>Ещё ${MN.unknown.n} ${mW(MN.unknown.n,"заказ","заказа","заказов")} на ${fmt(MN.unknown.paid)} сум без себестоимости. В доход не вошли, впишите её во вкладке «Сверка».</span></button>`:""}
+  ${MN.pending&&MN.pending.n?`<button class="warn tap" style="width:100%;text-align:left" onclick="mTab('chk')">${I.alert}<span>Не разобрано ${MN.pending.n} ${mW(MN.pending.n,"перевод","перевода","переводов")} на ${fmt(MN.pending.paid)} сум. В доход не вошли, подтвердите их во вкладке «Сверка».</span></button>`:""}`;
   const tabs=[["sum","Обзор"],["ord","Заказы"],["card","Карта"],["ton","TON"],["chk","Сверка"+(bad?` (${bad})`:"")]];
   return `${head}<div class="${MBUSY?"mnload":""}">${hero}
   <div class="seg ptabs glass">${tabs.map(([k,n])=>`<button class="${MT===k?"on":""}" onclick="mTab('${k}')">${n}</button>`).join("")}</div>
@@ -3299,26 +3302,29 @@ function mOrd(){
   ${MN.orders_n>MN.orders.length?`<p class="pnote">Показаны последние ${MN.orders.length} из ${fmt(MN.orders_n)}. В итогах учтены все.</p>`:""}`;
 }
 const mTxBtn=h=>h?`<button class="btn ghost" style="margin-top:10px" onclick="openLink('https://tonviewer.com/transaction/${encodeURIComponent(h)}')">Открыть транзакцию</button>`:"";
-function mOpen(i){ const o=typeof i==="number"?MN.orders[i]:MN.orders.find(x=>x.key===i); if(!o) return;
-  const src={chain:"Сверено с кошельком",calc:"Расчёт по цене поставщика",manual:"Себестоимость вписана вами",none:"Себестоимость не задана"}[o.src];
+function mOpen(i){ const o=typeof i==="number"?MN.orders[i]:MN.orders.find(x=>x.key===i)||(MN.card.ops.find(x=>x.sale&&x.sale.key===i)||{}).sale; if(!o) return;
+  const src={chain:"Сверено с кошельком",calc:"Расчёт по цене поставщика",manual:"Себестоимость вписана вами",own:"Мои деньги, в счёт не идут",none:"Себестоимость не задана",guess:"Не разобран, в доход не входит"}[o.src], tr=o.group==="transfer", g=o.src==="guess"&&o.guess>0;
   openSheet(`<div class="sh-title"><div class="ic ri">${(MG[o.group]||MG.gift)[1]}</div><div><h2>${esc(o.title)}</h2><p>#${o.id}${o.user?" · "+esc(o.user):""} · ${mDT(o.at)}</p></div></div>
   ${mCalc(o)}<p style="margin:12px 2px 0"><span class="mns ${o.src==="chain"||o.src==="manual"?"ok":"no"}">${o.src==="chain"||o.src==="manual"?I.check:I.alert}${src}</span></p>
   ${o.tx?mTxBtn(o.tx.hash):""}
+  ${g?`<button class="btn" style="margin-top:12px" onclick="mCost('${o.key}',false,${o.guess})">Да, это продажа: ${esc(o.title)}</button><p class="pnote">Себестоимость ${fmt(o.guess)}, доход ${mP(o.paid-o.guess)} сум</p>`:""}
   <div class="lbl2">Своя себестоимость, сум${o.group==="psn"?" (запомнится для этого номинала)":""}</div>
   <div class="prow"><input class="inp" id="mc" inputmode="numeric" placeholder="${o.cost===null?"например 70000":fmt(o.cost)}" value="${o.src==="manual"?o.cost:""}"><button class="btn" onclick="mCost('${o.key}')">OK</button></div>
-  ${o.src==="manual"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',true)">Считать автоматически</button>`:""}`);
+  ${o.src==="manual"||o.src==="own"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',true)">${tr?"Вернуть в неразобранные":"Считать автоматически"}</button>`:""}
+  ${o.group==="transfer"&&o.src!=="own"?`<button class="btn ghost" style="margin-top:8px" onclick="mCost('${o.key}',false,-1)">Это мои деньги</button>`:""}`);
 }
-async function mCost(key,reset){
-  const v=reset?null:pNum("mc"); if(!reset&&(v===null||isNaN(v)||v<0)){ toast("Введите сумму"); return; }
+async function mCost(key,reset,own){
+  const v=own||(reset?null:pNum("mc")); if(!reset&&!own&&(v===null||isNaN(v)||v<0)){ toast("Введите сумму"); return; }
   try{ await api("/api/panel/money/cost","POST",{key,cost:v}); notify(); toast("Сохранено"); closeSheet(); loadMoney(); }catch(e){ pErr(e); }
 }
 const mState=(ok,y,n)=>`<span class="mns ${ok?"ok":"no"}">${ok?I.check:I.alert}${ok?y:n}</span>`;
 function mCard(){
   const c=MN.card; if(!c.on) return `<div class="empty">${I.card}<b>Карта не подключена</b>Войдите в аккаунт с CardXabar на сервере бота</div>`;
+  const per=c.since>MN.from?"с "+mDay(c.since):mPer();
   return `<div class="mng">${c.cards.map(x=>`<div class="glass w"><span>Карта *${esc(x.card4)}</span><b>${x.balance===null?"—":mS(x.balance)+" сум"}</b><span>${x.at?"на "+mDT(x.at):""}</span></div>`).join("")}
-    <div class="glass"><span>Пришло ${mPer()}</span><b>${fmt(c.in)}</b></div><div class="glass"><span>Ушло ${mPer()}</span><b>${fmt(c.out)}</b></div></div>
+    <div class="glass"><span>Пришло ${per}</span><b>${fmt(c.in)}</b></div><div class="glass"><span>Ушло ${per}</span><b>${fmt(c.out)}</b></div></div>
   <p style="margin:12px 4px">${mState(!c.gap,"Остаток на карте сходится",`Не сходится на ${mS(c.gap)} сум: что-то прошло без уведомления`)}</p>
-  <div class="glass card">${c.ops.slice(0,MLIM).map(o=>`<div class="row mnr"><div class="ri">${o.kind==="in"?MI.down:MI.up}</div><div class="rt"><b>${esc(o.place||(o.kind==="in"?"Поступление":"Списание"))}</b><span>${mDT(o.at)}${o.topup?` · пополнение #${o.topup.id} ${esc(o.topup.user)}`:o.kind==="in"?" · без заявки":""}</span></div><div class="s"><b>${o.kind==="in"?"+":"−"}${fmt(o.sum)}</b><span>сум</span></div></div>`).join("")||`<div class="row"><div class="rt"><span>За этот период операций нет</span></div></div>`}</div>${mMore(c.ops.length)}`;
+  <div class="glass card">${c.ops.slice(0,MLIM).map(o=>{ const s=o.sale, k=s&&s.cost!==null; return `<button class="row mnr${s?" tap":""}" ${s?`onclick="mOpen('${s.key}')"`:""}><div class="ri">${o.kind==="in"?MI.down:MI.up}</div><div class="rt"><b>${esc(o.place||(o.kind==="in"?"Поступление":"Списание"))}</b><span>${mDT(o.at)}${o.order?` · заказ #${o.order}`:o.topup?` · пополнение #${o.topup.id} ${esc(o.topup.user)}`:""}</span>${k?`<br><span>${esc(s.title)}: ${fmt(s.paid)} − ${fmt(s.cost)}</span>${mSplit(s.cost,s.profit,true)}`:s&&s.src==="own"?`<br><span>Мои деньги, не в счёте</span>`:s?`<br><span>${s.src==="guess"?`Похоже на ${esc(s.title)}. Нажмите, чтобы подтвердить`:"Не разобран. Нажмите и впишите себестоимость"}</span>`:o.topup?`<br><span>На балансе клиента, доход появится с заказом</span>`:""}</div><div class="s"><b>${o.kind==="in"?"+":"−"}${fmt(o.sum)}</b><span>${k?"доход "+mP(s.profit):"сум"}</span></div></button>`; }).join("")||`<div class="row"><div class="rt"><span>За этот период операций нет</span></div></div>`}</div>${mMore(c.ops.length)}`;
 }
 function mTon(){
   const w=MN.ton; if(!w.on) return `<div class="empty">${MI.ton}<b>Кошелёк не подключён</b>Отправьте боту /wallet и адрес кошелька</div>`;
@@ -3335,7 +3341,7 @@ const MCH={
   stray:["Все покупки из кошелька от заказов","Куплено без заказа","TON потрачены, а подходящего заказа в боте нет"],
   no_tx:["Все заказы есть в кошельке","Заказа нет в кошельке","Выполнен, но покупку с кошелька не нашёл. Возможно, купили с другого"],
   ghost:["Все пополнения пришли на карту","Зачислено, а денег на карте нет","Пополнение подтвердили, но прихода на карту не видно"],
-  no_cost:["Себестоимость известна у всех","Впишите себестоимость","Нажмите на заказ и укажите, во сколько он обошёлся"]};
+  transfers:["Все переводы разобраны","Переводы без заказа","Нажмите на перевод: подтвердите продажу или отметьте «Это мои деньги»"],no_cost:["Себестоимость известна у всех","Впишите себестоимость","Нажмите на заказ и укажите, во сколько он обошёлся"]};
 function mChk(){
   const L=[...MN.checks].sort((a,b)=>a.ok-b.ok);
   return L.map(c=>{ const m=MCH[c.code]; if(!m) return "";
@@ -4611,7 +4617,7 @@ function yrAuto(){ if(!S.year||!S.yearShow||window.__yrA||yrSeen()) return; wind
 function yrRow(){ return S.year?`<button class="row tap" onclick="openYear()"><div class="ri">${I.gift}</div><div class="rt"><b>${yuz()?"2026 yakunlarim":"Мои итоги 2026"}</b><span>${S.year===2?(yuz()?"Hozircha faqat siz ko‘ryapsiz":"Пока видишь только ты"):(yuz()?"Yilingiz va shaxsiy kartangiz":"Твой год и личная карта")}</span></div><span class="chev">${I.chev}</span></button>`:""; }
 
 /* ----- Подарки Telegram за сумы (вкладка внутри раздела звёзд) ----- */
-let GFL=null, GFO={id:0,who:"me",friend:"",note:""}, gfAnim=null;
+let GFL=null, GFR=null, GFO={id:0,who:"me",friend:"",note:""}, gfAnim=null;
 const gfUz=()=>S.lang==="uz", gfName=g=>gfUz()?g.uz:g.ru, gfImg=g=>g.img||CONFIG.apiUrl+"/api/gift/img/"+g.id+".webp";
 const gfTabs=n=>`<div class="seg glass gf-seg"><button class="${n?"":"on"}" onclick="openStars()">${gfUz()?"Yulduzlar":"Звёзды"}</button><button class="${n?"on":""}" onclick="openGifts()">${gfUz()?"Sovg‘alar":"Подарки"}</button></div>`;
 const gfHead=(n,sub)=>`<div class="sh-title"><div class="ic">${prodIcon("stars")}</div><div><h2>Telegram Stars</h2><p>${sub}</p></div></div>${gfTabs(n)}`;
@@ -4635,13 +4641,32 @@ function gfDraw(){
     :!GFL?`<div class="gf-grid">${'<div class="gf-card gf-sk"></div>'.repeat(9)}</div>`
     :!GFL.length?`<div class="empty">${I.gift}<b>${uz?"Sovg‘alar tez orada":"Подарки скоро появятся"}</b></div>`
     :`<div class="gf-grid">${GFL.map(g=>`<button class="gf-card tap${g.new?" gf-hot":""}${g.ok?"":" gf-off"}" onclick="openGift(${g.id})">${g.new?gfNeon:""}<span class="gf-pic"><img src="${gfImg(g)}" alt="${esc(gfName(g))}" loading="lazy"></span><b>${fmt(g.price)} ${t("sum")}</b><small>${g.ok?`<img src="${ICO.stars}" alt="">${g.stars}`:(uz?"tez orada":"скоро будет")}</small></button>`).join("")}</div>`;
-  gfSheet("gifts",gfHead(1,uz?"Yulduz va sovg‘alar — so‘mda":"Звёзды и подарки за сумы")+body);
+  gfSheet("gifts",gfHead(1,uz?"Yulduz va sovg‘alar — so‘mda":"Звёзды и подарки за сумы")+gfFree()+body);
+}
+/* Мишка за друзей: GFR приходит с сервера, пока подключён канал друзей и мишка есть в Telegram */
+const gfBear=()=>GFR&&Array.isArray(GFL)&&GFL.find(x=>x.id===GFR.gift);
+function gfFree(){ const g=gfBear(), uz=gfUz(); return g?`<button class="glass row tap gf-free" onclick="openBear()"><img src="${gfImg(g)}" alt=""><div class="rt"><b>${GFR.new?(uz?"Yangi yil ayiqchasi — bepul":"Новогодний мишка бесплатно"):(uz?"Ayiqcha — bepul":"Мишка бесплатно")}</b><span>${uz?"Do‘stlarni taklif qil":"Приглашай друзей по своей ссылке"}</span></div><span class="chev">${I.chev}</span></button>`:""; }
+function openBear(){
+  const g=gfBear(), uz=gfUz(); if(!g){ openGifts(); return; }
+  haptic(); GFO.id=g.id;
+  const link=refLink(), step=(n,x)=>`<div class="row"><div class="n">${n}</div><span>${x}</span></div>`;
+  gfSheet("bear",`<button class="back glass tap gf-back" onclick="openGifts()" aria-label="back">${I.left}</button>
+  <div class="gf-top"><div class="gf-big" id="gfBig"><img src="${gfImg(g)}" alt=""></div><h2>${GFR.new?(uz?"Yangi yil ayiqchasi":"Новогодний мишка"):(uz?"Ayiqcha":"Мишка")}</h2>
+    <p>${uz?"Do‘stlarni taklif qilganlarga bepul":"Бесплатно тем, кто приглашает друзей"}</p></div>
+  <div class="lbl2">${uz?"Qanday olish mumkin":"Как получить"}</div>
+  <div class="glass card steps">${step(1,uz?"Do‘stingga o‘z havolangni yubor":"Отправь другу свою ссылку")}${step(2,uz?"Do‘sting botga kirib, mini-ilovani ochsa, hisoblanadi":"Друг заходит в бота и открывает мини-апп — он засчитан")}${step(3,uz?"Kanalimizda sen va do‘sting haqida post chiqadi":"В нашем канале выходит пост: ты пригласил друга")}${step(4,uz?"Bot kimga ayiqcha berishni tasodifiy tanlaydi. Omading kelsa, post ostida javob chiqadi":"Бот рандомно выбирает, кому дать мишку. Повезло — ответ выйдет под твоим постом")}</div>
+  ${GFR.url?`<button class="glass row tap gf-free" onclick="haptic();openLink(GFR.url)"><div class="ri">${I.gift}</div><div class="rt"><b>${esc(GFR.title||"Drip Refs")}</b><span>${uz?"Postlar va ayiqchalarni shu yerda kuzat":"Следи за постами и выдачей мишек здесь"}</span></div><span class="chev">${I.chev}</span></button>`:""}
+  <div class="lbl2">${uz?"Sening havolang":"Твоя ссылка"}</div>
+  <button class="inp gf-link tap" onclick="copy(refLink())">${esc(link)}</button>
+  <button class="btn" style="margin-top:14px" onclick="invite()">${uz?"Do‘stga yuborish":"Отправить другу"}</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="copy(refLink())">${uz?"Havolani nusxalash":"Скопировать ссылку"}</button>`);
+  if(g.anim) gfPlay(g);
 }
 async function openGifts(){
   haptic(); gfDraw();
   try{
-    if(LIVE) GFL=(await api("/api/gifts")).items;
-    else if(!GFL) GFL=[{id:1,ru:"Мишка",uz:"Ayiqcha",stars:15,price:4000,ok:1,img:W2.bear},{id:2,ru:"Сердце",uz:"Yurak",stars:15,price:4000,ok:1,img:W2.heart}];
+    if(LIVE){ const d=await api("/api/gifts"); GFL=d.items; GFR=d.ref||null; }
+    else if(!GFL){ GFR={gift:1,new:1,title:"DripStore Refs",url:"https://t.me/dripstorerefs"}; GFL=[{id:1,ru:"Мишка",uz:"Ayiqcha",stars:15,price:4000,ok:1,img:W2.bear},{id:2,ru:"Сердце",uz:"Yurak",stars:15,price:4000,ok:1,img:W2.heart}]; }
   }catch(e){ if(!Array.isArray(GFL)) GFL="err"; }
   const sh=document.getElementById("sheet"); if(sh.classList.contains("on")&&sh.dataset.gf==="gifts") gfDraw();
 }
@@ -4668,7 +4693,7 @@ function gfLib(){ return window.__gfl||(window.__gfl=new Promise((ok,no)=>{ if(w
 async function gfPlay(g){                                   // настоящая анимация подарка; не загрузилась — остаётся картинка
   try{
     const [d]=await Promise.all([g.__d||fetch(CONFIG.apiUrl+"/api/gift/anim/"+g.id+".json").then(r=>{ if(!r.ok) throw 0; return r.json(); }),gfLib()]);
-    g.__d=d; const box=document.getElementById("gfBig"); if(!box||GFO.id!==g.id||document.getElementById("sheet").dataset.gf!=="gift"||box.querySelector(".gf-an")) return;
+    g.__d=d; const box=document.getElementById("gfBig"); if(!box||GFO.id!==g.id||!["gift","bear"].includes(document.getElementById("sheet").dataset.gf)||box.querySelector(".gf-an")) return;
     const el=document.createElement("div"); el.className="gf-an"; box.appendChild(el);
     gfAnim=lottie.loadAnimation({container:el,renderer:"svg",loop:true,autoplay:true,animationData:JSON.parse(JSON.stringify(d))});
     gfAnim.addEventListener("DOMLoaded",()=>box.classList.add("play"));
@@ -5433,9 +5458,10 @@ function openPromo(){
 function openSupport(){ haptic();
   if(LIVE&&isLegend()) api("/api/support/open","POST").catch(()=>{});       // админы узнают, что ответить нужно первым
   openLink("https://t.me/"+CONFIG.support); }
+const refLink=()=>`https://t.me/${CONFIG.botUsername}?start=r_${user.id}`;
 function invite(){
   haptic();
-  const link=`https://t.me/${CONFIG.botUsername}?start=r_${user.id}`;
+  const link=refLink();
   const text=S.lang==="uz"?"Telegram Stars va Premium — tez va qulay":"Telegram Stars и Premium — быстро и выгодно";
   if (inTG) openLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`); else copy(link);
 }
