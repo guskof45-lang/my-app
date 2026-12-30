@@ -1711,7 +1711,8 @@ async function sync(){
     S.withdrawable=Math.max(0,Math.floor(Number(d.user.withdrawable)||0)); S.wdMin=Math.max(0,Math.floor(Number(d.user.wd_min)||20000)); S.wdFee=Math.max(0,Math.min(20,Number(d.user.wd_fee)||0));
     if(/^\w{5,32}$/.test(d.bot||"")) CONFIG.botUsername=d.bot; S.legend=!!d.legend; S.subReq=!!d.sub_required;
     S.claimed={}; d.claimed.forEach(k=>S.claimed[k]=true); S.isAdmin=!!d.is_admin; S.panel=!!d.panel;
-    if(!NEW_LOOK_ALL&&!V2_OWNER) try{ d.panel?localStorage.setItem("drip_v2","1"):localStorage.removeItem("drip_v2"); }catch(e){}   // новый вид — админам, включится при следующем открытии S.rent=!!d.rent; S.discount=d.discount||0; S.invDisc=d.inv_discount||0; S.discountMax=d.discount_max||0; S.dnDisc=d.dn_discount||0; S.dnMax=d.dn_disc_max||10000; S.dnMin=d.dn_disc_min||30000; S.year=d.year||0; S.yearShow=!!d.year_show; yrAuto();
+    if(!NEW_LOOK_ALL&&!V2_OWNER) try{ d.panel?localStorage.setItem("drip_v2","1"):localStorage.removeItem("drip_v2"); }catch(e){}
+    if(d.panel&&!V2) try{ if(localStorage.getItem("drip_v2")==="1"&&!sessionStorage.getItem("v2go")){ sessionStorage.setItem("v2go","1"); location.reload(); return; } }catch(e){}   // админ зашёл со старым видом — один раз сами перезагружаемся в новый S.rent=!!d.rent; S.discount=d.discount||0; S.invDisc=d.inv_discount||0; S.discountMax=d.discount_max||0; S.dnDisc=d.dn_discount||0; S.dnMax=d.dn_disc_max||10000; S.dnMin=d.dn_disc_min||30000; S.year=d.year||0; S.yearShow=!!d.year_show; yrAuto();
     if (d.support) CONFIG.support=d.support; CONFIG.reviews=d.reviews||"";
     if (Array.isArray(d.ranks) && d.ranks.length) CONFIG.ranks=d.ranks.map(r=>({ru:r.ru,uz:r.uz||r.ru,min:r.min,reward:r.reward||undefined,badge:!!r.badge}));
     S.history=d.history.map(h=>({...h, title:histTitle(h)}));
