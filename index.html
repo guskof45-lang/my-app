@@ -1326,6 +1326,7 @@ body.v2 .rk{gap:5px}body.v2 .rk .rkp{width:19px;height:19px;margin:-4px 0}
 body.v2 .rbig{width:74px;height:74px;margin:-6px 0 -4px -6px;filter:drop-shadow(0 6px 12px rgba(2,8,26,.45))}
 body.v2 .rlist .row .ri{background:none!important;border:0!important;box-shadow:none!important;width:52px;height:52px}
 body.v2 .rlist .rt span{white-space:nowrap}body.v2 .rlist .pill{font-size:10.5px;padding-left:9px;padding-right:9px}body.v2 .rlist .row{padding-top:10px;padding-bottom:10px}
+@media(max-width:385px){body.v2 .rlist .pill{white-space:normal;max-width:92px;text-align:center;line-height:1.25;padding-top:5px;padding-bottom:5px;height:auto}}
 body.v2 .sh-title .ic .rkp{width:46px;height:46px}
 body.v2 .eb{position:relative;filter:none;vertical-align:middle;margin:-8px 0 -5px 5px}body.v2 .elnote .eb{margin:0}
 body.v2 .eb.lg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:260% 100%;-webkit-mask:url(ui/legend.webp) center/contain no-repeat;mask:url(ui/legend.webp) center/contain no-repeat;animation:ebsh 4.5s linear infinite}
@@ -1367,7 +1368,7 @@ body.v2 #app p,body.v2 .empty,body.v2 .title+p{text-shadow:0 1px 8px rgba(8,22,5
 </div>
 <script>
 /* Новый вид: true — включить всем покупателям, false — видит только создатель */
-var NEW_LOOK_ALL=false;
+var NEW_LOOK_ALL=true;
 /* ===== Заставка: из воды поднимается логотип, расходятся круги. Кадр — функция времени t (сек) ===== */
 function splashFx(cv,LG,name){
   const x=cv.getContext("2d"), DPR=Math.min(window.devicePixelRatio||1,2), c01=v=>v<0?0:v>1?1:v, out=v=>1-Math.pow(1-c01(v),3), HIT=.02;
