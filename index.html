@@ -1320,8 +1320,8 @@ body.v2 .eb{position:relative;filter:none;vertical-align:middle;margin:-8px 0 -5
 body.v2 .eb.lg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:260% 100%;-webkit-mask:url(ui/legend.webp) center/contain no-repeat;mask:url(ui/legend.webp) center/contain no-repeat;animation:ebsh 4.5s linear infinite}
 @keyframes ebsh{0%{background-position:130% 0}22%,100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){body.v2 .eb.lg::after{animation:none}}
-body.v2 .stats{gap:7px;margin-top:13px}body.v2 .stats>div{padding:8px 6px 9px;border-radius:13px}body.v2 .stats span{font-size:9px}body.v2 .stats b{font-size:13.5px;margin-top:2px}
-body.v2 .stats .si{width:35px;height:35px;margin:0 auto 3px;padding:0;background:none;border-radius:0}
+/* меньше только сами иконки: отступы держат прежний размер квадратиков */
+body.v2 .stats .si{width:37px;height:37px;margin:3px auto 9px;padding:0;background:none;border-radius:0}
 body.v2 .dn-seg button:not(.on),body.v2 .nfts,body.v2 .warn,body.v2 .walbtn,body.v2 .btn.ghost,body.v2 .dc-ask{background-color:#18274f!important;backdrop-filter:none!important}
 body.v2 #app p,body.v2 .empty,body.v2 .title+p{text-shadow:0 1px 8px rgba(8,22,58,.95),0 0 3px rgba(8,22,58,.8)}
 .legp>div .rkp{width:22px;height:22px;flex-shrink:0}
