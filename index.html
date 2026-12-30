@@ -512,6 +512,10 @@ nav button.mid.on svg{filter:none}
 .tb2{display:flex;gap:20px;margin:0 4px 13px}.tb2 button{font-size:14px;font-weight:700;color:var(--muted);padding:5px 0 7px;border-bottom:2.5px solid transparent;white-space:nowrap}.tb2 .on{color:var(--text);border-color:#2b8cff}
 .rn-days button:disabled{opacity:.35}.rn-prof .av{overflow:hidden;background-size:cover;background-position:center}.rn-in input{flex:1;min-width:0;height:44px;border-radius:13px;background:var(--card2);border:1px solid var(--line);padding:0 12px;font-size:13px;color:var(--text);outline:0}
 .rn-c .pr>*{margin:0!important}.rn-one{text-align:center;padding:18px 6px 16px}.rn-one h2{font-size:21px;font-weight:800;margin-bottom:6px}.rn-one p{font-size:13.5px;line-height:1.45;color:var(--muted)}.rn-one[data-st=error] p{color:#ff7a7a}
+.rf-big{position:relative;width:148px;height:148px;margin:10px auto 0}.rf-big svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.rf-big circle{fill:none;stroke:var(--card2);stroke-width:5}.rf-big .p{stroke:#3d97ff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .6s linear;filter:drop-shadow(0 0 5px rgba(61,151,255,.7))}.rf-big.ok .p{stroke:#2fd08a;filter:drop-shadow(0 0 5px rgba(47,208,138,.6))}.rf-big.bad .p{stroke:#ff6b6b;filter:none}
+.rf-big>div{position:absolute;inset:16px;border-radius:50%;overflow:hidden}.rf-big>div img{width:100%;height:100%;object-fit:cover;display:block}.rf-big>i{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:#1fb573;color:#fff;display:grid;place-items:center;border:3px solid var(--card-s,#101c36)}.rf-big>i svg{position:static;width:16px;height:16px;transform:none}
+.rf-s{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:4px 14px;margin-bottom:14px}.rf-s>div{display:flex;align-items:center;gap:11px;min-height:44px;font-size:13.5px;color:var(--muted)}.rf-s>div+div{border-top:1px solid var(--line)}.rf-s i{width:22px;height:22px;border-radius:50%;background:var(--card2);display:grid;place-items:center;flex-shrink:0}.rf-s i svg{width:12px;height:12px}.rf-s .on i{background:#1fb573;color:#fff}.rf-s .cur i{background:none}.rf-s i .spin{width:20px;height:20px}.rf-s b{flex:1;font-weight:700}.rf-s .on b,.rf-s .cur b{color:var(--text)}.rf-s>div>span{font-size:12.5px;white-space:nowrap}.rf-s em{font-style:normal;font-variant-numeric:tabular-nums}
+.rf-big+.rn-one h2{font-size:19px}.rf-l{display:block;width:100%;padding:13px;margin-top:4px;color:#7fb0ff;font-weight:700;font-size:14px}.rf-in{margin-top:6px;animation:rfin .5s cubic-bezier(.2,.9,.3,1.2)}@keyframes rfin{from{transform:scale(.92);opacity:0}}.rf-pop{animation:rfpop .5s cubic-bezier(.2,.9,.3,1.5) backwards}@keyframes rfpop{from{transform:scale(0) rotate(-40deg);opacity:0}}
 .rn-wt{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:13px;font-size:13px;color:var(--muted)}.rn-wt .spin{width:16px;height:16px}
 .rn-alt{display:flex;justify-content:center;gap:22px;margin-top:15px}.rn-alt button{font-size:13px;font-weight:600;color:var(--muted);padding:6px}
 .skc i{display:block;border-radius:12px;background:linear-gradient(100deg,var(--card2) 30%,rgba(127,160,220,.22) 50%,var(--card2) 70%);background-size:220% 100%;animation:skm 1.2s linear infinite}.skc .a{aspect-ratio:1}.skc .b{height:14px;width:70%;margin:3px 4px 0}.skc .c{height:32px}@keyframes skm{from{background-position:160% 0}to{background-position:-60% 0}}
@@ -4837,7 +4841,7 @@ async function rnLots(reset){
   RN.loading=false; if(view==="nft") render();
 }
 async function rnMy(){ if(!LIVE) return; const was=new Set((RN.my||[]).filter(x=>x.status==="wait").map(x=>x.id)); try{ const d=await api("/api/rent/my"); RN.my=(d.items||[]).map(x=>({id:+x.id,title:String(x.title||"").slice(0,128),image:nlImg(x.image),days:+x.days,price:+x.price,end:+x.end||0,connected:!!x.connected,status:String(x.status)})); }catch(e){ if(RN.my===null) RN.my=[]; } if(view==="nft"&&RN.on) render();
-  const i=RN.my.findIndex(x=>x.status==="active"&&was.has(x.id)); if(i>=0&&view==="nft"&&RN.on&&!sheetOpen()) rnShow(i); }   // аренда готова — сразу предлагаем показать
+  const i=RN.my.findIndex(x=>x.status==="active"&&was.has(x.id)); if(i>=0&&view==="nft"&&RN.on&&!sheetOpen()) rnFlowOpen(RN.my[i].id); }   // аренда готова — сразу предлагаем показать
 setInterval(()=>{ if(view==="nft"&&RN.on&&!document.hidden&&(RN.my||[]).some(x=>x.status==="wait")) rnMy(); },6000);
 const rnDaysHTML=()=>`<div class="rn-days five">${RND.map(d=>`<button class="${d===RN.days?"on":""}" onclick="rnDays(${d})">${d?`<b>${d}</b><span>${rnDn(d)}</span>`:`<b class="w">${t("rn_any")}</b><span>${t("rn_term")}</span>`}</button>`).join("")}</div>`;
 function rentView(){
@@ -4905,7 +4909,8 @@ async function rnBuy(){
   RN.busy=true; haptic(); const el=document.getElementById("rnGo"); if(el) el.innerHTML=`<span class="spin"></span>`;
   try{
     const d=await api("/api/rent/order","POST",{nft:c.x.nft,days:c.days,price:p});
-    S.balance=+d.balance; RN.items=RN.items.filter(x=>x.nft!==c.x.nft); RN.tab="my"; closeSheet(); toast(t("rn_ok")); await rnMy(); sync();
+    S.balance=+d.balance; RN.items=RN.items.filter(x=>x.nft!==c.x.nft); RN.tab="my"; rnMy(); sync();
+    rnFlow({id:+d.id,title:c.x.title,image:c.x.image,bg:c.x.attrs.backdrop,days:c.days,price:+d.price||p},0);
   }catch(e){
     const m=/^rent_price:(\d+)$/.exec(e.message);
     if(m){ c.pr[c.days]=+m[1]; toast(t("rn_newprice")); rnSheet(); }
@@ -4923,11 +4928,63 @@ function rnMyView(){
     const st=act?(w?"rn_s_soon":x.connected?"rn_s_on":"rn_s_new"):x.status==="wait"?"rn_s_wait":x.status==="refunded"?"rn_s_back":"rn_s_end";
     const L=left>=86400?`${Math.floor(left/86400)} ${t("rn_d")} ${Math.floor(left%86400/3600)} ${t("rn_h")}`:`${Math.floor(left/3600)} ${t("rn_h")} ${Math.floor(left%3600/60)} ${t("rn_m")}`;
     return `<div class="rn-my"${act||x.status==="wait"?"":' style="opacity:.6"'}><div class="rn-top"${act?"":' style="margin-bottom:0"'}><img src="${esc(x.image)}" alt=""><div><b>${esc(x.title)}</b><span>${act?t("rn_to")+" "+rnUntil(x.end):`${x.days} ${rnDn(x.days)} · ${money(x.price)}`}</span></div><span class="rn-s${act&&!w?"":" w"}">${t(st)}</span></div>
-    ${act?`<div class="rn-bar${w?" w":""}"><i style="width:${pc}%"></i></div><div class="rn-t"><span>${t("rn_left")}</span><b>${L}</b></div><div class="rn-b one"><button class="p" onclick="rnShow(${i})">${t("rn_show")}</button></div>`:""}</div>`; }).join("")
+    ${act?`<div class="rn-bar${w?" w":""}"><i style="width:${pc}%"></i></div><div class="rn-t"><span>${t("rn_left")}</span><b>${L}</b></div><div class="rn-b one"><button class="p" onclick="${x.connected?`rnShow(${i})`:`haptic();rnFlowOpen(${x.id})`}">${t("rn_show")}</button></div>`:x.status==="wait"?`<div class="rn-b one" style="margin-top:12px"><button onclick="haptic();rnFlowOpen(${x.id})">${t("rf_look")}</button></div>`:""}</div>`; }).join("")
     +`<div class="rn-note">${I.alert}<span>${t("rn_my_note")}</span></div>`;
 }
 /* «Показать в профиле» одной кнопкой: клиент подтверждает вход в Telegram, остальное делает сервер */
 let RSH={id:0,state:"none",link:"",err:"",t:0};
+/* ----- Один экран после оплаты: ждём подарок, вход в Telegram, показ в профиле — никуда не выходя ----- */
+let RF=null, RFT=0;
+Object.assign(T.ru,{rf_look:"Посмотреть, как идёт",rf_wait:"Оформляем подарок",rf_wait_d:"Обычно меньше минуты. Можно закрыть, бот напишет, когда всё готово.",rf_login:"Пока ждём, подтверди вход",rf_login_d:"Нужно один раз, чтобы подарок сам появился в твоём профиле. Дальше ничего нажимать не придётся.",rf_last:"Остался один шаг",rf_last_d:"Подарок уже твой. Подтверди вход в Telegram, и он сразу появится в профиле.",rf_conf:"Подтвердить в Telegram",rf_conf_d:"Нажми «Подтвердить» в сообщении Telegram и вернись сюда. Дальше всё само.",rf_put:"Ставим подарок в профиль",rf_put_d:"Секунду, уже почти готово.",rf_done:"Подарок в твоём профиле",rf_done_d:"Теперь его видят все, кто открывает твой профиль. Он твой до",rf_slow:"Сеть занята, это займёт ещё пару минут. Можно закрыть, бот напишет.",rf_back:"Не получилось",rf_back_d:"Аренда не прошла. {p} уже вернули на баланс, можно выбрать другой подарок.",rf_s1:"Оплачено",rf_s2:"Подарок оформлен",rf_s2w:"Оформляем подарок",rf_s3:"Вход в Telegram",rf_s4:"Подарок в профиле",rf_need:"нужен один раз",rf_more:"Арендовать ещё",rf_other:"Выбрать другой",rf_open:"Открыть подтверждение ещё раз"});
+Object.assign(T.uz,{rf_look:"Jarayonni ko'rish",rf_wait:"Sovg'ani rasmiylashtiryapmiz",rf_wait_d:"Odatda bir daqiqadan kam. Yopishingiz mumkin, tayyor bo'lsa bot yozadi.",rf_login:"Kutayotganda kirishni tasdiqlang",rf_login_d:"Faqat bir marta kerak: sovg'a profilingizda o'zi paydo bo'ladi. Keyin hech narsa bosish shart emas.",rf_last:"Bitta qadam qoldi",rf_last_d:"Sovg'a sizniki. Telegramga kirishni tasdiqlang, u darhol profilingizda chiqadi.",rf_conf:"Telegramda tasdiqlash",rf_conf_d:"Telegramdagi xabarda «Tasdiqlash»ni bosing va shu yerga qayting. Qolganini o'zimiz qilamiz.",rf_put:"Sovg'ani profilga qo'yyapmiz",rf_put_d:"Bir soniya, deyarli tayyor.",rf_done:"Sovg'a profilingizda",rf_done_d:"Endi uni profilingizni ochgan hamma ko'radi. Tugash vaqti:",rf_slow:"Tarmoq band, yana bir necha daqiqa kerak. Yopishingiz mumkin, bot yozadi.",rf_back:"Amalga oshmadi",rf_back_d:"Ijara o'tmadi. {p} balansga qaytarildi, boshqa sovg'a tanlashingiz mumkin.",rf_s1:"To'landi",rf_s2:"Sovg'a rasmiylashtirildi",rf_s2w:"Rasmiylashtiryapmiz",rf_s3:"Telegramga kirish",rf_s4:"Sovg'a profilda",rf_need:"bir marta kerak",rf_more:"Yana ijaraga olish",rf_other:"Boshqasini tanlash",rf_open:"Tasdiqlashni qayta ochish"});
+function rnFlow(x,age){
+  clearTimeout(RFT); RF={...x,status:"wait",linked:null,shown:false,end:0,st:"none",link:"",err:"",t0:Date.now()-(age||0)*1000,key:"",auto:false};
+  openSheet(`<div id="rf"></div>`); rnFlowDraw(); rnFlowPoll(RF);
+}
+async function rnFlowOpen(id){ const x=(RN.my||[]).find(z=>z.id===id); if(x) rnFlow({id,title:x.title,image:x.image,bg:"",days:x.days,price:x.price},0); }
+const rfSec=()=>Math.max(0,Math.floor((Date.now()-RF.t0)/1000));
+/* этап: wait — ждём подарок, login — нужен вход, conf — ждём «Подтвердить», put — ставим в профиль, done, back */
+function rfStage(){ const f=RF; if(f.status==="refunded") return "back"; if(f.shown||f.st==="done") return "done"; const have=f.status==="active"; if(f.st==="busy") return "busy"; if(f.st==="wait") return "conf"; if(f.linked) return have?"put":"wait"; if(f.linked===null) return "wait"; return have?"last":"login"; }
+function rnFlowDraw(){
+  const el=document.getElementById("rf"), f=RF; if(!el||!f) return; const g=rfStage(), have=f.status==="active", key=[g,have,f.linked,f.err].join(); if(key===f.key) return; const first=!f.key; f.key=key;
+  const e=/^rent_wait:(\d+)$/.exec(f.err), er=f.err?(e?t("rn_e_wait").replace("{n}",e[1]):t({rent_other:"rn_e_other",rent_late:"rn_e_late"}[f.err]||"rn_e_fail")):"", b=bgOf(f.bg), im=esc(f.image), done=g==="done", need=g==="login"||g==="last"||g==="conf"||g==="busy";
+  const grad=b?`#${b.c},#${b.e}`:"#4f95d0,#2f63a8", u=user, nm=u.first_name||"Drip", ph=/^https:\/\/[^"')\s]+$/.test(u.photo_url||"")?u.photo_url:"";
+  const top=done?`<div class="rn-prof rf-in" style="background:radial-gradient(circle at 50% 38%,${grad})">${["left:26px;top:44px;width:44px","right:28px;top:30px;width:50px","left:52px;bottom:22px;width:38px","right:62px;bottom:26px;width:36px"].map((q,i)=>`<img class="fl rf-pop" src="${im}" alt="" style="${q};animation-delay:${.15+i*.09}s">`).join("")}
+    <div class="av"${ph?` style="background-image:url('${esc(ph)}')"`:""}>${ph?"":esc([...nm][0]||"D")}</div><div class="nm">${esc(nm.slice(0,18))} <img src="${im}" alt=""></div><small>${esc(f.title)}</small></div>`
+   :`<div class="rf-big${g==="back"?" bad":have?" ok":""}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="55"/><circle class="p" id="rfP" cx="60" cy="60" r="55" pathLength="100"/></svg><div style="background:radial-gradient(circle at 50% 38%,${grad})"><img src="${im}" alt=""></div>${have?`<i>${I.check}</i>`:""}</div>`;
+  const h={wait:"rf_wait",login:"rf_login",last:"rf_last",busy:have?"rf_last":"rf_login",conf:"rf_conf",put:"rf_put",done:"rf_done",back:"rf_back"}[g];
+  const d=er&&g!=="done"?`<span style="color:#ff8a8a">${er}</span>`:g==="done"?`${t("rf_done_d")} ${rnUntil(f.end)}.`:g==="back"?t("rf_back_d").replace("{p}",money(f.price)):`<span id="rfD">${t({wait:"rf_wait_d",login:"rf_login_d",last:"rf_last_d",busy:have?"rf_last_d":"rf_login_d",conf:"rf_conf_d",put:"rf_put_d"}[g])}</span>`;
+  const row=(on,cur,n,r)=>`<div class="${on?"on":cur?"cur":""}"><i>${on?I.check:cur?'<span class="spin"></span>':""}</i><b>${n}</b><span>${r}</span></div>`;
+  const steps=g==="done"||g==="back"?"":`<div class="rf-s">${row(1,0,t("rf_s1"),money(f.price))}${row(have,!have,t(have?"rf_s2":"rf_s2w"),have?`${f.days} ${rnDn(f.days)}`:`<em id="rfT"></em>`)}${row(f.linked,g==="conf",t("rf_s3"),f.linked?"":t("rf_need"))}${row(0,g==="put",t("rf_s4"),"")}</div>`;
+  const btn=g==="login"||g==="last"?`<button class="btn" onclick="rnFlowGo()">${t(f.err?"rn_again2":"rf_conf")}</button>`:g==="busy"?`<button class="btn"><span class="spin"></span></button>`:g==="conf"?`<button class="btn ghost" onclick="rfLink()">${t("rf_open")}</button>`
+    :g==="put"&&f.err?`<button class="btn" onclick="rnFlowGo()">${t("rn_again2")}</button>`:g==="done"?`<button class="btn" onclick="closeSheet()">${t("rn_fine")}</button><button class="rf-l" onclick="closeSheet();rnTab('cat')">${t("rf_more")}</button>`:g==="back"?`<button class="btn" onclick="closeSheet();rnTab('cat')">${t("rf_other")}</button>`:"";
+  const alt=need&&have?`<div class="rn-alt"><button onclick="rfManual()">${t("rn_other")}</button><button onclick="openSupport()">${t("rn_help")}</button></div>`:"";
+  el.innerHTML=`${top}<div class="rn-one"><h2>${t(h)}</h2><p>${d}</p></div>${steps}${btn}${alt}`; if(!first) rfTick();
+  if(done){ notify("success"); }
+}
+function rfTick(){ const f=RF; if(!f||!document.getElementById("rf")) return; const s=rfSec(), p=document.getElementById("rfP"), tt=document.getElementById("rfT"), d=document.getElementById("rfD"), have=f.status==="active";
+  if(p) p.style.strokeDashoffset=100-(f.status==="refunded"?100:have?100:Math.min(94,100*(1-Math.exp(-s/28)))); if(tt) tt.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; if(d&&s>150&&rfStage()==="wait"&&d.textContent!==t("rf_slow")) d.textContent=t("rf_slow"); }
+setInterval(()=>{ if(RF&&!document.hidden) rfTick(); },500);
+function rnFlowPoll(f){
+  const again=ms=>{ clearTimeout(RFT); RFT=setTimeout(()=>rnFlowPoll(f),ms); };
+  if(RF!==f||!sheetOpen()||!document.getElementById("rf")){ if(RF===f) RF=null; if(view==="nft"&&RN.on) rnMy(); return; }
+  if(document.hidden) return again(1500);
+  api("/api/rent/flow/"+f.id).then(d=>{ if(RF!==f) return;
+    if(!f.end||f.first===undefined){ f.first=1; f.t0=Date.now()-(+d.age||0)*1000; if(d.attrs) f.bg=String(d.attrs.backdrop||f.bg||"").slice(0,64); }
+    const s=d.show||{}; Object.assign(f,{status:String(d.status),linked:!!d.linked,shown:!!d.shown,end:+d.end||0});
+    if(f.st!=="busy"){ if(s.state==="wait"){ f.st="wait"; f.link=String(s.link||f.link); f.err=""; } else if(s.state==="done"){ f.st="done"; } else if(s.state==="error"&&f.st==="wait"){ f.st="none"; f.err=String(s.err||"x"); } else if(f.st==="wait") f.st="none"; }
+    if(f.status==="active"&&f.linked&&!f.shown&&f.st==="none"&&!f.err&&!f.auto){ f.auto=true; setTimeout(()=>{ if(RF===f&&!f.shown&&f.st==="none") rnFlowGo(true); },4000); }   // сервер обычно показывает сам, это подстраховка
+    rnFlowDraw(); const g=rfStage(); if(g==="done"||g==="back"||f.status==="ended"){ RF=null; if(g==="back") sync(); rnMy(); return; } again(g==="wait"||g==="put"?2200:2600);
+  }).catch(e=>{ if(RF!==f) return; if(e.status===404){ RF=null; closeSheet(); toast(t("rn_ok")); rnMy(); return; } again(4000); });   // сервер ещё старый — как раньше, через «Мои аренды»
+}
+async function rnFlowGo(quiet){
+  const f=RF; if(!f||f.st==="busy") return; if(!quiet) haptic(); f.st="busy"; f.err=""; if(!quiet) rnFlowDraw();
+  try{ const d=await api("/api/rent/show","POST",{id:f.id}); if(RF!==f) return; const s=String(d.state); f.link=String(d.link||""); f.st=s==="wait"?"wait":s==="done"?"done":"none"; f.err=s==="error"?String(d.err||"x"):""; if(s==="linked"||s==="done") f.linked=true; if(s==="wait") rfLink(); }
+  catch(e){ f.st="none"; f.err=e.message||"x"; }
+  rnFlowDraw();
+}
+function rfLink(){ haptic(); if(RF&&/^https:\/\/t\.me\/oauth(\/|\?)/.test(RF.link)) openLink(RF.link); }
+async function rfManual(){ const id=RF&&RF.id; await rnMy(); const i=(RN.my||[]).findIndex(z=>z.id===id); if(i>=0){ RF=null; rnManual(i); } }
 function rnShow(i){ haptic(); const x=RN.my[i]; if(!x) return; if(RSH.id!==x.id) RSH={id:x.id,state:"none",link:"",err:"",t:0}; rnShowDraw(); }
 function rnShowDraw(){
   const i=(RN.my||[]).findIndex(z=>z.id===RSH.id), x=RN.my?.[i]; if(!x) return; const st=RSH.state, done=st==="done"||(x.connected&&st==="none"), u=user, b=esc(x.image);
@@ -6319,7 +6376,7 @@ const startHash=(h=>h.includes("=")?"":h)((location.hash||"").replace("#","").sp
 if (["giveaway","gwadmin","games","panel","money","topup"].includes(startHash)) view=startHash;
 initGifts(); applyTheme(); render();
 /* «Купить ещё» из бота: ...#stars / ...#premium — сразу открываем окно покупки */
-(async()=>{ await (window.__s1=sync().then(()=>{ if (startHash==="year"&&S.year) window.__yrP=openYear(); })); if (startHash==="year") {} else if (startHash==="stars") openStars(); else if (startHash==="gift"||startHash==="gifts") openGifts(); else if (startHash==="premium") openPremium(); else if (startHash==="psn") openPsn(); else if (startHash==="psnguide") openPsnGuide(); else if (startHash==="psnredeem") openPsnRedeem(); else if (startHash==="nft") openNft(); else if (startHash==="mynft") openMyNft(); })();
+(async()=>{ await (window.__s1=sync().then(()=>{ if (startHash==="year"&&S.year) window.__yrP=openYear(); })); if (startHash==="year") {} else if (startHash==="stars") openStars(); else if (startHash==="gift"||startHash==="gifts") openGifts(); else if (startHash==="premium") openPremium(); else if (startHash==="psn") openPsn(); else if (startHash==="psnguide") openPsnGuide(); else if (startHash==="psnredeem") openPsnRedeem(); else if (startHash==="nft") openNft(); else if (startHash==="mynft") openMyNft(); else if (startHash==="myrent"&&S.rent){ await openNft(); RN.on=true; RN.tab="my"; render(); await rnMy(); const x=(RN.my||[]).find(z=>z.status==="wait"||(z.status==="active"&&!z.connected)); if(x) rnFlowOpen(x.id); } })();
 onEnter(view); if(view!=="home") loadGw(true);
 (()=>{ const w=t=>new Promise(r=>setTimeout(r,t)), hide=()=>document.getElementById("splash").classList.add("hide");
   const ready=Promise.resolve(LIVE?window.__s1:0).then(()=>window.__yrP).catch(()=>{});
