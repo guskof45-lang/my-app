@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b1530"><title>Drip Store</title><link rel="icon" href="logo.png">
+<style>*{margin:0;box-sizing:border-box}body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 22px;background:radial-gradient(110% 50% at 50% -5%,#2159ba 0,rgba(24,64,146,.5) 45%,transparent 80%),#0b1530;color:#fff;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+img{width:150px;height:auto;margin-bottom:6px}h1{font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.5px}p{color:#b9cdf2;max-width:360px}
+.b{display:block;width:100%;max-width:360px;padding:18px;border:0;border-radius:18px;background:#2b8cff;color:#fff;font-weight:700;font-size:18px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer;margin-top:10px}.b.g{background:rgba(120,165,255,.16);font-size:16px;padding:15px;margin-top:0}
+.s{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:r 1s linear infinite;margin:14px}@keyframes r{to{transform:rotate(1turn)}}[hidden]{display:none!important}</style></head>
+<body><img src="ui/dd.webp" alt="Drip Store"><h1 id="h"></h1><p id="p"></p><div class="s" id="s" hidden></div><a class="b" id="b" hidden></a><a class="b g" id="o" hidden></a>
+<script>
+const API="https://163-5-187-105.sslip.io",BOT="https://t.me/dripdonate_bot";
+const Q=new URLSearchParams(location.hash.slice(1)||location.search.slice(1)),KEY=(Q.get("k")||"").replace(/[^\w-]/g,""),UZ=Q.get("l")==="uz";
+const T=UZ?{open:["Oxirgi qadam","Tugmani bosing va Telegram ochgan oynada kirishni tasdiqlang. Sovg‘a profilingizda o‘zi chiqadi.","Telegramda tasdiqlash"],alt:"Ochilmadimi? Boshqa usul",check:["Tekshiryapmiz","Telegram kirishni tekshiryapti, bir daqiqagacha."],linked:["Kirish tasdiqlandi","Sovg‘a tayyor bo‘lishi bilan profilingizda chiqadi."],done:["Tayyor!","Sovg‘a Telegram profilingizda."],late:["Vaqt tugadi","Do‘konga qayting va «Telegramda tasdiqlash» tugmasini yana bosing."],other:["Boshqa akkaunt","Sovg‘ani olgan Telegram akkauntidan tasdiqlang. Do‘konga qaytib, qayta urinib ko‘ring."],err:["Bo‘lmadi","Do‘konga qayting va qayta urinib ko‘ring."],back:"Drip Store’ga qaytish",inapp:["Brauzerda oching","Bu sahifa Telegram ichida ochildi, bu yerda tasdiqlab bo‘lmaydi. Uni oddiy brauzerda oching.","Brauzerda ochish"],copy:"Havolani nusxalash",ok:"Nusxalandi, brauzerga qo‘ying",load:"Yuklanmoqda"}
+:{open:["Последний шаг","Нажми кнопку и подтверди вход в окне, которое откроет Telegram. Подарок появится в профиле сам.","Подтвердить в Telegram"],alt:"Не открылось? Другой способ",check:["Проверяем вход","Telegram проверяет подтверждение, это до минуты."],linked:["Вход подтверждён","Подарок появится в профиле, как только оформится."],done:["Готово!","Подарок уже в твоём профиле Telegram."],late:["Время вышло","Вернись в магазин и ещё раз нажми «Подтвердить в Telegram»."],other:["Другой аккаунт","Подтверди с того же Telegram, на который взял подарок. Вернись в магазин и попробуй ещё раз."],err:["Не получилось","Вернись в магазин и попробуй ещё раз."],back:"Вернуться в Drip Store",inapp:["Открой в браузере","Страница открылась внутри Telegram, здесь подтвердить не получится. Открой её в обычном браузере.","Открыть в браузере"],copy:"Скопировать ссылку",ok:"Скопировано, вставь в браузер",load:"Загружаем"};
+const $=i=>document.getElementById(i),AND=/Android/i.test(navigator.userAgent); document.documentElement.lang=UZ?"uz":"ru";
+function draw(t,b,o,spin){ $("h").textContent=t[0]; $("p").textContent=t[1]||""; $("s").hidden=!spin; for(const [e,x] of [["b",b],["o",o]]){ $(e).hidden=!x; if(x){ $(e).textContent=x[0]; if($(e).getAttribute("href")!==x[1]) $(e).href=x[1]; $(e).onclick=x[2]||null; } } }
+const back=[T.back,BOT];
+function app(l){ const m=l.match(/[?&]startapp=([^&#]+)/); return m?"tg://resolve?domain=oauth&startapp="+m[1]:l; }
+let bad=0,end=false;
+async function tick(){ if(end) return; let d=null; try{ const r=await fetch(API+"/api/rent/login/"+KEY,{cache:"no-store"}); if(r.status===404){ end=true; return draw(T.late,back); } if(r.ok) d=await r.json(); }catch(e){}
+  if(!d){ if(++bad>15){ end=true; draw(T.err,back); return; } }
+  else{ bad=0; const l=/^https:\/\/t\.me\/oauth(\/|\?)/.test(d.link)?d.link:"";
+    if(d.state==="done"){ end=true; return draw(T.done,back); }
+    if(d.state==="linked"){ end=true; return draw(T.linked,back); }
+    if(d.state==="error"){ end=true; return draw(d.err==="rent_other"?T.other:d.err==="rent_late"?T.late:T.err,back); }
+    if(d.state==="wait"&&l) draw(T.open,[T.open[2],app(l)],[T.alt,l]); else draw(T.check,null,null,true); }
+  setTimeout(tick,1500); }
+if(KEY.length<20) draw(T.late,back);
+else if(window.TelegramWebviewProxy||window.TelegramWebview||window.TelegramWebviewProxyProto){ const u=location.href,copy=async e=>{ e.preventDefault(); try{ await navigator.clipboard.writeText(u); }catch(x){ const a=document.createElement("textarea"); a.value=u; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); } e.target.textContent=T.ok; };
+  const c=[T.copy,"#",copy]; AND?draw(T.inapp,[T.inapp[2],"intent://"+u.replace(/^https?:\/\//,"").replace("#","?")+"#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end"],c):draw(T.inapp,c); }
+else{ draw([T.load],null,null,true); tick(); addEventListener("visibilitychange",()=>{ if(!document.hidden&&end===false) bad=0; }); }
+</script></body></html>
